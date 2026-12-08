@@ -1434,11 +1434,7 @@ rapid_hub_device := class(creative_device):
             Granter.GrantItem(Player)
 
     OnPlayerDamage(Result : damage_result) : void =
-        if (Result.Amount > 0.0, Target := fort_character[Result.Target], TargetAgent := Target.GetAgent[], Victim := player[TargetAgent],
-            Instigator := Result.Instigator?, SourceAgent := Instigator.GetInstigatorAgent[], Attacker := player[SourceAgent],
-            not SamePlayer[Attacker, Victim], VictimState := States[Victim], AttackerState := States[Attacker],
-            VictimState.Bound = true, AttackerState.Bound = true,
-            VictimState.InDuel = AttackerState.InDuel, VictimState.DuelArena = AttackerState.DuelArena):
+        if (Result.Amount > 0.0, Target := fort_character[Result.Target], TargetAgent := Target.GetAgent[], Victim := player[TargetAgent], Instigator := Result.Instigator?, SourceAgent := Instigator.GetInstigatorAgent[], Attacker := player[SourceAgent], not SamePlayer[Attacker, Victim], VictimState := States[Victim], AttackerState := States[Attacker], VictimState.Bound = true, AttackerState.Bound = true, VictimState.InDuel = AttackerState.InDuel, VictimState.DuelArena = AttackerState.DuelArena):
             set VictimState.DamageTaken = VictimState.DamageTaken + Result.Amount
             set AttackerState.DamageDealt = AttackerState.DamageDealt + Result.Amount
             set VictimState.CombatStatsDirty = true
@@ -1451,9 +1447,7 @@ rapid_hub_device := class(creative_device):
             set VictimState.DuelDeaths = VictimState.DuelDeaths + 1
         else:
             set VictimState.WarmupDeaths = VictimState.WarmupDeaths + 1
-        if (Killer := Result.EliminatingCharacter?, KillerAgent := Killer.GetAgent[], Attacker := player[KillerAgent],
-            not SamePlayer[Attacker, Victim], AttackerState := States[Attacker],
-            AttackerState.InDuel = VictimState.InDuel, AttackerState.DuelArena = VictimState.DuelArena):
+        if (Killer := Result.EliminatingCharacter?, KillerAgent := Killer.GetAgent[], Attacker := player[KillerAgent], not SamePlayer[Attacker, Victim], AttackerState := States[Attacker], AttackerState.InDuel = VictimState.InDuel, AttackerState.DuelArena = VictimState.DuelArena):
             if (VictimState.InDuel = true):
                 set AttackerState.DuelElims = AttackerState.DuelElims + 1
                 set AttackerState.Score = AttackerState.Score + 3
