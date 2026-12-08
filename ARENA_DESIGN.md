@@ -1,6 +1,6 @@
 # Outdoor arena prototype and performance plan
 
-RapidHub uses 14 duel courts and a central warmup for up to 32 players. Automatic matchmaking leaves at least three players in warmup. Fourteen occupied courts use 28 players and leave four in warmup. Eight courts support 16 duelists, leaving up to 16 players in the warmup at the current cap, so reducing courts also requires a population and matchmaking decision.
+RapidHub targets 10 active duel courts and a central warmup for up to 32 players. Automatic matchmaking leaves at least three players in warmup. Ten occupied courts use 20 players and leave 12 in warmup. The saved map currently has 14 court blockouts; the remaining four still need to be removed in UEFN to realize any geometry savings.
 
 ## Arena direction
 

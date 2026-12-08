@@ -17,7 +17,7 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 # RAPIDHUB - zero-queue 1v1 matchmaking engine for UEFN
 #
 # One persistent island. 32 players spawn into a warmup FFA. The device pairs
-# players into any of 14 enclosed arenas. Waiting for a 1v1 is spent fighting
+# players into up to 10 enclosed arenas. Waiting for a 1v1 is spent fighting
 # in the warmup, so "matchmaking time" is active play time.
 #
 # The map/arenas are built in UEFN. This file only owns the rules and flow.
@@ -255,6 +255,10 @@ rapid_hub_device := class(creative_device):
     # Automatic pairing leaves three players in warmup by default.
     @editable
     WarmupReserve : int = 3
+
+    # Keep the warmup active when the island is full.
+    @editable
+    MaxActiveArenas : int = 10
 
     var States : [player]player_state = map{}
     var Huds : [player]hud_state = map{}
@@ -1077,7 +1081,7 @@ rapid_hub_device := class(creative_device):
         var Found : int = -1
         var Index : int = 0
         for (Spawner : ArenaSpawnA):
-            if (Found = -1, Busy := ArenaBusy[Index], Busy = false):
+            if (Found = -1, Index < MaxActiveArenas, Busy := ArenaBusy[Index], Busy = false):
                 set Found = Index
             set Index = Index + 1
         return Found
