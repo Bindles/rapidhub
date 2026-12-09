@@ -1,6 +1,10 @@
 # Outdoor arena prototype and performance plan
 
-RapidHub targets 10 active duel courts and a central warmup for up to 32 players. Automatic matchmaking leaves at least three players in warmup. Ten occupied courts use 20 players and leave 12 in warmup. The saved map currently has 14 court blockouts; the remaining four still need to be removed in UEFN to realize any geometry savings.
+RapidHub targets 10 active duel courts and a central warmup for up to 32 players. Automatic matchmaking leaves at least three players in warmup. Ten occupied courts use 20 players and leave 12 in warmup. The saved map now has 10 court blockouts: the four extra blockouts were removed from the level, which took out 56 meshes and 8 spawners.
+
+## Court 1 outdoor pass
+
+Court 1 uses dirt ground, a stone perimeter, mirrored boulders, pines and oaks, low stone walls, wooden crate cover, and grass tufts. Cover and trees are mirrored through the court centre, and both spawns have an open forward lane. The ground material is rocky sand, because the project has no grass material; grass is only ground-cover meshes. A real grass or terrain material, plus elevation mounds, is still open.
 
 ## Arena direction
 

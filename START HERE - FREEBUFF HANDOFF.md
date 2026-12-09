@@ -17,7 +17,7 @@ Freebuff and UEFN must run on the same computer for the localhost address above.
 ## What needs work
 
 - Target 32 players, 10 simultaneous duel courts and a combat-ready waiting area. At full court capacity, 12 players remain in the waiting area.
-- The map has 14 court blockouts. Matchmaking is limited to 10, but four unused courts still need removal in UEFN.
-- Court 1 has an early outdoor prototype with two trees and two rocks. Develop original outdoor courts with natural cover, elevation and fast Zero Build fights. The outdoor pass remains incomplete.
+- The map now has 10 court blockouts. Courts 11 to 14 were removed in UEFN (56 meshes and 8 spawners) and the level was saved.
+- Court 1 has a first outdoor pass: dirt ground, stone perimeter, mirrored boulders, trees, low stone walls, wooden crate cover and grass tufts. Courts 2 to 10 are still white blockouts. Elevation mounds and a real grass material are still open. Screenshots are in the Freebuff project folder under `screenshots/`.
 - Compile Verse, validate the island and playtest matchmaking, challenges, rematches, spawns and stats. Profile FPS, frame times and memory on the stronger PC. The previous local test ran out of video memory before gameplay.
 - Commit and push completed changes to `codex/rapidhub-handoff`. Keep all map files under `Content/__ExternalActors__`.
