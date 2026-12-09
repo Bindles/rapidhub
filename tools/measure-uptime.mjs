@@ -1,17 +1,24 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
 
-const [logPath] = process.argv.slice(2);
-if (!logPath) {
-  console.error("Usage: node tools/measure-uptime.mjs <playtest-log>");
+const [logPath, scope] = process.argv.slice(2);
+if (!logPath || (scope !== undefined && scope !== "--full-lobby")) {
+  console.error("Usage: node tools/measure-uptime.mjs <playtest-log> [--full-lobby]");
   process.exit(2);
 }
 
 const target = 85;
 const current = new Map();
 const completed = [];
+const openDuels = new Set();
 let peakPlayers = 0;
 let liveDuels = 0;
+let endedDuels = 0;
+let peakConcurrentDuels = 0;
+let peakFullLobbyDuels = 0;
+let reserveChecks = 0;
+let reserveViolations = 0;
+let fivePlayerPairings = 0;
 const lines = createInterface({
   input: createReadStream(logPath),
   crlfDelay: Infinity,
@@ -21,11 +28,37 @@ for await (const line of lines) {
   if (line.includes("RapidHub: starting")) {
     current.clear();
     completed.length = 0;
+    openDuels.clear();
     peakPlayers = 0;
     liveDuels = 0;
+    endedDuels = 0;
+    peakConcurrentDuels = 0;
+    peakFullLobbyDuels = 0;
+    reserveChecks = 0;
+    reserveViolations = 0;
+    fivePlayerPairings = 0;
     continue;
   }
-  if (line.includes("RapidHub: DUEL event=live ")) liveDuels += 1;
+  const duel = line.match(/RapidHub: DUEL event=(start|live|end|abort) id=(\d+)(.*)/);
+  if (duel) {
+    const [, phase, id, fields] = duel;
+    if (phase === "live" && !openDuels.has(id)) {
+      liveDuels += 1;
+      openDuels.add(id);
+      peakConcurrentDuels = Math.max(peakConcurrentDuels, openDuels.size);
+      if (current.size === 32) peakFullLobbyDuels = Math.max(peakFullLobbyDuels, openDuels.size);
+    }
+    if (phase === "end" && openDuels.delete(id)) endedDuels += 1;
+    if (phase === "abort") openDuels.delete(id);
+    const auto = fields.match(/\bsource=auto ready_before=(\d+) ready_after=(\d+)\b/);
+    if (phase === "start" && auto) {
+      const before = Number(auto[1]);
+      const after = Number(auto[2]);
+      reserveChecks += 1;
+      if (before < 5 || after < 3 || before - after !== 2) reserveViolations += 1;
+      if (before === 5 && after === 3) fivePlayerPairings += 1;
+    }
+  }
 
   const event = line.match(/RapidHub: UPTIME player=(P\d+) event=(start|sample|leave)(.*)/);
   if (!event) continue;
@@ -36,6 +69,7 @@ for await (const line of lines) {
     if (previous) completed.push(previous);
     current.set(player, null);
     peakPlayers = Math.max(peakPlayers, current.size);
+    if (current.size === 32) peakFullLobbyDuels = Math.max(peakFullLobbyDuels, openDuels.size);
     continue;
   }
   if (!current.has(player)) continue;
@@ -69,6 +103,12 @@ const partial = windows.filter((window) => !window.left).length;
 
 console.log(`Active play: ${uptime.toFixed(1)}% across ${windows.length} player windows.`);
 console.log(`Latest round: ${peakPlayers} players observed at once. Duels started: ${liveDuels}.`);
+console.log(`Duels ended: ${endedDuels}. Peak concurrent duels: ${peakConcurrentDuels}. Peak at 32 players: ${peakFullLobbyDuels}.`);
+console.log(`Automatic warmup reserve: ${reserveChecks} checks, ${reserveViolations} violations, ${fivePlayerPairings} five-to-three pairings.`);
 console.log(`Lowest player window: ${lowest.toFixed(1)}%. Windows ending at the latest sample: ${partial}.`);
 console.log(`Target: ${target}%. ${uptime >= target ? "Met" : "Below target"} in this capture.`);
-process.exitCode = uptime >= target ? 0 : 1;
+const fullLobbyPassed = peakFullLobbyDuels === 10 && endedDuels > 0 && reserveChecks > 0 && reserveViolations === 0;
+if (scope === "--full-lobby") {
+  console.log(`Full-lobby evidence: ${fullLobbyPassed ? "met" : "incomplete or failing"}. Requires ten live courts at 32 players, a completed duel, and valid reserve telemetry.`);
+}
+process.exitCode = uptime >= target && (scope !== "--full-lobby" || fullLobbyPassed) ? 0 : 1;

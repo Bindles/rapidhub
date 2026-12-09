@@ -45,6 +45,7 @@ ChallengeCooldownText<localizes> : message = "Board on cooldown · Keep fighting
 ChallengeCancelledText<localizes> : message = "Challenge cancelled"
 PendingChallengerText<localizes> : message = "Challenge accepted · Waiting for respawn"
 PendingTargetText<localizes> : message = "Waiting for challenger to respawn"
+PendingCourtText<localizes> : message = "Challenge accepted · Waiting for a court"
 ChallengeLostText<localizes> : message = "Challenge ended · Back in rotation"
 OpenChallengeText<localizes>(Seconds : int) : message = "Accept challenge at the board · {Seconds}s"
 CourseText<localizes>(Name : string) : message = "COURSE · {Name}"
@@ -1151,6 +1152,7 @@ rapid_hub_device := class(creative_device):
             set OpenChallengePartyOnly = PartyOnly
             set OpenChallengeExpiresAt = Now + ChallengeTimeout
             set State.HasOutgoing = true
+            RemoveFromQueue(Player, "challenge_posted")
 
             PartyMode := PartyLabel(PartyOnly)
             WriteLog("RapidHub: CHALLENGE event=open id={ChallengeId} challenger=P{State.PIndex} party_only={PartyMode} targets={TargetCount} at={Now}")
@@ -1184,6 +1186,8 @@ rapid_hub_device := class(creative_device):
             if (State := States[Challenger]):
                 set State.HasOutgoing = false
                 set State.CooldownUntil = GetSimulationElapsedTime() + ChallengeCooldown
+                if (Reason <> "accept", Reason <> "reset"):
+                    TryEnqueue(Challenger)
             UpdateHud(Challenger)
         ClosedAt := GetSimulationElapsedTime()
         WriteLog("RapidHub: CHALLENGE event=close id={Id} reason={Reason} at={ClosedAt}")
@@ -1257,22 +1261,24 @@ rapid_hub_device := class(creative_device):
                     if (ChallengeStarted = false, PendingChallengeActive = true):
                         spawn { WaitForPendingChallenge(Id, Challenger, Target) }
 
-    # An accepted challenge can land while one player is dead. Keep both out
-    # of the queue and start as soon as both have a live character; the
-    # 0.6 s hub respawn makes this window short. This is also the no-arena
-    # path: if the start fails, both are put back in the queue.
+    # Keep the accepted pair together while they wait for a live character
+    # or a free court. They remain in warmup combat during this window.
     TryStartPendingChallenge() : logic =
         if (PendingChallengeActive = false):
             return false
         if (Challenger := PendingChallenger?, Target := PendingTarget?):
             if (StateC := States[Challenger], StateT := States[Target]):
                 if (StateC.Bound = true, StateT.Bound = true, StateC.InDuel = false, StateT.InDuel = false, StateC.InResult = false, StateT.InResult = false, StateC.InPending = true, StateT.InPending = true, IsPresent[Challenger], IsPresent[Target]):
+                    if (FindFreeArena() < 0):
+                        SetStatus(Challenger, PendingCourtText)
+                        SetStatus(Target, PendingCourtText)
+                        return false
                     set PendingChallengeActive = false
                     set PendingChallenger = false
                     set PendingTarget = false
                     set StateC.InPending = false
                     set StateT.InPending = false
-                    DuelStarted := StartDuel(Challenger, Target)
+                    DuelStarted := StartDuel(Challenger, Target, "challenge")
                     if (DuelStarted = true):
                         return true
                     TryEnqueue(Challenger)
@@ -1449,7 +1455,7 @@ rapid_hub_device := class(creative_device):
                     if (OppState.RematchAccepted = true):
                         ClearRematchFor(Player)
                         ClearRematchFor(Opp)
-                        DuelStarted := StartDuel(Player, Opp)
+                        DuelStarted := StartDuel(Player, Opp, "rematch")
                         if (DuelStarted = false):
                             TryEnqueue(Player)
                             TryEnqueue(Opp)
@@ -1488,7 +1494,7 @@ rapid_hub_device := class(creative_device):
         if (CurrentDuel := Duels[Arena], CurrentDuel.Id = ExpectedDuelId, CurrentDuel.Active = false):
             if (set ArenaBusy[Arena] = false) {}
 
-    StartDuel(P1 : player, P2 : player) : logic =
+    StartDuel(P1 : player, P2 : player, Source : string) : logic =
         var Wait1 : float = -1.0
         var Wait2 : float = -1.0
         if (SamePlayer[P1, P2]):
@@ -1524,6 +1530,7 @@ rapid_hub_device := class(creative_device):
                 return false
 
             if (SpawnA := ArenaSpawnA[Arena], SpawnB := ArenaSpawnB[Arena]):
+                ReadyBefore := CountWarmup()
                 if (set ArenaBusy[Arena] = true) {}
                 DuelId := NextDuelId
                 set NextDuelId = NextDuelId + 1
@@ -1572,7 +1579,8 @@ rapid_hub_device := class(creative_device):
                 RemoveFromQueue(P1, "pair")
                 RemoveFromQueue(P2, "pair")
                 WriteLog("RapidHub: QUEUE event=pair duel={DuelId} arena={Arena} p1=P{State1.PIndex} p1_wait_s={Wait1} p2=P{State2.PIndex} p2_wait_s={Wait2} depth={Queue.Length} at={Now}")
-                WriteLog("RapidHub: DUEL event=start id={DuelId} arena={Arena} p1=P{State1.PIndex} p2=P{State2.PIndex} at={Now}")
+                ReadyAfter := CountWarmup()
+                WriteLog("RapidHub: DUEL event=start id={DuelId} arena={Arena} p1=P{State1.PIndex} p2=P{State2.PIndex} source={Source} ready_before={ReadyBefore} ready_after={ReadyAfter} at={Now}")
 
                 ClearChallengesFor(P1)
                 ClearChallengesFor(P2)
@@ -2057,12 +2065,12 @@ rapid_hub_device := class(creative_device):
                     if (State1.InQueue = true, State2.InQueue = true):
                         if (PairingWouldStarveHub() = true):
                             return
-                        DuelStarted := StartDuel(P1, P2)
+                        DuelStarted := StartDuel(P1, P2, "auto")
                         if (DuelStarted = false):
                             return
 
     TryEnqueue(Player : player) : void =
-        if (State := States[Player], State.InDuel = false, State.InResult = false, State.InQueue = false, State.Bound = true, State.HasRematch = false, State.InPending = false, IsPresent[Player]):
+        if (State := States[Player], State.InDuel = false, State.InResult = false, State.InQueue = false, State.Bound = true, State.HasRematch = false, State.HasOutgoing = false, State.InPending = false, IsPresent[Player]):
             Now := GetSimulationElapsedTime()
             set State.InQueue = true
             set State.QueuedAt = Now

@@ -1,5 +1,7 @@
 # RapidHub
 
+See the [release spec and roadmap](RELEASE_SPEC.md) for the gameplay contract and test criteria.
+
 Clone this repository outside a cloud-synced folder and open `RapidHub/RapidHub.uefnproject` in UEFN 44.00 or a compatible later version. Use the Epic account that owns the existing project. Run **Compile Verse**, then **Launch Session**.
 
 Fight in Reload warmup as soon as you spawn. Automatic duels begin when five players are in warmup and leave at least three there. At full capacity, 20 players duel across 10 original outdoor Zero Build courts while 12 fight in warmup. Use the Duel Board to post or accept a challenge or accept a rematch.
