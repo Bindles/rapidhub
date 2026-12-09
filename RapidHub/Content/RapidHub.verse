@@ -54,6 +54,9 @@ PerformanceText<localizes>(Wins : int, Losses : int, Draws : int, Streak : int, 
 DamageStatsText<localizes>(Dealt : int, Taken : int) : message = "Damage {Dealt} dealt · {Taken} taken"
 PersonalBestsText<localizes>(Sweeps : int, FastestWin : int) : message = "Sweeps {Sweeps} · Fastest win {FastestWin}s"
 
+WriteLog(Text : string) : void =
+    Print(Text, ?Duration := 0.0)
+
 # ------------------------------- State --------------------------------------
 
 player_state := class:
@@ -283,7 +286,7 @@ rapid_hub_device := class(creative_device):
     # ---------------------------- lifecycle --------------------------------
 
     OnBegin<override>()<suspends> : void =
-        Print("RapidHub: starting")
+        WriteLog("RapidHub: starting")
         Sleep(0.0)
         Initialize()
         ChallengeButton.InteractedWithEvent.Subscribe(OnChallengeButton)
@@ -315,14 +318,14 @@ rapid_hub_device := class(creative_device):
             Spawner.SpawnedEvent.Subscribe(OnAnySpawned)
 
         if (not (ArenaSpawnA.Length = ArenaSpawnB.Length)):
-            Print("RapidHub: WARNING - ArenaSpawnA and ArenaSpawnB must have the same length.")
+            WriteLog("RapidHub: WARNING - ArenaSpawnA and ArenaSpawnB must have the same length.")
         if (LobbySpawners.Length = 0):
-            Print("RapidHub: WARNING - add at least one LobbySpawner.")
+            WriteLog("RapidHub: WARNING - add at least one LobbySpawner.")
         if (ArenaSpawnA.Length = 0):
-            Print("RapidHub: WARNING - add at least one arena.")
+            WriteLog("RapidHub: WARNING - add at least one arena.")
         if (LoadoutGranters.Length = 0):
-            Print("RapidHub: WARNING - add loadout item granters or players will spawn empty.")
-        Print("RapidHub: {ArenaSpawnA.Length} arenas / {LobbySpawners.Length} lobby spawns wired.")
+            WriteLog("RapidHub: WARNING - add loadout item granters or players will spawn empty.")
+        WriteLog("RapidHub: {ArenaSpawnA.Length} arenas / {LobbySpawners.Length} lobby spawns wired.")
 
     OnPlayerAdded(Player : player) : void =
         StartUptimeWindow(Player, true)
@@ -446,7 +449,7 @@ rapid_hub_device := class(creative_device):
             set State.InResult = false
             set State.UptimeOpen = true
             RefreshActive(State)
-            Print("RapidHub: UPTIME player=P{State.PIndex} event=start joined_at={Now}")
+            WriteLog("RapidHub: UPTIME player=P{State.PIndex} event=start joined_at={Now}")
 
     ActiveSoFar(State : player_state, Now : float) : float =
         var Total : float = State.ActiveSeconds
@@ -460,7 +463,7 @@ rapid_hub_device := class(creative_device):
         var Pct : float = 0.0
         if (Total > 0.0):
             set Pct = 100.0 * Active / Total
-        Print("RapidHub: UPTIME player=P{State.PIndex} event={Event} active_s={Active} total_s={Total} pct={Pct}")
+        WriteLog("RapidHub: UPTIME player=P{State.PIndex} event={Event} active_s={Active} total_s={Total} pct={Pct}")
 
     FinalizeUptime(State : player_state, Event : string) : void =
         Now := GetSimulationElapsedTime()
@@ -539,7 +542,7 @@ rapid_hub_device := class(creative_device):
             if (State := States[Player], State.Bound = true):
                 return
             if (Attempts >= BindRetryCount):
-                Print("RapidHub: WARNING - character bind failed after retries; this life cannot score until the next spawn.")
+                WriteLog("RapidHub: WARNING - character bind failed after retries; this life cannot score until the next spawn.")
                 return
             set Attempts = Attempts + 1
             Sleep(BindRetryDelay)
@@ -551,11 +554,11 @@ rapid_hub_device := class(creative_device):
             Status := text_block:
                 DefaultText := WarmupText
                 DefaultTextColor := NamedColors.PaleTurquoise
-                DefaultTextSize := 18.0
-            CombatLabel := text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 15.0}
-            PerformanceLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 13.0}
-            DamageLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 13.0}
-            PersonalBestsLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 13.0}
+                DefaultTextSize := 32.0
+            CombatLabel := text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 26.0}
+            PerformanceLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 24.0}
+            DamageLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 24.0}
+            PersonalBestsLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 24.0}
 
             HudStack := stack_box:
                 Orientation := orientation.Vertical
@@ -569,7 +572,7 @@ rapid_hub_device := class(creative_device):
             HudPanel := overlay:
                 Slots := array:
                     overlay_slot:
-                        Widget := color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.68, DefaultDesiredSize := vector2{X := 304.0, Y := 0.0}}
+                        Widget := color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.68, DefaultDesiredSize := vector2{X := 590.0, Y := 0.0}}
                         HorizontalAlignment := horizontal_alignment.Fill
                         VerticalAlignment := vertical_alignment.Fill
                     overlay_slot:
@@ -790,7 +793,7 @@ rapid_hub_device := class(creative_device):
             set State.HasOutgoing = true
 
             PartyMode := PartyLabel(PartyOnly)
-            Print("RapidHub: CHALLENGE event=open id={ChallengeId} challenger=P{State.PIndex} party_only={PartyMode} targets={TargetCount} at={Now}")
+            WriteLog("RapidHub: CHALLENGE event=open id={ChallengeId} challenger=P{State.PIndex} party_only={PartyMode} targets={TargetCount} at={Now}")
             RefreshAllHuds()
             spawn { RunOpenChallenge(ChallengeId) }
 
@@ -823,7 +826,7 @@ rapid_hub_device := class(creative_device):
                 set State.CooldownUntil = GetSimulationElapsedTime() + ChallengeCooldown
             UpdateHud(Challenger)
         ClosedAt := GetSimulationElapsedTime()
-        Print("RapidHub: CHALLENGE event=close id={Id} reason={Reason} at={ClosedAt}")
+        WriteLog("RapidHub: CHALLENGE event=close id={Id} reason={Reason} at={ClosedAt}")
         RefreshAllHuds()
 
     IsOpenChallengeEligible(Player : player)<transacts> : logic =
@@ -883,7 +886,7 @@ rapid_hub_device := class(creative_device):
                     set StateT.InPending = true
                     Now := GetSimulationElapsedTime()
                     PartyMode := PartyLabel(PartyOnly)
-                    Print("RapidHub: CHALLENGE event=accept id={Id} challenger=P{StateC.PIndex} target=P{StateT.PIndex} party_only={PartyMode} at={Now}")
+                    WriteLog("RapidHub: CHALLENGE event=accept id={Id} challenger=P{StateC.PIndex} target=P{StateT.PIndex} party_only={PartyMode} at={Now}")
                     set PendingChallengeActive = true
                     set PendingChallengeId = Id
                     set PendingChallenger = option{Challenger}
@@ -975,7 +978,7 @@ rapid_hub_device := class(creative_device):
             TryEnqueue(Target)
             SetStatus(Target, ChallengeLostText)
         CancelledAt := GetSimulationElapsedTime()
-        Print("RapidHub: CHALLENGE event=pending_cancel reason={Reason} at={CancelledAt}")
+        WriteLog("RapidHub: CHALLENGE event=pending_cancel reason={Reason} at={CancelledAt}")
 
     PendingInvolves(Player : player)<transacts> : logic =
         if (Challenger := PendingChallenger?):
@@ -1029,7 +1032,7 @@ rapid_hub_device := class(creative_device):
             UpdateHud(A)
             UpdateHud(B)
             LoggedAt := GetSimulationElapsedTime()
-            Print("RapidHub: REMATCH event=offer p1=P{StateA.PIndex} p2=P{StateB.PIndex} at={LoggedAt}")
+            WriteLog("RapidHub: REMATCH event=offer p1=P{StateA.PIndex} p2=P{StateB.PIndex} at={LoggedAt}")
             spawn { ExpireRematch(A, B, OfferId) }
 
     ExpireRematch(A : player, B : player, OfferId : int)<suspends> : void =
@@ -1049,7 +1052,7 @@ rapid_hub_device := class(creative_device):
                         TryEnqueue(A)
                         TryEnqueue(B)
                         LoggedAt := GetSimulationElapsedTime()
-                        Print("RapidHub: REMATCH event=expire p1=P{StateA.PIndex} p2=P{StateB.PIndex} at={LoggedAt}")
+                        WriteLog("RapidHub: REMATCH event=expire p1=P{StateA.PIndex} p2=P{StateB.PIndex} at={LoggedAt}")
 
     ClearRematchFor(Player : player) : void =
         if (State := States[Player], State.HasRematch = true):
@@ -1183,8 +1186,8 @@ rapid_hub_device := class(creative_device):
 
                 RemoveFromQueue(P1, "pair")
                 RemoveFromQueue(P2, "pair")
-                Print("RapidHub: QUEUE event=pair duel={DuelId} arena={Arena} p1=P{State1.PIndex} p1_wait_s={Wait1} p2=P{State2.PIndex} p2_wait_s={Wait2} depth={Queue.Length} at={Now}")
-                Print("RapidHub: DUEL event=start id={DuelId} arena={Arena} p1=P{State1.PIndex} p2=P{State2.PIndex} at={Now}")
+                WriteLog("RapidHub: QUEUE event=pair duel={DuelId} arena={Arena} p1=P{State1.PIndex} p1_wait_s={Wait1} p2=P{State2.PIndex} p2_wait_s={Wait2} depth={Queue.Length} at={Now}")
+                WriteLog("RapidHub: DUEL event=start id={DuelId} arena={Arena} p1=P{State1.PIndex} p2=P{State2.PIndex} at={Now}")
 
                 ClearChallengesFor(P1)
                 ClearChallengesFor(P2)
@@ -1253,7 +1256,7 @@ rapid_hub_device := class(creative_device):
         EndDuelCountdown(CurrentDuel.P2, CurrentDuel.Arena, CurrentDuel.Id)
         LiveAt := GetSimulationElapsedTime()
         set CurrentDuel.LiveAt = option{LiveAt}
-        Print("RapidHub: DUEL event=live id={CurrentDuel.Id} arena={CurrentDuel.Arena} at={LiveAt} countdown_s={CountdownSeconds}")
+        WriteLog("RapidHub: DUEL event=live id={CurrentDuel.Id} arena={CurrentDuel.Arena} at={LiveAt} countdown_s={CountdownSeconds}")
         Deadline := LiveAt + DuelSeconds
         loop:
             if (CurrentDuel.Active = false):
@@ -1310,7 +1313,7 @@ rapid_hub_device := class(creative_device):
                 SetStatus(P, DuelAbortedText)
                 SpawnInLobby(P)
                 TryEnqueue(P)
-        Print("RapidHub: DUEL event=abort id={CurrentDuel.Id} arena={CurrentDuel.Arena} reason={Reason} at={AbortAt}")
+        WriteLog("RapidHub: DUEL event=abort id={CurrentDuel.Id} arena={CurrentDuel.Arena} reason={Reason} at={AbortAt}")
 
     # End the entry window for this arena. A rejoin or a newer duel is skipped
     # so the release cannot clear a different life's protection.
@@ -1380,7 +1383,7 @@ rapid_hub_device := class(creative_device):
                     SetStatus(WinnerOpt, Result, ?Tint := NamedColors.PaleGreen)
                 if (LoserState.InDuel = true, LoserState.LastDuelId = CurrentDuel.Id):
                     SetStatus(Loser, LoseText(CurrentDuel.ScoreOf(Loser), CurrentDuel.ScoreOf(WinnerOpt)), ?Tint := NamedColors.LightSalmon)
-                Print("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=P{WinnerState.PIndex} loser=P{LoserState.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
+                WriteLog("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=P{WinnerState.PIndex} loser=P{LoserState.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
         else:
             if (P1State := States[CurrentDuel.P1], P2State := States[CurrentDuel.P2]):
                 if (P1State.InDuel = true, P1State.LastDuelId = CurrentDuel.Id):
@@ -1391,7 +1394,7 @@ rapid_hub_device := class(creative_device):
                     set P2State.Draws = P2State.Draws + 1
                     set P2State.CombatStatsDirty = true
                     SetStatus(CurrentDuel.P2, DrawText(CurrentDuel.Score2))
-                Print("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=draw p1=P{P1State.PIndex} p2=P{P2State.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
+                WriteLog("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=draw p1=P{P1State.PIndex} p2=P{P2State.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
 
         Sleep(ResultBeat)
 
@@ -1442,7 +1445,7 @@ rapid_hub_device := class(creative_device):
                 Now := GetSimulationElapsedTime()
                 if (State.InDuel = false):
                     if (State.InResult = true):
-                        Print("RapidHub: DUEL event=lobby id={State.LastDuelId} player=P{State.PIndex} at={Now}")
+                        WriteLog("RapidHub: DUEL event=lobby id={State.LastDuelId} player=P{State.PIndex} at={Now}")
                     set State.InResult = false
                 set State.Bound = false
                 set State.SpawnSerial = State.SpawnSerial + 1
@@ -1622,7 +1625,7 @@ rapid_hub_device := class(creative_device):
             set State.InQueue = true
             set State.QueuedAt = Now
             set Queue = Queue + array{Player}
-            Print("RapidHub: QUEUE event=enqueue player=P{State.PIndex} depth={Queue.Length} at={Now}")
+            WriteLog("RapidHub: QUEUE event=enqueue player=P{State.PIndex} depth={Queue.Length} at={Now}")
 
     RemoveFromQueue(Player : player, Reason : string) : void =
         var Wait : float = -1.0
@@ -1636,7 +1639,7 @@ rapid_hub_device := class(creative_device):
                 Now := GetSimulationElapsedTime()
                 if (State.QueuedAt >= 0.0):
                     set Wait = Now - State.QueuedAt
-                Print("RapidHub: QUEUE event=leave player=P{State.PIndex} reason={Reason} wait_s={Wait} depth={Queue.Length} at={Now}")
+                WriteLog("RapidHub: QUEUE event=leave player=P{State.PIndex} reason={Reason} wait_s={Wait} depth={Queue.Length} at={Now}")
             set State.InQueue = false
             set State.QueuedAt = -1.0
 
