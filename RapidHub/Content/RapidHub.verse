@@ -14,10 +14,10 @@ using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 # ============================================================================
-# RAPIDHUB - zero-queue 1v1 matchmaking engine for UEFN
+# ENDLESS 1v1 ZB - zero-queue 1v1 matchmaking engine for UEFN
 #
 # One persistent island. 32 players spawn into a warmup FFA. The device pairs
-# players into up to 10 enclosed arenas. Waiting for a 1v1 is spent fighting
+# players into up to 10 enclosed courses. Waiting for a 1v1 is spent fighting
 # in the warmup, so "matchmaking time" is active play time.
 #
 # The map/arenas are built in UEFN. This file only owns the rules and flow.
@@ -27,7 +27,7 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 
 # ------------------------------- UI text ------------------------------------
 
-WarmupText<localizes> : message = "Reload warmup · Duels auto-match"
+WarmupText<localizes> : message = "ENDLESS 1v1 ZB · warmup FFA · duels auto-match"
 ChallengeSentText<localizes> : message = "Challenge posted · Use board to cancel"
 RematchReadyText<localizes>(Seconds : int) : message = "Accept rematch at the board · {Seconds}s"
 RematchWaitingText<localizes> : message = "Waiting for opponent to accept"
@@ -47,6 +47,10 @@ PendingChallengerText<localizes> : message = "Challenge accepted · Waiting for 
 PendingTargetText<localizes> : message = "Waiting for challenger to respawn"
 ChallengeLostText<localizes> : message = "Challenge ended · Back in rotation"
 OpenChallengeText<localizes>(Seconds : int) : message = "Accept challenge at the board · {Seconds}s"
+CourseText<localizes>(Name : string) : message = "COURSE · {Name}"
+SeasonText<localizes>(SeasonNo : int, Wins : int, Losses : int, Draws : int, Points : int, Rank : int, Players : int) : message = "SEASON {SeasonNo} · {Wins}W {Losses}L {Draws}D · {Points} pts · #{Rank} of {Players}"
+CareerText<localizes>(Wins : int, Losses : int, Draws : int, Elims : int, Deaths : int, Best : int, Fastest : string) : message = "CAREER · {Wins}W {Losses}L {Draws}D · {Elims}E/{Deaths}D · best elim run {Best} · fastest {Fastest}"
+BoardText<localizes>(Title : string, Line : string) : message = "BOARD · {Title} · {Line}"
 
 DuelScoreText<localizes>(MyScore : int, TheirScore : int, Target : int, Seconds : int) : message = "{MyScore}–{TheirScore} · First to {Target} · {Seconds}s"
 CombatStatsText<localizes>(Score : int, Real : int, Reload : int, RealDeaths : int, ReloadDeaths : int) : message = "Score {Score}   ·   Duel {Real}E/{RealDeaths}D   ·   Reload {Reload}E/{ReloadDeaths}D"
@@ -83,6 +87,7 @@ player_state := class:
     var InCountdown : logic = false
     # True from duel end until the player is spawned back into the hub.
     var InResult : logic = false
+    var ResultNoticeUntil : float = 0.0
     var InQueue : logic = false
     var HasOutgoing : logic = false
     var HasRematch : logic = false
@@ -115,6 +120,9 @@ player_state := class:
     var UptimeOpen : logic = false
     var LastDuelId : int = 0
     var QueuedAt : float = -1.0
+    # A loss recorded while the player is no longer present cannot be written
+    # to the per-player map. Hold it here and apply it on the next join.
+    var PendingSeasonLoss : int = 0
 
 hud_state := class:
     Canvas : canvas
@@ -123,6 +131,10 @@ hud_state := class:
     PerformanceLabel : text_block
     DamageLabel : text_block
     PersonalBestsLabel : text_block
+    CourseLabel : text_block
+    SeasonLabel : text_block
+    CareerLabel : text_block
+    BoardLabel : text_block
     # Cleared on leave so a rejoin rebuilds the HUD instead of reusing a
     # canvas that belonged to the old player UI.
     var Valid : logic = true
@@ -133,10 +145,17 @@ duel := class:
     P2 : player
     Id : int = 0
     StartedAt : float = 0.0
+    StartingElims1 : int = 0
+    StartingElims2 : int = 0
+    StartingDeaths1 : int = 0
+    StartingDeaths2 : int = 0
     var LiveAt : ?float = false
     var Score1 : int = 0
     var Score2 : int = 0
     var Active : logic = true
+    # Only one finish path may claim a duel. This closes the race between a
+    # winning elimination, a leave on that point, and a rejoin cleanup.
+    var ResultClaimed : logic = false
 
     Other(Player : player) : player =
         if (Player = P1):
@@ -155,6 +174,42 @@ duel := class:
             set Score1 = Score1 + 1
         else:
             set Score2 = Score2 + 1
+
+    RealElims(Player : player, Total : int) : int =
+        Total - (if (Player = P1) then StartingElims1 else StartingElims2)
+
+    RealDeaths(Player : player, Total : int) : int =
+        Total - (if (Player = P1) then StartingDeaths1 else StartingDeaths2)
+
+# Persistable season record. UEFN loads one record per player, per island.
+# It is readable only while that player is in the session and cannot be
+# enumerated, so it supports a personal record and a live lobby rank, not a
+# global named board.
+season_profile := class<final><persistable>:
+    Season : int = 1
+    Wins : int = 0
+    Losses : int = 0
+    Draws : int = 0
+    Points : int = 0
+    Matches : int = 0
+
+var SeasonProfiles : weak_map(player, season_profile) = map{}
+
+# Lifetime record. This is the second and last persistent per-player map;
+# UEFN allows at most two. It survives season resets.
+career_profile := class<final><persistable>:
+    Wins : int = 0
+    Losses : int = 0
+    Draws : int = 0
+    Points : int = 0
+    Matches : int = 0
+    Eliminations : int = 0
+    Deaths : int = 0
+    BestStreak : int = 0
+    # Centiseconds. 0 means no fastest win recorded yet.
+    FastestWinCs : int = 0
+
+var CareerProfiles : weak_map(player, career_profile) = map{}
 
 # ------------------------------- Device -------------------------------------
 
@@ -184,7 +239,7 @@ rapid_hub_device := class(creative_device):
     @editable
     ChallengeButton : button_device = button_device{}
 
-    # Tunables
+    # Keep individual duels short so the warmup population rotates.
     @editable
     ElimsToWin : int = 3
 
@@ -205,7 +260,7 @@ rapid_hub_device := class(creative_device):
     RespawnDelay : float = 1.0
 
     @editable
-    LobbyRespawnDelay : float = 0.6
+    LobbyRespawnDelay : float = 0.3
 
     # Island Spawn Immunity Time must be 0. Verse owns protection per spawn:
     # 0.5 s in the hub (0 disables), 1.0 s on an arena respawn, and arena
@@ -225,8 +280,9 @@ rapid_hub_device := class(creative_device):
     BindRetryDelay : float = 0.25
 
     # Briefly show the result before returning both players to live warmup.
+    # This is a 0.2 s beat, not a result screen: re-pair is the next step.
     @editable
-    ResultBeat : float = 0.35
+    ResultBeat : float = 0.2
 
     # Periodic structured uptime samples. 0 disables samples; leave logs remain.
     @editable
@@ -256,13 +312,21 @@ rapid_hub_device := class(creative_device):
     @editable
     EnablePartyChallenges : logic = true
 
-    # Automatic pairing leaves three players in warmup by default.
+    # Automatic pairing leaves three combat-ready players in warmup.
     @editable
     WarmupReserve : int = 3
 
-    # Keep the warmup active when the island is full.
+    # Ten courses are wired. The matcher never uses an index above this.
     @editable
     MaxActiveArenas : int = 10
+
+    # Course names shown on the HUD. Order matches ArenaSpawnA.
+    @editable
+    ArenaNames : []string = array{"Rapid Classic", "Tilted Block", "Container Yard", "Frozen Pond", "Desert Ruins", "Jungle Temple", "Bunker", "Foundry", "Rooftops", "The Pit"}
+
+    # Season number for persistent player records. Bump it to reset the season.
+    @editable
+    Season : int = 1
 
     var States : [player]player_state = map{}
     var Huds : [player]hud_state = map{}
@@ -282,6 +346,8 @@ rapid_hub_device := class(creative_device):
     var NextPlayerIndex : int = 1
     var NextDuelId : int = 1
     var NextRematchOfferId : int = 1
+    # Rotates the in-session board through eight stats every 6 s.
+    var SessionBoardIndex : int = 0
 
     # ---------------------------- lifecycle --------------------------------
 
@@ -296,13 +362,14 @@ rapid_hub_device := class(creative_device):
         # Players who were already in the island when the device started still
         # need state and UI. SetupPlayer starts the bind retry; the join
         # fallback enqueues them once their character is bound.
-        for (Player : GetPlayspace().GetPlayers()):
+        for (Player : PresentPlayers()):
             spawn { SetupExistingPlayer(Player) }
 
         spawn { MatchLoop() }
-        spawn { RematchLoop() }
+        spawn { WarmupStatusLoop() }
         spawn { UptimeLoop() }
         spawn { CombatStatsLoop() }
+        spawn { BoardLoop() }
 
     Initialize() : void =
         var Index : int = 0
@@ -326,8 +393,12 @@ rapid_hub_device := class(creative_device):
         if (LoadoutGranters.Length = 0):
             WriteLog("RapidHub: WARNING - add loadout item granters or players will spawn empty.")
         WriteLog("RapidHub: {ArenaSpawnA.Length} arenas / {LobbySpawners.Length} lobby spawns wired.")
+        WriteLog("RapidHub: rules first-to-{ElimsToWin} cap={DuelSeconds}s result={ResultBeat}s relobby={LobbyRespawnDelay}s reserve={WarmupReserve} season={Season} courses={MaxActiveArenas}")
+        WriteLog("RapidHub: participants={GetPlayspace().GetParticipants().Length} players={PresentPlayers().Length}")
 
     OnPlayerAdded(Player : player) : void =
+        EnsureSeasonProfile(Player)
+        EnsureCareerProfile(Player)
         StartUptimeWindow(Player, true)
         JoinPlayer(Player)
 
@@ -335,12 +406,18 @@ rapid_hub_device := class(creative_device):
     # flag, invalidate the old HUD and start a fresh uptime window; Wins stay.
     JoinPlayer(Player : player) : void =
         EnsureState(Player)
+        EnsureSeasonProfile(Player)
+        ApplyPendingSeasonLoss(Player)
         # A rejoin that raced PlayerRemoved can still hold an old duel. Finish
-        # it for the opponent before clearing the stale flags below.
-        if (State := States[Player], State.InDuel = true):
+        # it for the opponent before clearing the stale flags below. If the
+        # result is already claimed, the running finish owns the transition.
+        if (State := States[Player], State.InDuel = true, State.InResult = false):
             if (CurrentDuel := Duels[State.DuelArena], CurrentDuel.Active = true, CurrentDuel.Id = State.LastDuelId):
                 Opponent := CurrentDuel.Other(Player)
-                spawn { FinishDuel(CurrentDuel, option{Opponent}) }
+                if (IsPresent[Opponent]):
+                    spawn { FinishDuel(CurrentDuel, option{Opponent}) }
+                else:
+                    spawn { FinishDuel(CurrentDuel, false) }
         if (OpenChallengeActive = true, Challenger := OpenChallenger?, SamePlayer[Challenger, Player]):
             CloseOpenChallenge("reset")
         if (PendingChallengeActive = true, PendingInvolves(Player) = true):
@@ -375,6 +452,7 @@ rapid_hub_device := class(creative_device):
             set State.Bound = false
             set State.SpawnSerial = State.SpawnSerial + 1
             set State.InResult = false
+            set State.ResultNoticeUntil = 0.0
             set State.LastDuelId = 0
             RefreshActive(State)
         RemoveFromQueue(Player, "reset")
@@ -385,6 +463,7 @@ rapid_hub_device := class(creative_device):
         if (not IsPresent[Player]):
             return
         EnsureState(Player)
+        ApplyPendingSeasonLoss(Player)
         if (State := States[Player]):
             Serial := State.SpawnSerial
             spawn { BindCharacterWithRetry(Player, Serial) }
@@ -408,6 +487,151 @@ rapid_hub_device := class(creative_device):
         NewState := player_state{ PIndex := NextPlayerIndex }
         set NextPlayerIndex = NextPlayerIndex + 1
         if (set States[Player] = NewState) {}
+
+    # ---------------------------- season record -----------------------------
+
+    # A missing or old-season record is replaced on join. The write is failable
+    # for a player who leaves during setup, so it is guarded.
+    EnsureSeasonProfile(Player : player) : void =
+        if (Existing := SeasonProfiles[Player], Existing.Season = Season):
+            return
+        if (set SeasonProfiles[Player] = season_profile{Season := Season}) {}
+
+    SeasonProfileFor(Player : player) : season_profile =
+        EnsureSeasonProfile(Player)
+        if (Profile := SeasonProfiles[Player]):
+            return Profile
+        return season_profile{Season := Season}
+
+    # A win is 3 points, a draw is 1. The record persists across sessions.
+    RecordSeasonWin(Player : player) : void =
+        if (not IsPresent[Player]):
+            return
+        Old := SeasonProfileFor(Player)
+        NewProfile := season_profile:
+            Season := Old.Season
+            Wins := Old.Wins + 1
+            Losses := Old.Losses
+            Draws := Old.Draws
+            Points := Old.Points + 3
+            Matches := Old.Matches + 1
+        if (set SeasonProfiles[Player] = NewProfile) {}
+        if (State := States[Player]):
+            set State.CombatStatsDirty = true
+
+    RecordSeasonLoss(Player : player) : void =
+        if (not IsPresent[Player]):
+            if (State := States[Player]):
+                set State.PendingSeasonLoss = State.PendingSeasonLoss + 1
+            return
+        Old := SeasonProfileFor(Player)
+        NewProfile := season_profile:
+            Season := Old.Season
+            Wins := Old.Wins
+            Losses := Old.Losses + 1
+            Draws := Old.Draws
+            Points := Old.Points
+            Matches := Old.Matches + 1
+        if (set SeasonProfiles[Player] = NewProfile) {}
+        if (State := States[Player]):
+            set State.CombatStatsDirty = true
+
+    # Apply losses that happened after the client had already left. The write
+    # is only possible once the player is present again; if they never return,
+    # UEFN cannot persist that loss. The pending count is the honest limit.
+    ApplyPendingSeasonLoss(Player : player) : void =
+        if (State := States[Player], State.PendingSeasonLoss > 0, IsPresent[Player]):
+            Count := State.PendingSeasonLoss
+            set State.PendingSeasonLoss = 0
+            Old := SeasonProfileFor(Player)
+            NewProfile := season_profile:
+                Season := Old.Season
+                Wins := Old.Wins
+                Losses := Old.Losses + Count
+                Draws := Old.Draws
+                Points := Old.Points
+                Matches := Old.Matches + Count
+            if (set SeasonProfiles[Player] = NewProfile) {}
+            set State.CombatStatsDirty = true
+
+    # ---------------------------- career record -----------------------------
+
+    EnsureCareerProfile(Player : player) : void =
+        if (CareerProfiles[Player]):
+            return
+        if (set CareerProfiles[Player] = career_profile{}) {}
+
+    CareerProfileFor(Player : player) : career_profile =
+        EnsureCareerProfile(Player)
+        if (Profile := CareerProfiles[Player]):
+            return Profile
+        return career_profile{}
+
+    # Kind: 0 win, 1 loss, 2 draw. Combat totals come from elimination events.
+    # A player who left cannot be written; the season pending-loss path is the
+    # only carry-over for that case.
+    RecordCareerResult(Player : player, Kind : int, Elims : int, Deaths : int, BestStreak : int, FastestCs : int) : void =
+        if (not IsPresent[Player]):
+            return
+        Old := CareerProfileFor(Player)
+        var AddWin : int = 0
+        var AddLoss : int = 0
+        var AddDraw : int = 0
+        var AddPoints : int = 0
+        if (Kind = 0):
+            set AddWin = 1
+            set AddPoints = 3
+        else:
+            if (Kind = 1):
+                set AddLoss = 1
+            else:
+                set AddDraw = 1
+                set AddPoints = 1
+        var BestFastest : int = Old.FastestWinCs
+        if (FastestCs > 0):
+            if (BestFastest = 0):
+                set BestFastest = FastestCs
+            else:
+                set BestFastest = Min(BestFastest, FastestCs)
+        NewProfile := career_profile:
+            Wins := Old.Wins + AddWin
+            Losses := Old.Losses + AddLoss
+            Draws := Old.Draws + AddDraw
+            Points := Old.Points + AddPoints
+            Matches := Old.Matches + 1
+            Eliminations := Old.Eliminations + Elims
+            Deaths := Old.Deaths + Deaths
+            BestStreak := Max(Old.BestStreak, BestStreak)
+            FastestWinCs := BestFastest
+        if (set CareerProfiles[Player] = NewProfile) {}
+        if (State := States[Player]):
+            set State.CombatStatsDirty = true
+
+    RecordSeasonDraw(Player : player) : void =
+        if (not IsPresent[Player]):
+            return
+        Old := SeasonProfileFor(Player)
+        NewProfile := season_profile:
+            Season := Old.Season
+            Wins := Old.Wins
+            Losses := Old.Losses
+            Draws := Old.Draws + 1
+            Points := Old.Points + 1
+            Matches := Old.Matches + 1
+        if (set SeasonProfiles[Player] = NewProfile) {}
+        if (State := States[Player]):
+            set State.CombatStatsDirty = true
+
+    # Place among the players in this session. Ties share a place.
+    SeasonRank(Player : player) : int =
+        MyProfile := SeasonProfileFor(Player)
+        var Place : int = 1
+        for (Other : PresentPlayers()):
+            if (not SamePlayer[Other, Player]):
+                OtherProfile := SeasonProfileFor(Other)
+                if (OtherProfile.Points > MyProfile.Points):
+                    set Place = Place + 1
+        return Place
 
     # ---------------------------- uptime logger -----------------------------
 
@@ -481,7 +705,7 @@ rapid_hub_device := class(creative_device):
 
     TryBindCharacter(Player : player, Serial : int) : void =
         if (State := States[Player], State.Bound = false, State.SpawnSerial = Serial):
-            if (Char := Player.GetFortCharacter[]):
+            if (Char := Player.GetFortCharacter[], Char.IsActive[]):
                 for (Subscription : State.CombatSubscriptions):
                     Subscription.Cancel()
                 set State.CombatSubscriptions = array{
@@ -559,6 +783,10 @@ rapid_hub_device := class(creative_device):
             PerformanceLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 24.0}
             DamageLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 24.0}
             PersonalBestsLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 24.0}
+            CourseLabel := text_block{DefaultTextColor := NamedColors.Khaki, DefaultTextSize := 22.0}
+            SeasonLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 22.0}
+            CareerLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 22.0}
+            BoardLabel := text_block{DefaultTextColor := NamedColors.Khaki, DefaultTextSize := 20.0}
 
             HudStack := stack_box:
                 Orientation := orientation.Vertical
@@ -568,6 +796,10 @@ rapid_hub_device := class(creative_device):
                     stack_box_slot{Widget := PerformanceLabel, HorizontalAlignment := horizontal_alignment.Left}
                     stack_box_slot{Widget := DamageLabel, HorizontalAlignment := horizontal_alignment.Left}
                     stack_box_slot{Widget := PersonalBestsLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := CourseLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := SeasonLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := CareerLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := BoardLabel, HorizontalAlignment := horizontal_alignment.Left}
 
             HudPanel := overlay:
                 Slots := array:
@@ -589,7 +821,7 @@ rapid_hub_device := class(creative_device):
                         Widget := HudPanel
 
             PlayerUI.AddWidget(HudCanvas)
-            if (set Huds[Player] = hud_state{Canvas := HudCanvas, Status := Status, CombatLabel := CombatLabel, PerformanceLabel := PerformanceLabel, DamageLabel := DamageLabel, PersonalBestsLabel := PersonalBestsLabel, Valid := true}) {}
+            if (set Huds[Player] = hud_state{Canvas := HudCanvas, Status := Status, CombatLabel := CombatLabel, PerformanceLabel := PerformanceLabel, DamageLabel := DamageLabel, PersonalBestsLabel := PersonalBestsLabel, CourseLabel := CourseLabel, SeasonLabel := SeasonLabel, CareerLabel := CareerLabel, BoardLabel := BoardLabel, Valid := true}) {}
             PersonalBestsLabel.SetVisibility(widget_visibility.Collapsed)
             RefreshCombatStats(Player)
             UpdateHud(Player)
@@ -597,9 +829,112 @@ rapid_hub_device := class(creative_device):
     CombatStatsLoop()<suspends> : void =
         loop:
             Sleep(2.0)
-            for (Player : GetPlayspace().GetPlayers()):
-                if (State := States[Player], State.CombatStatsDirty = true):
+            for (Player : PresentPlayers()):
+                if (State := States[Player]):
                     RefreshCombatStats(Player)
+
+    # ---------------------------- session boards ----------------------------
+
+    BoardTitle(Board : int) : string =
+        if (Board = 0):
+            return "POINTS"
+        if (Board = 1):
+            return "WINS"
+        if (Board = 2):
+            return "ELIMS"
+        if (Board = 3):
+            return "DEATHS"
+        if (Board = 4):
+            return "ELIM RUN"
+        if (Board = 5):
+            return "FASTEST"
+        if (Board = 6):
+            return "MATCHES"
+        "DRAWS"
+
+    BoardValue(Player : player, Board : int) : int =
+        # Read the map directly. SeasonProfileFor can create a record, and a
+        # write is not allowed in this board-scoring context.
+        if (State := States[Player], Profile := SeasonProfiles[Player]):
+            if (Board = 0):
+                return Profile.Points
+            if (Board = 1):
+                return State.Wins
+            if (Board = 2):
+                return State.DuelElims
+            if (Board = 3):
+                return State.DuelDeaths
+            if (Board = 4):
+                return State.BestStreak
+            if (Board = 5):
+                if (Fastest := State.FastestWin?, Seconds := Round[Fastest]):
+                    return 100000 - Seconds
+                return 0
+            if (Board = 6):
+                return Profile.Matches
+            if (Board = 7):
+                return State.Draws
+        0
+
+    BoardValueText(Value : int, Board : int) : string =
+        if (Board = 5, Value > 0):
+            return "{100000 - Value}s"
+        "{Value}"
+
+    SessionBoardText() : message =
+        var B1 : int = -1
+        var B2 : int = -1
+        var B3 : int = -1
+        var N1 : string = "—"
+        var N2 : string = "—"
+        var N3 : string = "—"
+        for (Player : PresentPlayers()):
+            Value := BoardValue(Player, SessionBoardIndex)
+            if (Value > 0):
+                var Label : string = "—"
+                if (State := States[Player]):
+                    set Label = "P{State.PIndex}"
+                if (Value > B1):
+                    set B3 = B2
+                    set N3 = N2
+                    set B2 = B1
+                    set N2 = N1
+                    set B1 = Value
+                    set N1 = Label
+                else:
+                    if (Value > B2):
+                        set B3 = B2
+                        set N3 = N2
+                        set B2 = Value
+                        set N2 = Label
+                    else:
+                        if (Value > B3):
+                            set B3 = Value
+                            set N3 = Label
+        Title := BoardTitle(SessionBoardIndex)
+        if (B1 < 0):
+            return BoardText(Title, "no scores")
+        var Line : string = "{N1} {BoardValueText(B1, SessionBoardIndex)}"
+        if (B2 >= 0):
+            set Line = "{Line} · {N2} {BoardValueText(B2, SessionBoardIndex)}"
+        if (B3 >= 0):
+            set Line = "{Line} · {N3} {BoardValueText(B3, SessionBoardIndex)}"
+        BoardText(Title, Line)
+
+    RefreshBoard() : void =
+        Msg := SessionBoardText()
+        for (Player : PresentPlayers()):
+            if (Hud := Huds[Player], Hud.Valid = true):
+                Hud.BoardLabel.SetText(Msg)
+
+    BoardLoop()<suspends> : void =
+        loop:
+            Sleep(6.0)
+            if (SessionBoardIndex >= 7):
+                set SessionBoardIndex = 0
+            else:
+                set SessionBoardIndex = SessionBoardIndex + 1
+            RefreshBoard()
 
     RefreshCombatStats(Player : player) : void =
         if (State := States[Player], Hud := Huds[Player], Hud.Valid = true):
@@ -612,12 +947,28 @@ rapid_hub_device := class(creative_device):
             if (Fastest := State.FastestWin?, Seconds := Ceil[Fastest]):
                 Hud.PersonalBestsLabel.SetText(PersonalBestsText(State.CleanSweeps, Seconds))
                 Hud.PersonalBestsLabel.SetVisibility(widget_visibility.Visible)
+            Present := PresentPlayers()
+            Profile := SeasonProfileFor(Player)
+            Rank := SeasonRank(Player)
+            Hud.SeasonLabel.SetText(SeasonText(Profile.Season, Profile.Wins, Profile.Losses, Profile.Draws, Profile.Points, Rank, Present.Length))
+            Career := CareerProfileFor(Player)
+            var FastestLabel : string = "—"
+            if (Career.FastestWinCs > 0):
+                if (Seconds := Round[Career.FastestWinCs * 0.01]):
+                    set FastestLabel = "{Seconds}s"
+            Hud.CareerLabel.SetText(CareerText(Career.Wins, Career.Losses, Career.Draws, Career.Eliminations, Career.Deaths, Career.BestStreak, FastestLabel))
+            Hud.BoardLabel.SetText(SessionBoardText())
 
     UpdateHud(Player : player) : void =
         if (State := States[Player], Hud := Huds[Player], Hud.Valid = true, IsPresent[Player]):
-            # Keep the result visible through the return to the warmup.
-            if (State.InResult = true):
+            # Let players read the score while they are already back and fighting.
+            if (State.InResult = true or GetSimulationElapsedTime() < State.ResultNoticeUntil):
                 return
+            if (State.InDuel = true, State.DuelArena >= 0):
+                Hud.CourseLabel.SetText(CourseText(ArenaName(State.DuelArena)))
+                Hud.CourseLabel.SetVisibility(widget_visibility.Visible)
+            else:
+                Hud.CourseLabel.SetVisibility(widget_visibility.Collapsed)
             Hud.Status.SetTextColor(NamedColors.PaleTurquoise)
             if (State.InPending = true):
                 if (LocalPendingChallenger := PendingChallenger?):
@@ -657,8 +1008,13 @@ rapid_hub_device := class(creative_device):
             Hud.Status.SetTextColor(Tint)
             Hud.Status.SetText(Msg)
 
+    ShowResultNotice(Player : player, Result : message, Tint : color) : void =
+        if (State := States[Player], IsPresent[Player]):
+            set State.ResultNoticeUntil = GetSimulationElapsedTime() + 2.5
+            SetStatus(Player, Result, ?Tint := Tint)
+
     RefreshAllHuds() : void =
-        for (Player : GetPlayspace().GetPlayers()):
+        for (Player : PresentPlayers()):
             UpdateHud(Player)
 
     OpenChallengeSecondsLeft() : int =
@@ -683,14 +1039,17 @@ rapid_hub_device := class(creative_device):
             set Seconds = Rounded
         return Seconds
 
-    # ShowRematch writes the offer once; this ticker keeps the 15 s countdown
-    # live for both players until the offer expires or is accepted.
-    RematchLoop()<suspends> : void =
+    WarmupStatusLoop()<suspends> : void =
         loop:
             Sleep(0.5)
-            for (Player : GetPlayspace().GetPlayers()):
-                if (State := States[Player], State.HasRematch = true, State.RematchAccepted = false):
-                    UpdateHud(Player)
+            Now := GetSimulationElapsedTime()
+            for (Player : PresentPlayers()):
+                if (State := States[Player]):
+                    if (State.ResultNoticeUntil > 0.0, Now >= State.ResultNoticeUntil):
+                        set State.ResultNoticeUntil = 0.0
+                        UpdateHud(Player)
+                    else if (State.HasRematch = true, State.RematchAccepted = false):
+                        UpdateHud(Player)
 
     # ---------------------------- challenge flow ---------------------------
 
@@ -706,6 +1065,7 @@ rapid_hub_device := class(creative_device):
                 return
             if (State.InResult = true):
                 return
+            set State.ResultNoticeUntil = 0.0
             if (PendingChallengeActive = true):
                 if (LocalPendingChallenger := PendingChallenger?):
                     if (SamePlayer[LocalPendingChallenger, Player]):
@@ -775,7 +1135,7 @@ rapid_hub_device := class(creative_device):
                 set PartyOnly = true
 
             var TargetCount : int = 0
-            for (Other : GetPlayspace().GetPlayers()):
+            for (Other : PresentPlayers()):
                 if (IsOpenChallengeEligibleFor(Other, Player, PartyOnly) = true):
                     set TargetCount = TargetCount + 1
 
@@ -835,7 +1195,7 @@ rapid_hub_device := class(creative_device):
         false
 
     HasEligibleOpenTarget()<transacts> : logic =
-        for (Other : GetPlayspace().GetPlayers()):
+        for (Other : PresentPlayers()):
             if (IsOpenChallengeEligible(Other) = true):
                 return true
         false
@@ -864,7 +1224,7 @@ rapid_hub_device := class(creative_device):
         false
 
     HasEligiblePartyTarget(Challenger : player)<transacts> : logic =
-        for (Other : GetPlayspace().GetPlayers()):
+        for (Other : PresentPlayers()):
             if (not SamePlayer[Other, Challenger]):
                 if (IsOpenChallengeEligibleFor(Other, Challenger, true) = true):
                     return true
@@ -1098,14 +1458,28 @@ rapid_hub_device := class(creative_device):
 
     # ---------------------------- arena / matches --------------------------
 
+    ArenaName(Arena : int) : string =
+        if (Name := ArenaNames[Arena]):
+            return Name
+        return "Course {Arena + 1}"
+
+    # Pick a random free course, not the first free index. Ten identical
+    # shells would otherwise feel like one course.
     FindFreeArena() : int =
-        var Found : int = -1
+        var Free : []int = array{}
         var Index : int = 0
+        # Both spawner arrays must have this index. A short B array must not
+        # create a duel that can never place its second player.
         for (Spawner : ArenaSpawnA):
-            if (Found = -1, Index < MaxActiveArenas, Busy := ArenaBusy[Index], Busy = false):
-                set Found = Index
+            if (Index < MaxActiveArenas, Index < ArenaSpawnB.Length, Busy := ArenaBusy[Index], Busy = false):
+                set Free = Free + array{Index}
             set Index = Index + 1
-        return Found
+        if (Free.Length = 0):
+            return -1
+        Slot := GetRandomInt(0, Free.Length - 1)
+        if (Chosen := Free[Slot]):
+            return Chosen
+        return -1
 
     # ArenaBusy is only released by the duel that still owns the slot. A
     # delayed finish or rejoin cleanup must not free a newer duel that reused
@@ -1154,18 +1528,29 @@ rapid_hub_device := class(creative_device):
                 DuelId := NextDuelId
                 set NextDuelId = NextDuelId + 1
                 Now := GetSimulationElapsedTime()
-                NewDuel := duel{Id := DuelId, Arena := Arena, P1 := P1, P2 := P2, StartedAt := Now}
+                NewDuel := duel:
+                    Id := DuelId
+                    Arena := Arena
+                    P1 := P1
+                    P2 := P2
+                    StartedAt := Now
+                    StartingElims1 := State1.DuelElims
+                    StartingElims2 := State2.DuelElims
+                    StartingDeaths1 := State1.DuelDeaths
+                    StartingDeaths2 := State2.DuelDeaths
                 if (set Duels[Arena] = NewDuel) {}
 
                 set State1.InDuel = true
                 set State1.DuelArena = Arena
                 set State1.InCountdown = true
                 set State1.InResult = false
+                set State1.ResultNoticeUntil = 0.0
                 set State1.LastDuelId = DuelId
                 set State2.InDuel = true
                 set State2.DuelArena = Arena
                 set State2.InCountdown = true
                 set State2.InResult = false
+                set State2.ResultNoticeUntil = 0.0
                 set State2.LastDuelId = DuelId
                 # Invalidate the lobby life before the spawner moves them.
                 # Otherwise the readiness handshake could freeze the old
@@ -1261,6 +1646,18 @@ rapid_hub_device := class(creative_device):
         loop:
             if (CurrentDuel.Active = false):
                 return
+            # Presence watchdog. PlayerRemovedEvent can be delayed or missed;
+            # without this, a leaver can hold the court until the 3:00 cap and
+            # the absent player can be awarded the result.
+            if (not IsPresent[CurrentDuel.P1]):
+                if (IsPresent[CurrentDuel.P2]):
+                    FinishDuel(CurrentDuel, option{CurrentDuel.P2}, ?ByForfeit := true)
+                else:
+                    FinishDuel(CurrentDuel, false)
+                return
+            if (not IsPresent[CurrentDuel.P2]):
+                FinishDuel(CurrentDuel, option{CurrentDuel.P1}, ?ByForfeit := true)
+                return
             Remaining := Deadline - GetSimulationElapsedTime()
             if (Remaining <= 0.0):
                 break
@@ -1292,12 +1689,21 @@ rapid_hub_device := class(creative_device):
             return
         # A leave during the readiness handshake is a forfeit, not an abort.
         # OnPlayerRemoved normally starts this finish; the check closes the
-        # race if the aborted entry reaches here first.
+        # race if the aborted entry reaches here first. A claimed result is
+        # already owned by FinishDuel, so do not start a second one.
         if (not IsPresent[CurrentDuel.P1]):
-            spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P2}, ?ByForfeit := true) }
+            if (P1State := States[CurrentDuel.P1], P1State.InResult = false):
+                if (IsPresent[CurrentDuel.P2]):
+                    spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P2}, ?ByForfeit := true) }
+                else:
+                    spawn { FinishDuel(CurrentDuel, false) }
             return
         if (not IsPresent[CurrentDuel.P2]):
-            spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P1}, ?ByForfeit := true) }
+            if (P2State := States[CurrentDuel.P2], P2State.InResult = false):
+                if (IsPresent[CurrentDuel.P1]):
+                    spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P1}, ?ByForfeit := true) }
+                else:
+                    spawn { FinishDuel(CurrentDuel, false) }
             return
         set CurrentDuel.Active = false
         AbortAt := GetSimulationElapsedTime()
@@ -1346,6 +1752,11 @@ rapid_hub_device := class(creative_device):
         FreezeForResult(CurrentDuel.P2, CurrentDuel.Arena, CurrentDuel.Id)
 
     FinishDuel(CurrentDuel : duel, Winner : ?player, ?ByForfeit : logic = false)<suspends> : void =
+        # One claim only. A leave on the winning point, a rejoin cleanup and the
+        # elimination finish can all reach here in the same frame.
+        if (CurrentDuel.ResultClaimed = true):
+            return
+        set CurrentDuel.ResultClaimed = true
         if (CurrentDuel.Active = false):
             return
         set CurrentDuel.Active = false
@@ -1359,14 +1770,32 @@ rapid_hub_device := class(creative_device):
         EnsureUI(CurrentDuel.P1)
         EnsureUI(CurrentDuel.P2)
 
-        if (WinnerOpt := Winner?):
+        # If the named winner is gone, the player still in the island gets the
+        # forfeit win. If both are gone, the result is a cleanup with no award.
+        # A fastest win must be a real first-to-5 win. A cap win or a forfeit
+        # can be shorter, and must not set a record nobody earned.
+        var FastCs : int = 0
+
+        var WinnerToUse : ?player = false
+        if (Candidate := Winner?):
+            if (IsPresent[Candidate]):
+                set WinnerToUse = option{Candidate}
+            else:
+                Other := CurrentDuel.Other(Candidate)
+                if (IsPresent[Other]):
+                    set WinnerToUse = option{Other}
+
+        if (WinnerOpt := WinnerToUse?):
+            if (ByForfeit = false, CurrentDuel.ScoreOf(WinnerOpt) >= ElimsToWin):
+                if (LiveAt := CurrentDuel.LiveAt?, Rounded := Round[(FinishAt - LiveAt) * 100.0]):
+                    set FastCs = Rounded
             Loser := CurrentDuel.Other(WinnerOpt)
             if (WinnerState := States[WinnerOpt], LoserState := States[Loser]):
                 if (WinnerState.LastDuelId = CurrentDuel.Id):
                     set WinnerState.Wins = WinnerState.Wins + 1
                     set WinnerState.Score = WinnerState.Score + 5
                     set WinnerState.CombatStatsDirty = true
-                    if (CurrentDuel.ScoreOf(WinnerOpt) >= ElimsToWin):
+                    if (ByForfeit = false, CurrentDuel.ScoreOf(WinnerOpt) >= ElimsToWin):
                         if (CurrentDuel.ScoreOf(Loser) = 0):
                             set WinnerState.CleanSweeps = WinnerState.CleanSweeps + 1
                         if (LiveAt := CurrentDuel.LiveAt?):
@@ -1375,30 +1804,37 @@ rapid_hub_device := class(creative_device):
                                 set WinnerState.FastestWin = option{Min(Previous, FightSeconds)}
                             else:
                                 set WinnerState.FastestWin = option{FightSeconds}
+                    RecordSeasonWin(WinnerOpt)
+                    RecordCareerResult(WinnerOpt, 0, CurrentDuel.RealElims(WinnerOpt, WinnerState.DuelElims), CurrentDuel.RealDeaths(WinnerOpt, WinnerState.DuelDeaths), WinnerState.BestStreak, FastCs)
                 if (LoserState.LastDuelId = CurrentDuel.Id):
                     set LoserState.Losses = LoserState.Losses + 1
                     set LoserState.CombatStatsDirty = true
+                    RecordSeasonLoss(Loser)
+                    RecordCareerResult(Loser, 1, CurrentDuel.RealElims(Loser, LoserState.DuelElims), CurrentDuel.RealDeaths(Loser, LoserState.DuelDeaths), LoserState.BestStreak, 0)
                 if (WinnerState.InDuel = true, WinnerState.LastDuelId = CurrentDuel.Id):
                     Result := if (ByForfeit = true) then ForfeitWinText else WinText(CurrentDuel.ScoreOf(WinnerOpt), CurrentDuel.ScoreOf(Loser))
-                    SetStatus(WinnerOpt, Result, ?Tint := NamedColors.PaleGreen)
-                if (LoserState.InDuel = true, LoserState.LastDuelId = CurrentDuel.Id):
-                    SetStatus(Loser, LoseText(CurrentDuel.ScoreOf(Loser), CurrentDuel.ScoreOf(WinnerOpt)), ?Tint := NamedColors.LightSalmon)
+                    ShowResultNotice(WinnerOpt, Result, NamedColors.PaleGreen)
+                if (LoserState.InDuel = true, LoserState.LastDuelId = CurrentDuel.Id, IsPresent[Loser]):
+                    ShowResultNotice(Loser, LoseText(CurrentDuel.ScoreOf(Loser), CurrentDuel.ScoreOf(WinnerOpt)), NamedColors.LightSalmon)
                 WriteLog("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=P{WinnerState.PIndex} loser=P{LoserState.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
         else:
             if (P1State := States[CurrentDuel.P1], P2State := States[CurrentDuel.P2]):
-                if (P1State.InDuel = true, P1State.LastDuelId = CurrentDuel.Id):
+                if (P1State.InDuel = true, P1State.LastDuelId = CurrentDuel.Id, IsPresent[CurrentDuel.P1]):
                     set P1State.Draws = P1State.Draws + 1
                     set P1State.CombatStatsDirty = true
-                    SetStatus(CurrentDuel.P1, DrawText(CurrentDuel.Score1))
-                if (P2State.InDuel = true, P2State.LastDuelId = CurrentDuel.Id):
+                    RecordSeasonDraw(CurrentDuel.P1)
+                    RecordCareerResult(CurrentDuel.P1, 2, CurrentDuel.RealElims(CurrentDuel.P1, P1State.DuelElims), CurrentDuel.RealDeaths(CurrentDuel.P1, P1State.DuelDeaths), P1State.BestStreak, 0)
+                    ShowResultNotice(CurrentDuel.P1, DrawText(CurrentDuel.Score1), NamedColors.PaleTurquoise)
+                if (P2State.InDuel = true, P2State.LastDuelId = CurrentDuel.Id, IsPresent[CurrentDuel.P2]):
                     set P2State.Draws = P2State.Draws + 1
                     set P2State.CombatStatsDirty = true
-                    SetStatus(CurrentDuel.P2, DrawText(CurrentDuel.Score2))
+                    RecordSeasonDraw(CurrentDuel.P2)
+                    RecordCareerResult(CurrentDuel.P2, 2, CurrentDuel.RealElims(CurrentDuel.P2, P2State.DuelElims), CurrentDuel.RealDeaths(CurrentDuel.P2, P2State.DuelDeaths), P2State.BestStreak, 0)
+                    ShowResultNotice(CurrentDuel.P2, DrawText(CurrentDuel.Score2), NamedColors.PaleTurquoise)
                 WriteLog("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=draw p1=P{P1State.PIndex} p2=P{P2State.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
 
         Sleep(ResultBeat)
 
-        var BothStillInDuel : logic = true
         var P1Still : logic = false
         var P2Still : logic = false
         for (P : array{CurrentDuel.P1, CurrentDuel.P2}):
@@ -1412,29 +1848,19 @@ rapid_hub_device := class(creative_device):
                     set P1Still = true
                 else:
                     set P2Still = true
-            else:
-                set BothStillInDuel = false
 
         FreeArenaIfIdle(CurrentDuel.Arena, CurrentDuel.Id)
 
-        # Offer the rematch before either player is spawned back into the hub.
-        # The rematch state then blocks TryEnqueue, so the 0.5 s match loop
-        # cannot steal one of them between the lobby spawn and the board.
-        if (BothStillInDuel = true):
-            if (WinnerOpt := Winner?):
-                Loser := CurrentDuel.Other(WinnerOpt)
-                EnsureUI(WinnerOpt)
-                EnsureUI(Loser)
-                ShowRematch(WinnerOpt, Loser)
-            else:
-                EnsureUI(CurrentDuel.P1)
-                EnsureUI(CurrentDuel.P2)
-                ShowRematch(CurrentDuel.P1, CurrentDuel.P2)
+        # Instant re-pair: no rematch queue hold. Both players spawn back into
+        # the warmup and re-enter the queue as soon as the character binds.
+        # The open challenge board is the rematch path; it never blocks pairing.
 
         if (P1Still = true):
             SpawnInLobby(CurrentDuel.P1)
+            spawn { RecoverLobbySpawn(CurrentDuel.P1, CurrentDuel.Id) }
         if (P2Still = true):
             SpawnInLobby(CurrentDuel.P2)
+            spawn { RecoverLobbySpawn(CurrentDuel.P2, CurrentDuel.Id) }
 
     # ---------------------------- spawn / death ----------------------------
 
@@ -1556,6 +1982,25 @@ rapid_hub_device := class(creative_device):
                 Index := GetRandomInt(0, LobbySpawners.Length - 1)
                 if (Spawner := LobbySpawners[Index]):
                     Spawner.SpawnPlayer(Player)
+                    return
+                # A disabled or invalid random index must not strand the
+                # player in the result state. Fall back to the start pad.
+                if (First := LobbySpawners[0]):
+                    First.SpawnPlayer(Player)
+                    return
+            WriteLog("RapidHub: WARNING - no lobby spawner available; player cannot respawn.")
+
+    # A spawner can be disabled, or its event can be missed. If the player is
+    # still in the result state with no arena and no spawn, put them back in
+    # the queue instead of leaving them out of the match forever.
+    RecoverLobbySpawn(Player : player, DuelId : int)<suspends> : void =
+        Sleep(2.0)
+        if (State := States[Player], State.InResult = true, State.InDuel = false, State.LastDuelId = DuelId, IsPresent[Player]):
+            set State.InResult = false
+            RefreshActive(State)
+            TryEnqueue(Player)
+            SetStatus(Player, DuelAbortedText)
+            WriteLog("RapidHub: WARNING - no lobby spawn after duel {DuelId}; requeued P{State.PIndex}")
 
     # ---------------------------- queue ------------------------------------
 
@@ -1564,19 +2009,16 @@ rapid_hub_device := class(creative_device):
             Sleep(0.5)
             TryPair()
 
-    # Present players who are not in a duel: the warmup population.
+    # Count players who are currently able to fight in warmup.
     CountWarmup()<transacts> : int =
         var Count : int = 0
-        for (Player : GetPlayspace().GetPlayers()):
-            if (State := States[Player], State.InDuel = false, State.InResult = false):
+        for (Player : PresentPlayers()):
+            if (State := States[Player], State.InDuel = false, State.InResult = false, State.Bound = true):
                 set Count = Count + 1
         return Count
 
-    # Present players, which decides whether the reserve is active at all.
-    # Pulling two players from warmup requires five by default.
     PairingWouldStarveHub()<transacts> : logic =
-        Warmup := CountWarmup()
-        return logic{Warmup < WarmupReserve + 2}
+        return logic{CountWarmup() < WarmupReserve + 2}
 
     TryPair() : void =
         if (Queue.Length >= 2):
@@ -1668,10 +2110,15 @@ rapid_hub_device := class(creative_device):
                 set State.UptimeOpen = false
 
             RemoveFromQueue(Player, "leave")
-            if (State.InDuel = true):
+            # If the winning point already set InResult, the running finish owns
+            # the result. Do not spawn a second forfeit that could flip it.
+            if (State.InDuel = true, State.InResult = false):
                 if (CurrentDuel := Duels[State.DuelArena], CurrentDuel.Active = true, CurrentDuel.Id = State.LastDuelId):
                     Opponent := CurrentDuel.Other(Player)
-                    spawn { FinishDuel(CurrentDuel, option{Opponent}, ?ByForfeit := true) }
+                    if (IsPresent[Opponent]):
+                        spawn { FinishDuel(CurrentDuel, option{Opponent}, ?ByForfeit := true) }
+                    else:
+                        spawn { FinishDuel(CurrentDuel, false) }
 
             # Close an offer this player was running, or a pending challenge
             # they were part of. If they were the last eligible acceptor, the
@@ -1699,15 +2146,17 @@ rapid_hub_device := class(creative_device):
     SameParty(A : player, B : player)<transacts><decides> : void =
         A.GetLocalParty() = B.GetLocalParty()
 
+    # GetPlayers() excludes Test Players and some NPC-backed participants.
+    PresentPlayers()<transacts> : []player =
+        GetPlayspace().GetPlayers()
+
     IsPresent(Player : player)<transacts><decides> : void =
-        var Found : logic = false
-        for (P : GetPlayspace().GetPlayers()):
-            if (SamePlayer[P, Player]):
-                set Found = true
-        Found = true
+        Player.IsActive[]
 
     SetupExistingPlayer(Player : player)<suspends> : void =
         Sleep(1.0)
+        EnsureSeasonProfile(Player)
+        EnsureCareerProfile(Player)
         StartUptimeWindow(Player, false)
         SetupPlayer(Player)
 

@@ -1,10 +1,10 @@
-# Outdoor arena prototype and performance plan
+# Court design and performance plan
 
 RapidHub has 10 duel courts and a central warmup for up to 32 players. Automatic matchmaking leaves at least three players in warmup. Ten occupied courts use 20 players and leave 12 in warmup.
 
-## Outdoor courts
+## Court interiors
 
-The courts use rocky sand, stone perimeters, boulders, scattered trees, wooden cover and grass tufts. Court 1 has additional scenery from the prototype. Courts 2–10 reuse a smaller set of assets while preserving their existing two-sided cover and raised positions. The warmup uses the same materials and keeps its spread of spawn pads, low cover and platforms.
+Rapid Classic, Jungle Temple, and The Pit use a shared grass-and-worn-soil material. Tilted Block, Container Yard, Frozen Pond, Desert Ruins, Bunker, Foundry, and Rooftops use surfaces and props suited to those settings. The courts reuse trees, boulders, center cover, short steps, and mirrored flank obstacles where those fit the theme. The small changes to wing positions vary the side lanes while preserving the distance between spawn pads and the central cover.
 
 ## Arena direction
 
