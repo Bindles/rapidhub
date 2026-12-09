@@ -27,31 +27,32 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 
 # ------------------------------- UI text ------------------------------------
 
-WarmupText<localizes> : message = "WARMUP - fighting until a 1v1 opens"
-ChallengeSentText<localizes> : message = "CHALLENGE OPEN - WAITING"
-RematchReadyText<localizes>(Seconds : int) : message = "REMATCH READY - ACCEPT AT THE BOARD ({Seconds}s)"
-RematchWaitingText<localizes> : message = "REMATCH READY - WAITING FOR YOUR OPPONENT"
-DuelStartingText<localizes> : message = "DUEL FOUND - get ready"
-WinText<localizes> : message = "YOU WIN - back to the warmup"
-LoseText<localizes> : message = "YOU LOSE - back to the warmup"
-DrawText<localizes> : message = "DRAW - back to the warmup"
-NoTargetsText<localizes> : message = "NO ONE FREE TO CHALLENGE - keep warming up"
-NoArenaText<localizes> : message = "ALL ARENAS BUSY - stay ready"
-DuelAbortedText<localizes> : message = "DUEL CANCELLED - back to the warmup"
-ChallengeNotEligibleText<localizes> : message = "CANNOT ACCEPT NOW - KEEP FIGHTING"
-ChallengeBusyText<localizes> : message = "CHALLENGE BOARD BUSY - TRY AGAIN"
-ChallengeCooldownText<localizes> : message = "CHALLENGE COOLDOWN - KEEP FIGHTING"
-ChallengeCancelledText<localizes> : message = "CHALLENGE CANCELLED"
-PendingChallengerText<localizes> : message = "CHALLENGE ACCEPTED - WAITING FOR RESPAWN"
-PendingTargetText<localizes> : message = "WAITING FOR THE CHALLENGER TO RESPAWN"
-ChallengeLostText<localizes> : message = "CHALLENGE LOST - BACK IN THE QUEUE"
-OpenChallengeText<localizes>(Seconds : int) : message = "OPEN CHALLENGE - ACCEPT AT THE BOARD ({Seconds}s)"
+WarmupText<localizes> : message = "Reload warmup · Duels auto-match"
+ChallengeSentText<localizes> : message = "Challenge posted · Use board to cancel"
+RematchReadyText<localizes>(Seconds : int) : message = "Accept rematch at the board · {Seconds}s"
+RematchWaitingText<localizes> : message = "Waiting for opponent to accept"
+DuelStartingText<localizes>(Target : int) : message = "Get ready · First to {Target}"
+WinText<localizes>(MyScore : int, TheirScore : int) : message = "Victory · {MyScore}–{TheirScore}"
+ForfeitWinText<localizes> : message = "Victory · Opponent left"
+LoseText<localizes>(MyScore : int, TheirScore : int) : message = "Defeat · {MyScore}–{TheirScore}"
+DrawText<localizes>(Score : int) : message = "Draw · {Score}–{Score}"
+NoTargetsText<localizes> : message = "No challengers free · Keep fighting"
+NoArenaText<localizes> : message = "Courts full · Keep fighting"
+DuelAbortedText<localizes> : message = "Duel cancelled · Returning to warmup"
+ChallengeNotEligibleText<localizes> : message = "Offer unavailable · Keep fighting"
+ChallengeBusyText<localizes> : message = "Board busy · Keep fighting"
+ChallengeCooldownText<localizes> : message = "Board on cooldown · Keep fighting"
+ChallengeCancelledText<localizes> : message = "Challenge cancelled"
+PendingChallengerText<localizes> : message = "Challenge accepted · Waiting for respawn"
+PendingTargetText<localizes> : message = "Waiting for challenger to respawn"
+ChallengeLostText<localizes> : message = "Challenge ended · Back in rotation"
+OpenChallengeText<localizes>(Seconds : int) : message = "Accept challenge at the board · {Seconds}s"
 
-DuelScoreText<localizes>(MyScore : int, TheirScore : int) : message = "DUEL - YOU {MyScore} : {TheirScore}"
-CombatStatsText<localizes>(Score : int, Real : int, Reload : int, RealDeaths : int, ReloadDeaths : int) : message = "Score {Score}  |  Real {Real} E / {RealDeaths} D  |  Reload {Reload} E / {ReloadDeaths} D"
-PerformanceText<localizes>(Wins : int, Losses : int, Draws : int, Streak : int, Best : int) : message = "Duels {Wins}W {Losses}L {Draws}D  |  Streak {Streak} / Best {Best}"
-DamageStatsText<localizes>(Dealt : int, Taken : int) : message = "Player damage {Dealt} dealt / {Taken} taken"
-PersonalBestsText<localizes>(Sweeps : int, FastestWin : int) : message = "Clean sweeps {Sweeps}  |  Fastest finished win {FastestWin}s"
+DuelScoreText<localizes>(MyScore : int, TheirScore : int, Target : int, Seconds : int) : message = "{MyScore}–{TheirScore} · First to {Target} · {Seconds}s"
+CombatStatsText<localizes>(Score : int, Real : int, Reload : int, RealDeaths : int, ReloadDeaths : int) : message = "Score {Score}   ·   Duel {Real}E/{RealDeaths}D   ·   Reload {Reload}E/{ReloadDeaths}D"
+PerformanceText<localizes>(Wins : int, Losses : int, Draws : int, Streak : int, Best : int) : message = "{Wins}W {Losses}L {Draws}D   ·   Elim streak {Streak} (best {Best})"
+DamageStatsText<localizes>(Dealt : int, Taken : int) : message = "Damage {Dealt} dealt · {Taken} taken"
+PersonalBestsText<localizes>(Sweeps : int, FastestWin : int) : message = "Sweeps {Sweeps} · Fastest win {FastestWin}s"
 
 # ------------------------------- State --------------------------------------
 
@@ -129,6 +130,7 @@ duel := class:
     P2 : player
     Id : int = 0
     StartedAt : float = 0.0
+    var LiveAt : ?float = false
     var Score1 : int = 0
     var Score2 : int = 0
     var Active : logic = true
@@ -272,6 +274,7 @@ rapid_hub_device := class(creative_device):
     var PendingChallengeActive : logic = false
     var PendingChallenger : ?player = false
     var PendingTarget : ?player = false
+    var PendingChallengeId : int = 0
     var NextChallengeId : int = 0
     var NextPlayerIndex : int = 1
     var NextDuelId : int = 1
@@ -547,29 +550,40 @@ rapid_hub_device := class(creative_device):
         if (PlayerUI := GetPlayerUI[Player]):
             Status := text_block:
                 DefaultText := WarmupText
-                DefaultTextColor := NamedColors.White
-            CombatLabel := text_block{DefaultTextColor := NamedColors.White}
-            PerformanceLabel := text_block{DefaultTextColor := NamedColors.White}
-            DamageLabel := text_block{DefaultTextColor := NamedColors.White}
-            PersonalBestsLabel := text_block{DefaultTextColor := NamedColors.White}
+                DefaultTextColor := NamedColors.PaleTurquoise
+                DefaultTextSize := 18.0
+            CombatLabel := text_block{DefaultTextColor := NamedColors.White, DefaultTextSize := 15.0}
+            PerformanceLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 13.0}
+            DamageLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 13.0}
+            PersonalBestsLabel := text_block{DefaultTextColor := NamedColors.Gainsboro, DefaultTextSize := 13.0}
 
             HudStack := stack_box:
                 Orientation := orientation.Vertical
                 Slots := array:
-                    stack_box_slot{Widget := Status}
-                    stack_box_slot{Widget := CombatLabel}
-                    stack_box_slot{Widget := PerformanceLabel}
-                    stack_box_slot{Widget := DamageLabel}
-                    stack_box_slot{Widget := PersonalBestsLabel}
+                    stack_box_slot{Widget := Status, HorizontalAlignment := horizontal_alignment.Left, Padding := margin{Bottom := 5.0}}
+                    stack_box_slot{Widget := CombatLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := PerformanceLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := DamageLabel, HorizontalAlignment := horizontal_alignment.Left}
+                    stack_box_slot{Widget := PersonalBestsLabel, HorizontalAlignment := horizontal_alignment.Left}
+
+            HudPanel := overlay:
+                Slots := array:
+                    overlay_slot:
+                        Widget := color_block{DefaultColor := NamedColors.Black, DefaultOpacity := 0.68, DefaultDesiredSize := vector2{X := 304.0, Y := 0.0}}
+                        HorizontalAlignment := horizontal_alignment.Fill
+                        VerticalAlignment := vertical_alignment.Fill
+                    overlay_slot:
+                        Widget := HudStack
+                        HorizontalAlignment := horizontal_alignment.Left
+                        Padding := margin{Left := 12.0, Right := 12.0, Top := 8.0, Bottom := 8.0}
 
             HudCanvas := canvas:
                 Slots := array:
                     canvas_slot:
                         Anchors := anchors{Minimum := vector2{X := 0.02, Y := 0.08}, Maximum := vector2{X := 0.02, Y := 0.08}}
-                        Offsets := margin{Top := 0.0, Left := 0.0, Right := 700.0, Bottom := 140.0}
                         Alignment := vector2{X := 0.0, Y := 0.0}
                         SizeToContent := true
-                        Widget := HudStack
+                        Widget := HudPanel
 
             PlayerUI.AddWidget(HudCanvas)
             if (set Huds[Player] = hud_state{Canvas := HudCanvas, Status := Status, CombatLabel := CombatLabel, PerformanceLabel := PerformanceLabel, DamageLabel := DamageLabel, PersonalBestsLabel := PersonalBestsLabel, Valid := true}) {}
@@ -598,6 +612,10 @@ rapid_hub_device := class(creative_device):
 
     UpdateHud(Player : player) : void =
         if (State := States[Player], Hud := Huds[Player], Hud.Valid = true, IsPresent[Player]):
+            # Keep the result visible through the return to the warmup.
+            if (State.InResult = true):
+                return
+            Hud.Status.SetTextColor(NamedColors.PaleTurquoise)
             if (State.InPending = true):
                 if (LocalPendingChallenger := PendingChallenger?):
                     if (SamePlayer[LocalPendingChallenger, Player]):
@@ -613,18 +631,15 @@ rapid_hub_device := class(creative_device):
                 else:
                     Hud.Status.SetText(RematchReadyText(RematchSecondsLeft(State)))
                 return
-            # The result beat owns the status line until the lobby spawn.
-            # A challenge refresh must not replace Win/Lose/Draw with a score.
-            if (State.InResult = true):
-                return
             if (State.InDuel = true):
+                Hud.Status.SetTextColor(NamedColors.Khaki)
                 # Entry waiting and the 1 s countdown are not a 0-0 duel. Keep
                 # the readiness message until EndDuelCountdown.
                 if (State.InCountdown = true):
-                    Hud.Status.SetText(DuelStartingText)
+                    Hud.Status.SetText(DuelStartingText(ElimsToWin))
                     return
-                if (CurrentDuel := Duels[State.DuelArena]):
-                    Hud.Status.SetText(DuelScoreText(CurrentDuel.ScoreOf(Player), CurrentDuel.ScoreOf(CurrentDuel.Other(Player))))
+                if (CurrentDuel := Duels[State.DuelArena], LiveAt := CurrentDuel.LiveAt?, Seconds := Ceil[Max(0.0, LiveAt + DuelSeconds - GetSimulationElapsedTime())]):
+                    Hud.Status.SetText(DuelScoreText(CurrentDuel.ScoreOf(Player), CurrentDuel.ScoreOf(CurrentDuel.Other(Player)), ElimsToWin, Seconds))
                     return
             if (State.HasOutgoing = true):
                 Hud.Status.SetText(ChallengeSentText)
@@ -634,8 +649,9 @@ rapid_hub_device := class(creative_device):
                 return
             Hud.Status.SetText(WarmupText)
 
-    SetStatus(Player : player, Msg : message) : void =
+    SetStatus(Player : player, Msg : message, ?Tint : color = NamedColors.PaleTurquoise) : void =
         if (Hud := Huds[Player], Hud.Valid = true, IsPresent[Player]):
+            Hud.Status.SetTextColor(Tint)
             Hud.Status.SetText(Msg)
 
     RefreshAllHuds() : void =
@@ -869,13 +885,14 @@ rapid_hub_device := class(creative_device):
                     PartyMode := PartyLabel(PartyOnly)
                     Print("RapidHub: CHALLENGE event=accept id={Id} challenger=P{StateC.PIndex} target=P{StateT.PIndex} party_only={PartyMode} at={Now}")
                     set PendingChallengeActive = true
+                    set PendingChallengeId = Id
                     set PendingChallenger = option{Challenger}
                     set PendingTarget = option{Target}
                     SetStatus(Challenger, PendingChallengerText)
                     SetStatus(Target, PendingTargetText)
                     ChallengeStarted := TryStartPendingChallenge()
-                    if (ChallengeStarted = false):
-                        spawn { WaitForPendingChallenge(Challenger, Target) }
+                    if (ChallengeStarted = false, PendingChallengeActive = true):
+                        spawn { WaitForPendingChallenge(Id, Challenger, Target) }
 
     # An accepted challenge can land while one player is dead. Keep both out
     # of the queue and start as soon as both have a live character; the
@@ -902,12 +919,14 @@ rapid_hub_device := class(creative_device):
                     return false
         false
 
-    WaitForPendingChallenge(Challenger : player, Target : player)<suspends> : void =
+    WaitForPendingChallenge(Id : int, Challenger : player, Target : player)<suspends> : void =
         var Elapsed : float = 0.0
         loop:
             Sleep(0.25)
             set Elapsed = Elapsed + 0.25
             if (PendingChallengeActive = false):
+                return
+            if (PendingChallengeId <> Id):
                 return
             if (not IsPresent[Challenger]):
                 CancelPendingChallenge("challenger_left")
@@ -1225,8 +1244,6 @@ rapid_hub_device := class(creative_device):
         if (FrozenB = false):
             AbortDuel(CurrentDuel, "entry_lost")
             return
-        SetStatus(CurrentDuel.P1, DuelStartingText)
-        SetStatus(CurrentDuel.P2, DuelStartingText)
         Sleep(CountdownSeconds)
         # A leave or finish during the countdown owns the next transition.
         # Do not release result stasis or start a live window for it.
@@ -1235,11 +1252,18 @@ rapid_hub_device := class(creative_device):
         EndDuelCountdown(CurrentDuel.P1, CurrentDuel.Arena, CurrentDuel.Id)
         EndDuelCountdown(CurrentDuel.P2, CurrentDuel.Arena, CurrentDuel.Id)
         LiveAt := GetSimulationElapsedTime()
+        set CurrentDuel.LiveAt = option{LiveAt}
         Print("RapidHub: DUEL event=live id={CurrentDuel.Id} arena={CurrentDuel.Arena} at={LiveAt} countdown_s={CountdownSeconds}")
-        UpdateHud(CurrentDuel.P1)
-        UpdateHud(CurrentDuel.P2)
-
-        Sleep(DuelSeconds)
+        Deadline := LiveAt + DuelSeconds
+        loop:
+            if (CurrentDuel.Active = false):
+                return
+            Remaining := Deadline - GetSimulationElapsedTime()
+            if (Remaining <= 0.0):
+                break
+            UpdateHud(CurrentDuel.P1)
+            UpdateHud(CurrentDuel.P2)
+            Sleep(Min(1.0, Remaining))
         if (CurrentDuel.Active = true):
             if (CurrentDuel.Score1 = CurrentDuel.Score2):
                 FinishDuel(CurrentDuel, false)
@@ -1267,10 +1291,10 @@ rapid_hub_device := class(creative_device):
         # OnPlayerRemoved normally starts this finish; the check closes the
         # race if the aborted entry reaches here first.
         if (not IsPresent[CurrentDuel.P1]):
-            spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P2}) }
+            spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P2}, ?ByForfeit := true) }
             return
         if (not IsPresent[CurrentDuel.P2]):
-            spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P1}) }
+            spawn { FinishDuel(CurrentDuel, option{CurrentDuel.P1}, ?ByForfeit := true) }
             return
         set CurrentDuel.Active = false
         AbortAt := GetSimulationElapsedTime()
@@ -1318,7 +1342,7 @@ rapid_hub_device := class(creative_device):
         FreezeForResult(CurrentDuel.P1, CurrentDuel.Arena, CurrentDuel.Id)
         FreezeForResult(CurrentDuel.P2, CurrentDuel.Arena, CurrentDuel.Id)
 
-    FinishDuel(CurrentDuel : duel, Winner : ?player)<suspends> : void =
+    FinishDuel(CurrentDuel : duel, Winner : ?player, ?ByForfeit : logic = false)<suspends> : void =
         if (CurrentDuel.Active = false):
             return
         set CurrentDuel.Active = false
@@ -1342,28 +1366,31 @@ rapid_hub_device := class(creative_device):
                     if (CurrentDuel.ScoreOf(WinnerOpt) >= ElimsToWin):
                         if (CurrentDuel.ScoreOf(Loser) = 0):
                             set WinnerState.CleanSweeps = WinnerState.CleanSweeps + 1
-                        if (Previous := WinnerState.FastestWin?):
-                            set WinnerState.FastestWin = option{Min(Previous, Duration)}
-                        else:
-                            set WinnerState.FastestWin = option{Duration}
+                        if (LiveAt := CurrentDuel.LiveAt?):
+                            FightSeconds := FinishAt - LiveAt
+                            if (Previous := WinnerState.FastestWin?):
+                                set WinnerState.FastestWin = option{Min(Previous, FightSeconds)}
+                            else:
+                                set WinnerState.FastestWin = option{FightSeconds}
                 if (LoserState.LastDuelId = CurrentDuel.Id):
                     set LoserState.Losses = LoserState.Losses + 1
                     set LoserState.CombatStatsDirty = true
                 if (WinnerState.InDuel = true, WinnerState.LastDuelId = CurrentDuel.Id):
-                    SetStatus(WinnerOpt, WinText)
+                    Result := if (ByForfeit = true) then ForfeitWinText else WinText(CurrentDuel.ScoreOf(WinnerOpt), CurrentDuel.ScoreOf(Loser))
+                    SetStatus(WinnerOpt, Result, ?Tint := NamedColors.PaleGreen)
                 if (LoserState.InDuel = true, LoserState.LastDuelId = CurrentDuel.Id):
-                    SetStatus(Loser, LoseText)
+                    SetStatus(Loser, LoseText(CurrentDuel.ScoreOf(Loser), CurrentDuel.ScoreOf(WinnerOpt)), ?Tint := NamedColors.LightSalmon)
                 Print("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=P{WinnerState.PIndex} loser=P{LoserState.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
         else:
             if (P1State := States[CurrentDuel.P1], P2State := States[CurrentDuel.P2]):
                 if (P1State.InDuel = true, P1State.LastDuelId = CurrentDuel.Id):
                     set P1State.Draws = P1State.Draws + 1
                     set P1State.CombatStatsDirty = true
-                    SetStatus(CurrentDuel.P1, DrawText)
+                    SetStatus(CurrentDuel.P1, DrawText(CurrentDuel.Score1))
                 if (P2State.InDuel = true, P2State.LastDuelId = CurrentDuel.Id):
                     set P2State.Draws = P2State.Draws + 1
                     set P2State.CombatStatsDirty = true
-                    SetStatus(CurrentDuel.P2, DrawText)
+                    SetStatus(CurrentDuel.P2, DrawText(CurrentDuel.Score2))
                 Print("RapidHub: DUEL event=end id={CurrentDuel.Id} arena={CurrentDuel.Arena} winner=draw p1=P{P1State.PIndex} p2=P{P2State.PIndex} score={CurrentDuel.Score1}-{CurrentDuel.Score2} duration_s={Duration} at={FinishAt}")
 
         Sleep(ResultBeat)
@@ -1641,7 +1668,7 @@ rapid_hub_device := class(creative_device):
             if (State.InDuel = true):
                 if (CurrentDuel := Duels[State.DuelArena], CurrentDuel.Active = true, CurrentDuel.Id = State.LastDuelId):
                     Opponent := CurrentDuel.Other(Player)
-                    spawn { FinishDuel(CurrentDuel, option{Opponent}) }
+                    spawn { FinishDuel(CurrentDuel, option{Opponent}, ?ByForfeit := true) }
 
             # Close an offer this player was running, or a pending challenge
             # they were part of. If they were the last eligible acceptor, the
