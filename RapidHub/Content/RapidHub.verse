@@ -1269,7 +1269,8 @@ rapid_hub_device := class(creative_device):
         if (Challenger := PendingChallenger?, Target := PendingTarget?):
             if (StateC := States[Challenger], StateT := States[Target]):
                 if (StateC.Bound = true, StateT.Bound = true, StateC.InDuel = false, StateT.InDuel = false, StateC.InResult = false, StateT.InResult = false, StateC.InPending = true, StateT.InPending = true, IsPresent[Challenger], IsPresent[Target]):
-                    if (FindFreeArena() < 0):
+                    AvailableCourt := FindFreeArena()
+                    if (AvailableCourt < 0):
                         SetStatus(Challenger, PendingCourtText)
                         SetStatus(Target, PendingCourtText)
                         return false

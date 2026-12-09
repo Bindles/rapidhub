@@ -10,7 +10,7 @@ if (!logPath || (scope !== undefined && scope !== "--full-lobby")) {
 const target = 85;
 const current = new Map();
 const completed = [];
-const openDuels = new Set();
+const openDuels = new Map();
 let peakPlayers = 0;
 let liveDuels = 0;
 let endedDuels = 0;
@@ -19,6 +19,7 @@ let peakFullLobbyDuels = 0;
 let reserveChecks = 0;
 let reserveViolations = 0;
 let fivePlayerPairings = 0;
+let courtConflicts = 0;
 const lines = createInterface({
   input: createReadStream(logPath),
   crlfDelay: Infinity,
@@ -37,16 +38,22 @@ for await (const line of lines) {
     reserveChecks = 0;
     reserveViolations = 0;
     fivePlayerPairings = 0;
+    courtConflicts = 0;
     continue;
   }
   const duel = line.match(/RapidHub: DUEL event=(start|live|end|abort) id=(\d+)(.*)/);
   if (duel) {
     const [, phase, id, fields] = duel;
     if (phase === "live" && !openDuels.has(id)) {
-      liveDuels += 1;
-      openDuels.add(id);
-      peakConcurrentDuels = Math.max(peakConcurrentDuels, openDuels.size);
-      if (current.size === 32) peakFullLobbyDuels = Math.max(peakFullLobbyDuels, openDuels.size);
+      const arena = fields.match(/\barena=(\d+)\b/)?.[1];
+      if (arena !== undefined) {
+        if ([...openDuels.values()].includes(arena)) courtConflicts += 1;
+        liveDuels += 1;
+        openDuels.set(id, arena);
+        const occupiedCourts = new Set(openDuels.values()).size;
+        peakConcurrentDuels = Math.max(peakConcurrentDuels, occupiedCourts);
+        if (current.size === 32) peakFullLobbyDuels = Math.max(peakFullLobbyDuels, occupiedCourts);
+      }
     }
     if (phase === "end" && openDuels.delete(id)) endedDuels += 1;
     if (phase === "abort") openDuels.delete(id);
@@ -69,7 +76,7 @@ for await (const line of lines) {
     if (previous) completed.push(previous);
     current.set(player, null);
     peakPlayers = Math.max(peakPlayers, current.size);
-    if (current.size === 32) peakFullLobbyDuels = Math.max(peakFullLobbyDuels, openDuels.size);
+    if (current.size === 32) peakFullLobbyDuels = Math.max(peakFullLobbyDuels, new Set(openDuels.values()).size);
     continue;
   }
   if (!current.has(player)) continue;
@@ -104,10 +111,10 @@ const partial = windows.filter((window) => !window.left).length;
 console.log(`Active play: ${uptime.toFixed(1)}% across ${windows.length} player windows.`);
 console.log(`Latest round: ${peakPlayers} players observed at once. Duels started: ${liveDuels}.`);
 console.log(`Duels ended: ${endedDuels}. Peak concurrent duels: ${peakConcurrentDuels}. Peak at 32 players: ${peakFullLobbyDuels}.`);
-console.log(`Automatic warmup reserve: ${reserveChecks} checks, ${reserveViolations} violations, ${fivePlayerPairings} five-to-three pairings.`);
+console.log(`Automatic warmup reserve: ${reserveChecks} checks, ${reserveViolations} violations, ${fivePlayerPairings} five-to-three pairings. Court conflicts: ${courtConflicts}.`);
 console.log(`Lowest player window: ${lowest.toFixed(1)}%. Windows ending at the latest sample: ${partial}.`);
 console.log(`Target: ${target}%. ${uptime >= target ? "Met" : "Below target"} in this capture.`);
-const fullLobbyPassed = peakFullLobbyDuels === 10 && endedDuels > 0 && reserveChecks > 0 && reserveViolations === 0;
+const fullLobbyPassed = peakFullLobbyDuels === 10 && courtConflicts === 0 && endedDuels > 0 && reserveChecks > 0 && reserveViolations === 0;
 if (scope === "--full-lobby") {
   console.log(`Full-lobby evidence: ${fullLobbyPassed ? "met" : "incomplete or failing"}. Requires ten live courts at 32 players, a completed duel, and valid reserve telemetry.`);
 }
