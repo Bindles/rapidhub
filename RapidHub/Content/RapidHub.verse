@@ -219,10 +219,9 @@ rapid_hub_device := class(creative_device):
     @editable
     BindRetryDelay : float = 0.25
 
-    # Post-duel result beat. Every second here is a second the player cannot
-    # fight, so it is kept short; see docs/product-spec.md for the budget.
+    # Briefly show the result before returning both players to live warmup.
     @editable
-    ResultBeat : float = 0.8
+    ResultBeat : float = 0.35
 
     # Periodic structured uptime samples. 0 disables samples; leave logs remain.
     @editable
@@ -1481,7 +1480,7 @@ rapid_hub_device := class(creative_device):
                             BeginResult(CurrentDuel)
                             spawn { FinishDuel(CurrentDuel, option{Opponent}) }
                         else:
-                            spawn { RespawnInArena(Victim, State.DuelArena, CurrentDuel.Id) }
+                            spawn { RespawnInArena(Victim, State.DuelArena, CurrentDuel.Id, State.SpawnSerial) }
                         return
                     # A missing or already-finished duel object must not leave
                     # the victim dead in an arena. Clear the stale duel state
@@ -1495,14 +1494,15 @@ rapid_hub_device := class(creative_device):
                     RefreshActive(State)
                     if (StaleArena >= 0):
                         FreeArenaIfIdle(StaleArena, StaleDuelId)
-                    spawn { RespawnInLobby(Victim) }
+                    spawn { RespawnInLobby(Victim, State.SpawnSerial) }
                     return
 
-                spawn { RespawnInLobby(Victim) }
+                spawn { RespawnInLobby(Victim, State.SpawnSerial) }
 
-    RespawnInArena(Player : player, Arena : int, DuelId : int)<suspends> : void =
+    # A native respawn, rejoin or transfer invalidates the old death timer.
+    RespawnInArena(Player : player, Arena : int, DuelId : int, Serial : int)<suspends> : void =
         Sleep(RespawnDelay)
-        if (State := States[Player], State.InDuel = true, State.DuelArena = Arena, State.LastDuelId = DuelId):
+        if (State := States[Player], IsPresent[Player], State.SpawnSerial = Serial, State.Bound = false, State.InDuel = true, State.DuelArena = Arena, State.LastDuelId = DuelId):
             if (CurrentDuel := Duels[Arena], CurrentDuel.Active = true, CurrentDuel.Id = DuelId):
                 if (SamePlayer[Player, CurrentDuel.P1]):
                     if (Spawner := ArenaSpawnA[Arena]):
@@ -1511,9 +1511,9 @@ rapid_hub_device := class(creative_device):
                     if (Spawner := ArenaSpawnB[Arena]):
                         Spawner.SpawnPlayer(Player)
 
-    RespawnInLobby(Player : player)<suspends> : void =
+    RespawnInLobby(Player : player, Serial : int)<suspends> : void =
         Sleep(LobbyRespawnDelay)
-        if (State := States[Player], State.InDuel = false):
+        if (State := States[Player], State.SpawnSerial = Serial, State.Bound = false, State.InDuel = false):
             SpawnInLobby(Player)
 
     SpawnInLobby(Player : player) : void =
@@ -1537,8 +1537,8 @@ rapid_hub_device := class(creative_device):
     # Present players who are not in a duel: the warmup population.
     CountWarmup()<transacts> : int =
         var Count : int = 0
-        for (Player -> State : States):
-            if (IsPresent[Player], State.InDuel = false):
+        for (Player : GetPlayspace().GetPlayers()):
+            if (State := States[Player], State.InDuel = false, State.InResult = false):
                 set Count = Count + 1
         return Count
 

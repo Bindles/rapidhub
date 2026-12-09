@@ -17,7 +17,7 @@ Freebuff and UEFN must run on the same computer for the localhost address above.
 ## What needs work
 
 - Target 32 players, 10 simultaneous duel courts and a combat-ready waiting area. At full court capacity, 12 players remain in the waiting area.
-- The map now has 10 court blockouts. Courts 11 to 14 were removed in UEFN (56 meshes and 8 spawners) and the level was saved.
-- Court 1 has a first outdoor pass: dirt ground, stone perimeter, mirrored boulders, trees, low stone walls, wooden crate cover and grass tufts. Courts 2 to 10 are still white blockouts. Elevation mounds and a real grass material are still open. Screenshots are in the Freebuff project folder under `screenshots/`.
+- The map has 10 outdoor courts with dirt, stone and wood materials, trees and boulders. The warmup has matching materials. Check collision, spawn approaches and sightlines in Fortnite.
+- Measure the 85% active-play target using `node tools/measure-uptime.mjs <playtest-log>` on a log with RapidHub's Verse output.
 - Compile Verse, validate the island and playtest matchmaking, challenges, rematches, spawns and stats. Profile FPS, frame times and memory on the stronger PC. The previous local test ran out of video memory before gameplay.
 - Commit and push completed changes to `codex/rapidhub-handoff`. Keep all map files under `Content/__ExternalActors__`.
