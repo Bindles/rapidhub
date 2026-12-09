@@ -16,10 +16,12 @@ Freebuff and UEFN must run on the same computer for the localhost address above.
 
 ## Playtest handoff
 
-The solo Fortnite session started with the assigned weapons, overshield, warmup targets and stats HUD. Verse reported `10 arenas / 32 lobby spawns wired`. UEFN 44.00 briefly showed the Verse device as missing after an incremental compile. Reopening the project restored the device and its editor bindings. Check those bindings before changing or replacing `RH_RapidHub` if the prompt returns.
+The solo Fortnite session started with the assigned weapons, overshield, warmup targets, stats HUD and Duel Board sign. Verse reported `10 arenas / 32 lobby spawns wired`. UEFN validated the map, and its memory calculation reported about 8% of the static budget. An editor trace intersected cover on the direct sightline between the spawn pads on all 10 courts.
 
-1. Start with four people in warmup. With a fifth active player, confirm the first duel starts and three people can keep fighting in warmup. Check respawns, first-to-three scoring, the duel timer, challenge acceptance, rematches and a mid-duel disconnect.
-2. At 32 players, confirm that 10 courts can run at once with 12 players in warmup. Walk the courts to check cover collision, spawn approaches and sightlines. Record FPS, frame times and memory during concurrent fights.
+UEFN 44.00 briefly showed the Verse device as missing after an incremental compile. Reopening the project restored the device and its editor bindings. Check those bindings before changing or replacing `RH_RapidHub` if the prompt returns.
+
+1. Start with four people in warmup. With a fifth active player, confirm the first duel starts and three people can keep fighting in warmup. Check respawns, first-to-three scoring, the two-minute duel timer, challenge acceptance, rematches and a mid-duel disconnect.
+2. At 32 players, confirm that 10 courts can run at once with 12 players in warmup. Walk the courts to check cover collision and spawn approaches. Record FPS, frame times and memory during concurrent fights. The static memory budget result covers the cooked island assets.
 3. Capture RapidHub's Verse output during multiplayer play. Run `node tools/measure-uptime.mjs <playtest-log>` to check the 85% active-play target. Sampling occurs every 60 seconds and when a player leaves. A solo warmup sample only verifies the logging path.
 
 Commit and push completed changes to `codex/rapidhub-handoff`. Keep the map's `Content/__ExternalActors__` and `Content/__ExternalObjects__` directories with the project.
