@@ -1,6 +1,6 @@
 # Creator Portal field pack — Endless 1v1 ZB
 
-Status: **preparation only, 10 December 2026. Do not submit or publish.**
+Status: **preparation complete, 11 December 2026. Field pack and rating path are ready; portal entry, name check and rating label are external. Do not submit or publish.**
 Source of truth: [`shipping-spec.md`](shipping-spec.md). Copy source:
 [`release-kit.md`](release-kit.md). Language source:
 [`localization.md`](localization.md).
@@ -16,7 +16,7 @@ sentences are usable now. **Do not paste a sentence marked No.**
 | Field | Submission value | Note |
 |---|---|---|
 | Public title | **Endless 1v1 ZB** | Internal project name is RapidHub. Do not use RapidHub as the public title. |
-| Tagline | **Zero queue. Zero build. All fight.** | Gated copy; see C-01. |
+| Tagline | **Zero queue. Zero build. All fight.** | Gated copy; see T-01. |
 | Genre | Zero-build 1v1 / FFA practice hub | — |
 | Session | 32 players, 10 courses, one live warmup | 32-player run not measured. |
 | Platform | UEFN / Fortnite | — |
@@ -24,8 +24,10 @@ sentences are usable now. **Do not paste a sentence marked No.**
 | Price | Free | No monetization. |
 
 **Name availability is external.** `Endless 1v1 ZB` has not been checked in the
-live Creator Portal. Confirm availability before any public use. Do not use
-Bullseye's name, logo, map name, thumbnail, copy or creator identity.
+live Creator Portal. A public web check on 11 December 2026 found no other island
+using the exact title; this is not the portal check. Confirm availability before
+any public use. Do not use Bullseye's name, logo, map name, thumbnail, copy or
+creator identity.
 
 ## 2. Safe-now text
 
@@ -89,6 +91,14 @@ Use after every claim in section 9 for these sentences is **Yes**.
 >
 > **32 graczy. 10 torów. Do 5. Zero kolejki.**
 
+The English and Polish feature bullets in [`release-kit.md`](release-kit.md) §2
+are part of this copy set. Map each bullet to a row: no queue screen and live
+warmup (L-01, L-02, L-05, L-10), 10 private courses (N-01/L-03), first to 5
+(L-09), 3-minute cap (L-12), instant re-pair (C-01), random course (C-02, L-10),
+instant respawns (L-02), Challenge Board (L-06), season record (C-03), lifetime
+record and eight boards (C-04), warmup reserve (C-10). Do not use a bullet until
+its row is **Yes**.
+
 Do not add a hosted URL, island code, Discord link, or leaderboard URL. The
 companion backend is tested but not hosted. The island cannot push to it.
 
@@ -103,7 +113,7 @@ companion backend is tested but not hosted. The island cannot push to it.
 | Language | **English** | Polish in-game text waits for the HUD localization check. |
 | External links | **None** | Do not add the backend URL. It is not hosted. |
 | Monetization | **None** | No V-Bucks, passes, items or paid access. |
-| Age rating | Lowest portal rating that covers cartoon PvP | Verify the live portal label. Do not self-assign a higher or lower label. |
+| Age rating | Portal/IARC rating assigned to cartoon PvP | Verify the live portal label. Do not self-assign a higher or lower label. |
 
 **Language rule:** submit English. The site and the store copy are EN/PL, but
 the island HUD is English until the UEFN localization table is loaded and a
@@ -117,8 +127,13 @@ in-game Polish HUD.
 |---|---|---|
 | Violence | Cartoon player-vs-player shooting and eliminations | Fortnite zero-build combat; no blood or gore assets added |
 | Blood / gore | None added | No custom gore, dismemberment or mature art |
+| Fear | None | No horror, jump scares or threat art added; standard Fortnite combat only |
+| Sexuality | None | No sexual content or suggestive art added |
+| Language | None | No custom strong language; standard Fortnite platform chat is not island text |
+| Controlled substances | None | No drugs, alcohol or tobacco content added |
+| Crude humor | None | No custom crude text, props or emotes added |
 | Gambling | None | No loot boxes, wagers, casinos or paid random rewards |
-| Mature themes | None | No drugs, alcohol, sexual content or strong language added |
+| In-island transactions | None | No V-Bucks, passes, items or paid random rewards |
 | External chat | None run by the island | Standard Fortnite platform chat/voice is not an island feature |
 | User-generated content | None | No custom signs, builds, uploads or player text |
 | Monetization | None | Free island, no purchases |
@@ -128,6 +143,15 @@ in-game Polish HUD.
 The age rating must cover cartoon PvP. Verify the current Creator Portal label
 at submission; this pack does not assert a specific rating.
 
+### Rating path
+
+Use the Creator Portal's IARC questionnaire. Answer every category in the table,
+including violence, fear, sexuality, language, controlled substances, crude
+humor, gambling and in-island transactions. Do not choose a label by hand. The
+rating is the label IARC assigns, including its online-interactions notice; it
+may not be the lowest label. Record the returned label here before submission:
+`__________`.
+
 ## 7. Five static image slots
 
 All five files exist, have the required dimensions, and are under the 5 MB
@@ -135,17 +159,20 @@ rectangular limit. Sizes were read from the PNG headers and file bytes.
 
 | Portal slot | Required size | File | Measured | Bytes | Status |
 |---|---:|---|---:|---:|---|
-| Landscape, art and logo | 1920 × 1080 | [`../assets/rapidhub-thumbnail.png`](../assets/rapidhub-thumbnail.png) | 1920 × 1080 | 318,868 | Viewed on white and black; ready |
-| Landscape, art only | 1920 × 1080 | [`../assets/rapidhub-landscape-art-only.png`](../assets/rapidhub-landscape-art-only.png) | 1920 × 1080 | 1,158,481 | Viewed on white and black; ready |
-| Portrait, art and logo | 1440 × 1920 | [`../assets/rapidhub-portrait.png`](../assets/rapidhub-portrait.png) | 1440 × 1920 | 372,539 | Viewed on white and black; ready (tight badge margin) |
-| Portrait, art only | 1440 × 1920 | [`../assets/rapidhub-portrait-art-only.png`](../assets/rapidhub-portrait-art-only.png) | 1440 × 1920 | 1,591,436 | Viewed on white and black; ready |
-| Island name logo | 1440 × 608, transparent | [`../assets/rapidhub-logo.png`](../assets/rapidhub-logo.png) | 1440 × 608 | 30,989 | Viewed on white and black; ready (dark outline) |
+| Landscape, art and logo | 1920 × 1080 | [`../assets/rapidhub-thumbnail.png`](../assets/rapidhub-thumbnail.png) | 1920 × 1080 | 318,868 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 |
+| Landscape, art only | 1920 × 1080 | [`../assets/rapidhub-landscape-art-only.png`](../assets/rapidhub-landscape-art-only.png) | 1920 × 1080 | 1,158,481 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 |
+| Portrait, art and logo | 1440 × 1920 | [`../assets/rapidhub-portrait.png`](../assets/rapidhub-portrait.png) | 1440 × 1920 | 372,539 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 (tight margin) |
+| Portrait, art only | 1440 × 1920 | [`../assets/rapidhub-portrait-art-only.png`](../assets/rapidhub-portrait-art-only.png) | 1440 × 1920 | 1,591,436 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 |
+| Island name logo | 1440 × 608, transparent | [`../assets/rapidhub-logo.png`](../assets/rapidhub-logo.png) | 1440 × 608 | 30,989 | Viewed on white and black; ready (dark outline; no player-count claim) |
 
 Editable SVG sources sit next to each PNG. All five images were viewed on white
-and black contact sheets. All five are ready. The transparent logo has a dark
-outline behind the letters, so it stays readable on white and black. The
-public-facing file name does not show in the portal; keeping `rapidhub-*` is safe
-but a rename to `endless-*` is cleaner.
+and black contact sheets. All five are ready as art; the **32 PLAYERS** badge is
+gated by SP-11. The transparent logo has a dark outline behind the letters, so it
+stays readable on white and black. The public-facing file name does not show in
+the portal; keeping `rapidhub-*` is safe but a rename to `endless-*` is cleaner.
+
+The **32 PLAYERS** badge in the listing images is gated by SP-11. If the
+32-player run does not pass, prepare and use a 24/8 variant before upload.
 
 **Do not** use a competitor's art, a fake gameplay screenshot, another creator's
 name, or the word "Bullseye".
@@ -186,7 +213,7 @@ means a UEFN limit, not missing work.
 | N-02 | "4-target training range" | Four target actors: East, West, North, South (shipping spec §8) | VERIFIED | — | **Yes** |
 | N-03 | "Free" | Release kit §3: price free, monetization none | VERIFIED | — | **Yes** |
 | N-04 | "English" | Shipping spec §8: HUD is English; release kit §3: submit English | VERIFIED | — | **Yes** |
-| N-05 | Five static images | Release kit §4 plus file check: files exist at the required sizes; all five were viewed on white and black and are ready | VERIFIED (files) | — | **Yes** |
+| N-05 | Five static images | Release kit §4 plus file check: files exist at the required sizes; all five were viewed on white and black and are ready as art. The **32 PLAYERS** badge is gated by SP-11 | VERIFIED (files) | SP-11 (badge) | **No** |
 | S-01 | "Zero-queue zero-build 1v1" | No queue screen is the design; loadout is assigned. Multi-human loop not run | CODED | SP-02, SP-03 | **No** |
 | S-02 | "Fight the warmup until a private course opens" | Solo spawn and queue verified; pairing not observed | CODED | SP-04 | **No** |
 | S-03 | "First to 5, then straight into the next duel" | Runtime log confirms first-to-5; end and re-pair not observed | CODED | SP-05, SP-06 | **No** |
@@ -201,6 +228,7 @@ means a UEFN limit, not missing work.
 | L-09 | "First to 5" | Runtime log confirms the rule; end not observed | CODED | SP-05 | **No** |
 | L-10 | "No queue" | Warmup-as-queue design; no two-human run | CODED | SP-03, SP-06 | **No** |
 | L-11 | "Just zero-build reps" | Same design as S-01; no player run yet | CODED | SP-02, SP-03 | **No** |
+| L-12 | "3-minute cap" | Runtime log confirms `cap=180.000000s`; the cap end is not observed | CODED | SP-05 | **No** |
 | T-01 | Tagline "Zero queue. Zero build. All fight." | Same gates as S-01 and L-10 | CODED | SP-02, SP-03, SP-06 | **No** |
 | M-01 | Input: controller, keyboard/mouse, touch | Release kit §3 field; each input path is not tested | CONFIGURED | input check | **No** |
 | C-01 | "Instant re-pair" (if used) | 0.2 s result beat, then re-queue; not observed | CODED | SP-06 | **No** |
@@ -208,14 +236,15 @@ means a UEFN limit, not missing work.
 | C-03 | "Season record and live rank" (if used) | Persistable season map and rank code; persistence not observed | CODED | SP-08, SP-09 | **No** |
 | C-04 | "Lifetime record and eight session boards" (if used) | Career and BOARD lines render in the warmup HUD; persistence and rotation not viewed | CODED | SP-13, SP-14 | **No** |
 | C-05 | "Companion leaderboard site" (if used) | Backend test suite passes (35 tests at the time of this pack; the count may rise); not hosted; no public URL | BUILT | D-08, D-09 | **No** |
-| C-06 | "Polish HUD" (never use yet) | In-game HUD is English; no localization table | OPEN | F-12 | **No** |
+| C-06 | "Polish HUD" (never use yet) | In-game HUD is English; the Polish source table exists but is not loaded in UEFN | OPEN | F-12 | **No** |
 | C-07 | "Global named leaderboard" (never use) | UEFN cannot read names or enumerate `weak_map`; no supported HTTP | BLOCKED | — | **No** |
 | C-08 | "Automatic island-to-backend results" (never use) | Verse has no supported public HTTP path | BLOCKED | — | **No** |
 | C-09 | "100 courses" (never use) | 10 courses at launch | NOT BUILT | — | **No** |
+| C-10 | "Warmup reserve keeps 3 in the hub from 8 players" (if used) | Reserve code and `WarmupReserveFrom=8`; not observed | CODED | A-08 | **No** |
 
-The Polish short and long descriptions mirror S-01 to L-11. They are usable only
-when those rows are usable. The Polish text itself is accurate; it does not
-prove a Polish HUD.
+The Polish short, long description and feature bullets mirror S-01 to L-12 and
+C-01 to C-10. They are usable only when those rows are usable. The Polish text
+itself is accurate; it does not prove a Polish HUD.
 
 ### Claims that must never appear
 
@@ -239,15 +268,17 @@ island code only after publication.
 | 0–3 s | Spawn into the warmup | First-person at `RH_Warmup_Start_01`, board ahead; quick title card | **ENDLESS 1V1 ZB** |
 | 3–8 s | Fast warmup cuts | Three hub fights at the crates and low walls; keep cuts under 1 s | **NO QUEUE** |
 | 8–13 s | Duel starts | Teleport to Court 01 or 02; countdown, first exchange, first elimination | **FIRST TO 5** |
-| 13–17 s | Result and re-pair | Win beat, then back in the hub at `RH_Warmup_Start_05`; show queue status | **NO DOWNTIME** |
+| 13–17 s | Result and re-pair | Win beat, then back in the hub at `RH_Warmup_Start_05`; show queue status | **INSTANT RE-PAIR** |
 | 17–20 s | End card | Logo and key art; leave the code off until publication | **32 PLAYERS / 10 COURSES / NO QUEUE** |
 
 Capture notes:
 
 - Use real gameplay only. Do not mock a duel or a HUD.
 - Keep the HUD readable at 1080p; do not crop the score or course label.
+- "FIRST TO 5" is gated by L-09, "NO QUEUE" by L-10 and "INSTANT RE-PAIR" by
+  C-01. Do not use an overlay until its row is **Yes**.
 - The "32 PLAYERS" end card is gated by SP-11. If the 32-player run has not
-  passed, use **10 COURSES / NO QUEUE** only.
+  passed, use **10 COURSES** only; keep **NO QUEUE** out until L-10 is **Yes**.
 - Do not put a fake island code, a fake URL or a "play now" link in the trailer.
 - Export 1920 × 1080, 30 or 60 fps, H.264, under the portal's file limit.
 
@@ -262,11 +293,14 @@ Capture notes:
 - [x] All 10 courts have a theme pass, spawn-A and spawn-B editor renders and an entrance sign (bounds-checked).
 - [ ] Review all signs by eye in a live session; courts 03–10 live lighting views now exist at 800×450, court 01 and court 02 at 1920×1080, and 10 point lights are placed, but a live sign view is open. See [`live-lighting-review.md`](live-lighting-review.md).
 - [x] Warmup HUD is visually reviewed at 1080p with no crosshair overlap; course, duel and result states remain open.
-- [x] Five static images reviewed on white and black; all five are ready.
+- [x] Five static images reviewed on white and black; all five are ready as art. The **32 PLAYERS** badge is gated by SP-11.
 - [ ] Six screenshots are real captures from the named locations.
 - [ ] Trailer uses real gameplay and no fake code.
 
 ### Portal fields
+
+The field pack is complete. The boxes below stay open until the values are
+entered in the live portal.
 
 - [ ] Title: **Endless 1v1 ZB**. Availability checked in the live portal (external).
 - [ ] Tagline and descriptions pasted from this pack.
@@ -284,7 +318,7 @@ Capture notes:
 
 - [ ] Private preview build passes two fresh clients in the same session.
 - [ ] Three external testers play 15 minutes and reach at least six courses.
-- [ ] 24-player / 8-course fallback is ready if 32-player frame time misses.
+- [ ] 24-player / 8-course fallback plan documented, not applied. If the 32-player frame time misses, set island max players to 24 and `MaxActiveArenas` to 8; this is an `@editable` device setting, not a code rewrite. See [`../map/README.md`](../map/README.md).
 - [ ] Island code is added only after publication; never place a placeholder code.
 - [ ] Launch monitoring covers uptime, duel completion, crashes and likes for 24 hours.
 
@@ -292,11 +326,11 @@ Capture notes:
 
 | Item | Result |
 |---|---|
-| Assets | All five PNGs exist at 1920 × 1080, 1440 × 1920 and 1440 × 608; all under 5 MB. All five were viewed on white and black and are ready; the logo has a dark outline. |
+| Assets | All five PNGs exist at 1920 × 1080, 1440 × 1920 and 1440 × 608; all under 5 MB. All five were viewed on white and black and are ready as art; the **32 PLAYERS** badge is gated by SP-11. The logo has a dark outline. |
 | Broken links | None in this pack; every linked file exists. |
-| Softened | "10 enclosed courses" → "10 courses" until B-02 enclosure is checked. |
+| Softened | "10 enclosed courses" → "10 private courses"; the enclosure traces pass, but no live shot test. |
 | Softened | "No menus" → "No queue menu" to avoid a false absolute. |
-| Gated | "zero-build", "live warmup", "instant re-pair", "32 players", season/lifetime/boards. |
+| Gated | "zero-build", "live warmup", "instant re-pair", "3-minute cap", "warmup reserve", "32 players", season/lifetime/boards. |
 | Not claimed | Hosted backend, Discord bot, global named board, automatic result push, Polish HUD, 100 courses. |
-| External | Title availability and the live age-rating label are not checked here. |
+| External | Title availability and the live age-rating label are not checked here. A public web check on 11 December 2026 found no other use of the exact title; the Creator Portal check is still required. |
 | Not produced | Six screenshots and the trailer. No file exists. |

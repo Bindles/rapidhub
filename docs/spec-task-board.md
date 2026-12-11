@@ -1,6 +1,6 @@
 # Spec task board — Endless 1v1 ZB
 
-Date: 10 December 2026. Sources: [`shipping-spec.md`](shipping-spec.md) §9,
+Date: 11 December 2026. Sources: [`shipping-spec.md`](shipping-spec.md) §9,
 [`tasklist.md`](tasklist.md), [`parallel-plan.md`](parallel-plan.md).
 This board maps the acceptance criteria to existing task IDs and current
 evidence. It is not new test evidence.
@@ -38,7 +38,7 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 | B-03a Court 01 review | **DONE** | Spawn-A and spawn-B editor renders reviewed with both diagonal arches; cover and spawn line read. Live release remains B-09. | None. |
 | B-02 Enclosure | **DONE** | Walls are 900 uu (9 m) tall, Z 1000–1900. A trace at Z 1300 and Z 1600 hit a wall between every pair of courts and from every court to the hub; every spawn line is blocked at eye height by the base centre cover. | No live shot test yet; check both spawns in a live session. |
 | F-04 Static images | **DONE** | All five viewed on white and black. The transparent logo now has a dark outline and is readable on both. | Use the files in the matching portal slots. |
-| F-06 / F-07 Portal fields | **OPEN** | Field pack and content declarations drafted; portal fields and age rating not submitted. | Paste after the claim gates pass; verify the live rating label. |
+| F-06 / F-07 Portal fields | **PARTIAL** | Field pack, content declarations, IARC rating path and aligned store copy are ready; portal entry, name check and rating label are external. | Paste after the claim gates pass; verify the live rating label. |
 | C-08 Accessibility | **PARTIAL** | HUD code review: 0.68 black backing, text labels for every score/status and no HUD input. 1080p/16:10/live input not viewed. | Capture 1080p; check color-only cues and controller/touch input. |
 
 ## 3. This delivery pass
@@ -47,15 +47,19 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 - [x] Docs truth — shipping spec, release kit and portal pack updated to the current art evidence.
 - [x] Screenshot spots — one camera spot per court.
 - [x] HUD code review — dark backing, text cues and non-modal input confirmed; 1080p warmup HUD viewed. Course and duel/result views remain open.
-- [x] Static image review — all five on white and black; the logo has a dark outline, so all five are ready.
+- [x] Static image review — all five on white and black; the logo has a dark outline, so all five are ready as art. The **32 PLAYERS** badge is gated by SP-11.
 - [x] Live lighting — 10 lights placed; courts 01/02 were seen live at 1920×1080 and courts 03–10 at 800×450 on 10 Dec. Time of Day fixed to 10:00 PM; courts 03 and 10 checked again at night, readable and no dark spawn. Both 07 requests resolved to the centre with no separate B court view; the point tint is not isolated. See [`live-lighting-review.md`](live-lighting-review.md).
 - [x] Live 1080p HUD — 1920x1080 hub warmup HUD and court views captured; course and duel/result states remain open.
+- [x] Portal copy alignment — release kit copy and feature bullets match the gated portal pack, including the cap and warmup-reserve rows; no competitor name or "clone".
+- [ ] 24/8 fallback — plan documented, not applied. `MaxActiveArenas` is `@editable`; set it to 8 and island max players to 24 if the 32/10 run misses; no code rewrite.
+- [x] Name web check — no public use of "Endless 1v1 ZB" found on 11 Dec 2026; Creator Portal check still external.
 
 ## 4. Do not claim
 
 - No two-human duel is verified.
 - No season or career persistence is verified.
 - No 32-player scale or uptime is measured.
+- No **32 PLAYERS** badge is cleared; it is gated by SP-11.
 - No backend is hosted; there is no public URL.
 - No six-shot set or trailer exists; three live 1920x1080 captures are available (court 01, court 02, hub HUD).
 - No live sign review is complete. Court 01 and court 02 and courts 03–10 live lighting views exist; a live sign view and spawn release are open; all 10 sign faces were viewed in editor renders. Spawn-A and spawn-B editor renders are not a live review.

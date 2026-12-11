@@ -127,9 +127,13 @@ All of these are `@editable` on the device:
 | `EnablePartyChallenges` | true | Offer to a present free party first; the open fallback runs when no party member is eligible |
 | `WarmupReserve` | 3 | Present players the matcher must leave out of duels once the reserve is on; `0` restores fill-every-arena |
 | `WarmupReserveFrom` | 8 | Population at which the reserve switches on; below this, small tests can duel |
-| `MaxActiveArenas` | 10 | Course indices above this are never used |
+| `MaxActiveArenas` | 10 | Course indices above this are never used; set to 8 for the 24/8 fallback (an `@editable` setting, not a code change) |
 | `ArenaNames` | 10 names | HUD course label, index-matched to `ArenaSpawnA` |
 | `Season` | 1 | Season number for the persistent player record; bump it to reset |
+
+`MaxActiveArenas` is `@editable`. For the 24/8 fallback, set it to 8 and the
+island max players to 24; this is a setting change, not a code rewrite. The
+32/10 run is still the first measurement.
 
 Recommended experiment order: 3 elims / 120 s -> 2 elims / 90 s -> 5 elims / 150 s. Measure arena turnover and challenge acceptance.
 

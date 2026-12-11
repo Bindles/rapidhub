@@ -5,6 +5,7 @@ Status: **gameplay code compiles on 10 December and a solo session booted the 10
 This document is the working plan. [`shipping-spec.md`](shipping-spec.md) is the product contract. This file turns that contract into tasks, owners, dependencies and pass conditions. If the two disagree, `shipping-spec.md` wins. The level-design contract and per-court tasks are in [`level-spec.md`](level-spec.md).
 
 Last evidence update: 10 December 2026, live UEFN project at `C:\Project\uefn\fortnite\RapidHub`.
+Last doc pass: 11 December 2026. The store copy, Creator Portal field pack and rating path are done; the 24/8 fallback plan is documented. The GitHub push, two-human test, 32-player run and backend host are still blocked.
 
 ## 0. Status words used here
 
@@ -254,17 +255,17 @@ and 32-player runs, with settings, logs and pass criteria.
 
 | ID | Task | Depends | Acceptance | Status |
 |---|---|---|---|---|
-| F-01 | Name check | — | Endless 1v1 ZB is available in Creator Portal; no Bullseye IP | **OPEN** |
+| F-01 | Name check | — | Endless 1v1 ZB is available in Creator Portal; no Bullseye IP | **PARTIAL** | A public web check on 11 December 2026 found no other use of the exact title; Creator Portal availability is still external. |
 | F-02 | Docs truth pass | — | Parity, release kit and spec no longer say 12 arenas, first-to-3 or "no persistent stats" | **DONE** |
-| F-03 | Store copy and tags | F-01 | Copy from the release kit; no competitor name or "clone" | **OPEN** |
-| F-04 | Five static images | — | Correct sizes; new wordmark; reviewed on light and dark backgrounds | **DONE** | All five viewed on white and black; the transparent logo has a dark outline and is readable on both. |
+| F-03 | Store copy and tags | F-01 | Copy from the release kit; no competitor name or "clone" | **DONE (copy)** | The release kit copy and feature bullets match the gated portal pack, including the 3-minute cap and warmup-reserve rows; no competitor name or "clone". Launch use waits on F-01 and the claim gates. |
+| F-04 | Five static images | — | Correct sizes; new wordmark; reviewed on light and dark backgrounds | **DONE** | All five viewed on white and black; the transparent logo has a dark outline and is readable on both. The **32 PLAYERS** badge in the images is gated by SP-11. |
 | F-05 | Screenshots and trailer | B-10, E-04 | Six real screenshots and a 20 s trailer; no fake island code | **NOT STARTED** |
-| F-06 | Creator Portal fields | F-03, F-04 | Title, description, tags, input, players, links, rating complete | **NOT STARTED** |
-| F-07 | Age rating and content | F-06 | Lowest rating that covers cartoon PvP; no gore, gambling or external chat | **NOT STARTED** |
+| F-06 | Creator Portal fields | F-03, F-04 | Title, description, tags, input, players, links, rating complete | **PARTIAL** | The field pack in [`creator-portal.md`](creator-portal.md) has every field; portal entry and the rating label are external. |
+| F-07 | Age rating and content | F-06 | Lowest rating that covers cartoon PvP; no gore, gambling or external chat | **PARTIAL** | The content declarations and IARC rating path are in [`creator-portal.md`](creator-portal.md); the portal-assigned label is external. |
 | F-08 | Preview build | E-11, F-06 | Private preview passes two fresh clients in the same session | **NOT STARTED** |
 | F-09 | External testers | F-08 | 3+ outside testers play 15 min and reach 6+ courses | **NOT STARTED** |
 | F-10 | Launch monitoring | F-08 | Watch uptime, duel completion, crashes, likes for 24 h | **NOT STARTED** |
-| F-11 | 24/8 fallback | E-11 | If 32/10 misses frame time, ship 24 players / 8 courses without a code rewrite | **NOT STARTED** |
+| F-11 | 24/8 fallback | E-11 | If 32/10 misses frame time, ship 24 players / 8 courses without a code rewrite | **DONE (plan)** | Plan documented, not applied. `MaxActiveArenas` is `@editable`; set it to 8 and island max players to 24. No code rewrite; see [`../map/README.md`](../map/README.md). The 32/10 run is still needed. |
 | F-12 | Polish | — | Site is EN/PL; store copy is EN/PL; in-game HUD strings have a Polish table | **PARTIAL** | Site and copy done and tested; HUD needs the UEFN localization step in [`localization.md`](localization.md). |
 
 ## 4. Test plan
@@ -422,5 +423,7 @@ The build is done when all of these are true:
 | Two-human duel | **Not observed** |
 | Season persistence | **Not observed** |
 | 32-player performance | **Not measured** |
+| Portal copy and fallback | Store copy aligned with the gated portal pack; no competitor name or "clone"; `MaxActiveArenas` is `@editable`, so the 24/8 fallback is a setting change; no portal submission |
+| Name web check | 11 December 2026: no public use of "Endless 1v1 ZB" found; Creator Portal availability not checked |
 
 The next person to update this file must add the new evidence, not just change a status word.

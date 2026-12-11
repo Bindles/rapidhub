@@ -2,16 +2,16 @@
 
 Publishing copy and asset direction for **Endless 1v1 ZB**, plus the exact gates that remain. The live UEFN map exists and the Verse device compiles on 10 December; a solo session booted the 10 December build on 10 December (100% UPTIME at 59 s, no Verse errors). All 10 courts are dressed and signed. Spawn-A and spawn-B editor renders were viewed and 10 point lights are placed; all 10 courts were viewed live on 10 December (01/02 at 1920x1080, 03–10 at 800x450). A live sign view, a human art review, a two-human duel, season persistence, 32-player performance and the backend host are still open; all 10 sign faces were viewed in editor renders.
 
-Status: **compiled, solo-playable build in UEFN - do not publish until SP-03 to SP-12 pass.**
+Status: **compiled, solo-playable build in UEFN - do not publish until SP-03 to SP-12 pass. The store copy below is aligned with the gated portal pack; launch use waits on the same gates.**
 
 ## 1. Product identity
 
 | Field | Value |
 |---|---|
 | Title | **Endless 1v1 ZB** |
-| Tagline | **Zero queue. Zero build. All fight.** |
+| Tagline | **Zero queue. Zero build. All fight.** (gated; see T-01 in the portal pack) |
 | Genre | Zero-build 1v1 / FFA practice hub |
-| Session | 32 players, 10 private courses, one live warmup |
+| Session | 32-player target (run not measured), 10 private courses, one live warmup |
 | Platform | UEFN / Fortnite |
 | Audience | Players who want constant 1v1 reps without a queue screen |
 | Price | Free |
@@ -20,24 +20,27 @@ Status: **compiled, solo-playable build in UEFN - do not publish until SP-03 to 
 
 ## 2. Store copy
 
+Use this copy only after the claim table in [`creator-portal.md`](creator-portal.md)
+marks each sentence **Yes**. The store copy is ready; the launch gates are not.
+
 ### Short description
 
 > Zero-queue zero-build 1v1. Fight the warmup until a private course opens. First to 5, then straight into the next duel.
 
 ### Long description
 
-> **Endless 1v1 ZB is a zero-build 1v1 practice island that never makes you wait in a queue.**
+> **Endless 1v1 ZB is a zero-build 1v1 practice island with no queue screen.**
 >
 > Spawn into a live free-for-all warmup with a full loadout and instant respawns. The moment two players are free, the island opens one of 10 private courses and starts a first-to-5 duel. When it ends, you are straight back into the fight. The warmup is the waiting room, so every minute is practice.
 >
-> Call out the lobby from the central Challenge Board. No menus, no result screen, no two-player session cap. Just zero-build reps.
+> Call out the lobby from the central Challenge Board. No queue menu, no result screen, no two-player session cap. Just zero-build reps.
 >
 > **32 players. 10 courses. First to 5. No queue.**
 
 ### Feature bullets
 
 - **No queue screen:** the warmup is live FFA, not a lobby.
-- **10 enclosed 1v1 courses:** first to 5, 3-minute cap.
+- **10 private 1v1 courses:** first to 5, 3-minute cap.
 - **Instant re-pair:** a 0.2 s result beat, then back into the next duel.
 - **Random course every duel:** no course pick screen, no wait.
 - **Instant respawns:** full loadout every life.
@@ -55,18 +58,18 @@ Status: **compiled, solo-playable build in UEFN - do not publish until SP-03 to 
 
 > **Długi opis**
 >
-> **Endless 1v1 ZB to wyspa do pojedynków 1v1 bez budowania, w której nigdy nie czekasz w kolejce.**
+> **Endless 1v1 ZB to wyspa do pojedynków 1v1 bez budowania, bez ekranu kolejki.**
 >
 > Wchodzisz do żywej rozgrzewki FFA z pełnym ekwipunkiem i natychmiastowym odrodzeniem. Gdy dwóch graczy jest wolnych, wyspa otwiera jeden z 10 prywatnych torów i zaczyna pojedynek do 5 eliminacji. Po końcu od razu wracasz do walki. Rozgrzewka jest poczekalnią, więc każda minuta to trening.
 >
-> Wywołaj przeciwnika z centralnej tablicy wyzwań. Bez menu, bez ekranu wyników, bez limitu dwóch graczy w sesji. Same powtórki 1v1 bez budowania.
+> Wywołaj przeciwnika z centralnej tablicy wyzwań. Bez menu kolejki, bez ekranu wyników, bez limitu dwóch graczy w sesji. Same powtórki 1v1 bez budowania.
 >
 > **32 graczy. 10 torów. Do 5. Zero kolejki.**
 
 **Punkty funkcji (PL):**
 
 - **Bez ekranu kolejki:** rozgrzewka to żywe FFA, nie lobby.
-- **10 zamkniętych torów 1v1:** do 5 eliminacji, limit 3 minuty.
+- **10 prywatnych torów 1v1:** do 5 eliminacji, limit 3 minuty.
 - **Natychmiastowe łączenie:** 0,2 s na wynik i następny pojedynek.
 - **Losowy tor:** bez wyboru toru, bez czekania.
 - **Natychmiastowe odrodzenia:** pełny ekwipunek w każdym życiu.
@@ -86,11 +89,11 @@ localization table. Do not claim Polish in-game text before that. The site and t
 | Primary tags | `1v1`, `Zero Build`, `PvP`, `Practice`, `Free For All` |
 | Secondary tags | `Arena`, `Competitive`, `Shooter` |
 | Input | Controller, keyboard/mouse, touch |
-| Players | 1-32 (matchmaking fills to 32) |
+| Players | 1-32 (32-player target; run not measured) |
 | Language | English |
 | External links | None required; add only a creator support link you own |
 | Monetization | None |
-| Age rating | Lowest Creator Portal rating that covers cartoon player-vs-player combat. No blood, gore, gambling, mature themes or external chat. Verify the current portal label before submitting. |
+| Age rating | Creator Portal/IARC rating assigned to cartoon player-vs-player combat. No blood, gore, gambling, mature themes or external chat. Verify the current portal label before submitting. |
 
 **Language:** submit **English**. The island HUD is English until the Polish localization table is loaded. The
 leaderboard site and the Polish store copy above are ready; do not add Polish as a game language until the
@@ -114,6 +117,8 @@ All five are PNGs under the rectangular 5 MB limit. Keep the wordmark inside eac
 
 **Composition:** diagonal navy, teal and gold fields around a central geometric arena gate, two flanking duel silhouettes, a heavy **ENDLESS 1V1 ZB** wordmark, **ZERO QUEUE. ZERO BUILD. ALL FIGHT.** underneath, and three compact badges: **32 PLAYERS**, **10 COURSES**, **NO QUEUE**. The SVG sources and the three wordmark PNGs (logo, thumbnail, portrait) are updated to the new name and 10 courses. The two art-only PNGs have no wordmark and are unchanged.
 
+The **32 PLAYERS** badge is gated by SP-11. If the 32-player run does not pass, prepare and use a 24/8 badge variant before upload; do not call the image final while the badge is unmeasured.
+
 **Palette:** hub navy `#1B2230`, cover slate `#394150`, warmup gold `#F4B942`, duel teal `#58D6C7`, white text.
 
 **Do not:** use a competitor's art, fake gameplay screenshots, another creator's name, or the word "Bullseye". If the map is not ready for screenshots, use original key art only, not a mocked-up map.
@@ -136,10 +141,10 @@ Capture these after the map is built and the game is running:
 | 0-3 s | Spawn into the warmup; title card. |
 | 3-8 s | Fast warmup cuts; "NO QUEUE". |
 | 8-13 s | Arena door/teleport, countdown, first-to-5 fight. |
-| 13-17 s | Win, instant re-pair; "NO DOWNTIME". |
-| 17-20 s | Logo, "32 PLAYERS / 10 COURSES / NO QUEUE", island code placeholder. |
+| 13-17 s | Win, instant re-pair; "INSTANT RE-PAIR". |
+| 17-20 s | Logo, "32 PLAYERS / 10 COURSES / NO QUEUE". Leave the island code off until publication. |
 
-Do not put a fake island code in the trailer. Add the real code only after publication.
+Do not put a fake island code in the trailer. Add the real code only after publication. "FIRST TO 5" is gated by L-09; "NO QUEUE" by L-10; "INSTANT RE-PAIR" by C-01. Do not use an overlay until its row is **Yes**. The "32 PLAYERS" end card is gated by SP-11. If the 32-player run has not passed, use **10 COURSES** only; keep **NO QUEUE** out until L-10 is **Yes**.
 
 ## 6. What is complete
 
@@ -159,7 +164,7 @@ Do not put a fake island code in the trailer. Add the real code only after publi
 | Map geometry | **Built:** 10 course pairs, 32 lobby spawns, 4 training targets, 10 court art passes (court 01 own pass; 219 new theme props in 02–10), 10 point lights and 10 entrance signs; a Foundry wall pipe sits above spawn-B cover. Bounds checks pass; court 04's 5 uu pond plane is a ground-plane exception. Spawn-A and spawn-B editor renders were viewed; live views exist for all 10 courts (01/02 at 1920x1080, 03–10 at 800x450); a live sign view and a human review are open; all 10 sign faces were viewed in editor renders |
 | Verse compile | **SUCCESS**, 10 December 2026 after the dead 15 s rematch path removal; no diagnostics |
 | Playtest / SPs | **Solo verified on the 10 December build:** Running, P1 queued, 100% `UPTIME` at 59 s, no Verse errors. Warmup HUD captured at 1280x720; two court views captured at 1920x1080. Two-human duel, season persistence, 32-player performance and the duel/result HUD are open |
-| Static media | **Produced and reviewed:** all five mandatory Creator Portal slots - landscape with/without logo, portrait with/without logo, and the transparent island-name logo; original key art. All five are ready; the logo has a dark outline for light backgrounds |
+| Static media | **Produced and reviewed:** all five mandatory Creator Portal slots - landscape with/without logo, portrait with/without logo, and the transparent island-name logo; original key art. All five are ready as art; the **32 PLAYERS** badge is gated by SP-11. The logo has a dark outline for light backgrounds |
 | Screenshots and trailer | **Three live captures exist** (court 01, court 02, hub HUD); the six-shot set and trailer need a two-human session |
 
 ## 7. Publish checklist
@@ -200,7 +205,7 @@ Do not put a fake island code in the trailer. Add the real code only after publi
 - [ ] Publish the private/preview build first; do not announce the code until the live build is stable.
 - [ ] Pin the island code, controls and known-issues note in the creator community.
 - [ ] Watch active uptime, duel completion, challenge acceptance rate, crash reports and likes for the first 24 hours.
-- [ ] Keep the 24-player / 8-arena fallback ready if 32-player frame time misses the target.
+- [ ] 24-player / 8-arena fallback plan documented, not applied. If the 32-player frame time misses the target, set island max players to 24 and `MaxActiveArenas` to 8; this is an `@editable` device setting, not a code rewrite. See [`../map/README.md`](../map/README.md).
 
 ## 8. V1 boundaries
 

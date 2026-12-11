@@ -39,6 +39,15 @@ The live island settings are:
 | Warmup Reserve | `WarmupReserveFrom = 8` (keep 3 in the hub from 8 players) |
 | Test Players on Start | On, 3 players (debug). **Turn off for any real test.** |
 
+### 24/8 fallback
+
+If the 32-player / 10-arena run misses the frame-time target, set **Max Players** to
+**24** and `MaxActiveArenas` to **8**. `MaxActiveArenas` is an `@editable` device
+property, so this is a setting change, not a code rewrite. Save the level and
+rebuild; the reserve, scoring and course names do not change. Only eight of the
+ten courses are used. The 32/10 run must still be measured before this fallback
+is chosen.
+
 ## What is not included
 
 - `Saved/` — local autosaves, logs and editor state.
