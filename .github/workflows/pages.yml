@@ -25,12 +25,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
 
-      - name: Point GitHub links at this repository
+      - name: Point GitHub links and social cards at this repository
         run: |
           repo_url="${{ github.server_url }}/${{ github.repository }}"
+          pages_url="${{ steps.pages.outputs.base_url }}"
           find site -name '*.html' -print0 | xargs -0 sed -i "s|https://github.com/|${repo_url}|g"
+          find site -name '*.html' -print0 | xargs -0 sed -i "s|content=\"assets/social.png\"|content=\"${pages_url}/assets/social.png\"|g"
+          find site -name '*.html' -print0 | xargs -0 sed -i "s|content=\"../assets/social.png\"|content=\"${pages_url}/assets/social.png\"|g"
 
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3

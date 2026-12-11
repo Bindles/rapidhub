@@ -21,8 +21,8 @@ bun run site
 ```
 
 Open <http://127.0.0.1:4317/>. The preview server is [`tools/site-server.js`](../tools/site-server.js)
-and binds to `127.0.0.1` only. The images in `assets/` are compressed JPEG copies; the original
-PNGs are in `../assets/` and `../captures/`.
+and binds to `127.0.0.1` only. The hero and screenshot images are compressed JPEGs; the logo and
+social card are PNGs. The original PNGs are in `../assets/` and `../captures/`.
 
 ## Deploy
 
@@ -32,9 +32,9 @@ to GitHub Pages on a push to `main`.
 In the GitHub repository, open **Settings → Pages**, then set **Build and deployment → Source** to
 **GitHub Actions**. The workflow needs the `pages` and `id-token` permissions it already declares.
 
-The workflow rewrites the generic `https://github.com/` links in the HTML to the repository URL
-before upload, so the deployed nav and footer point at this repository. The local preview keeps the
-generic link.
+The workflow rewrites the generic `https://github.com/` links in the HTML to the repository URL and
+the relative `og:image` paths to the Pages base URL before upload, so the deployed nav, footer and
+social cards point at this repository. The local preview keeps the generic link.
 
 ## Content rules
 

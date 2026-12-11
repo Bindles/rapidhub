@@ -10,8 +10,8 @@ duel. Waiting is fighting.
 runs. All 10 courts are dressed and signed. The two-human duel test is not run, the 5/16/32-player
 runs are not run, and there is no public island code.
 
-The live UEFN project is `C:\Project\uefn\fortnite\RapidHub`; the same source is in
-[`map/`](map/README.md) for this repository. The static site is in [`site/`](site/index.html).
+The UEFN project source is in [`map/`](map/README.md). The static site is in
+[`site/`](site/index.html).
 
 ## Website, devlog and map
 
@@ -21,8 +21,7 @@ The live UEFN project is `C:\Project\uefn\fortnite\RapidHub`; the same source is
 - [`map/README.md`](map/README.md) — the UEFN project source and how to open it.
 - [`site/README.md`](site/README.md) — local preview and GitHub Pages deployment.
 
-Preview the site with `bun run site`, then open <http://127.0.0.1:4317/>. The GitHub Pages workflow
-is [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+The GitHub Pages workflow is [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ## The problem
 
@@ -33,9 +32,12 @@ part of the player's time is queue time.
 Endless 1v1 ZB puts **32 players in one persistent island** with **10 private courses** and a live
 warmup. "Waiting for a 1v1" becomes "fighting in the warmup".
 
-## What the shipping build does
+## What the build is designed to do
 
-- **32 players, 10 courses.** The live map has 10 course spawner pairs and 32 lobby spawns.
+These are the coded rules. The two-human duel, first-to-5 end, random course and instant re-pair are
+not observed yet; see [Honest scope](#honest-scope).
+
+- **32-player design, 10 courses.** The live map has 10 course spawner pairs and 32 lobby spawns.
 - **First to 5, 3:00 cap.** A win is 3 season points, a draw is 1.
 - **Instant re-pair.** A 0.2 s result beat, then both players return to the warmup and re-enter the
   queue as soon as the character binds. There is no 15 s rematch hold.
@@ -51,15 +53,15 @@ warmup. "Waiting for a 1v1" becomes "fighting in the warmup".
 - **Four training targets.** East, West, North and South dummies in the hub.
 - **Companion leaderboard.** A tested Bun + SQLite service with season/career stats, eight boards,
   player pages, a result-submission API and a staff match-entry page at `/admin`. It is not a live
-  island feed. The site has an EN/PL switch and the store copy has a Polish version; the island HUD is
-  still English only.
+  island feed. The companion site has an EN/PL switch and the store copy has a Polish version; the
+  island HUD is still English only.
 - **Test Players on Start.** Debug settings on, 3 test players, random movement.
 
 ## Verified on 9–10 December 2026
 
 | Check | Result |
 |---|---|
-| Live UEFN project | Opens at `C:\Project\uefn\fortnite\RapidHub` |
+| UEFN project source | In [`map/`](map/README.md); the live project opens on the build machine |
 | Verse build | **SUCCESS**, no diagnostics on 10 December after the dead rematch path removal |
 | Map wiring | 10 course pairs, 32 lobby spawns, **4 training targets** |
 | Court art | **10 passes**, 219 new theme props (221 labels); bounds checks pass; court 04's 5 uu pond plane is a ground-plane exception; spawn-A and spawn-B editor renders viewed; 10 point lights placed; court 08 wall pipe added above spawn-B cover; live views for all 10 courts captured (01/02 at 1920x1080, 03–10 at 800x450); island time fixed to 10:00 PM; fixed-night check on courts 03 and 10; human art review open |
@@ -110,7 +112,7 @@ rank submitted results, but the island cannot push to it automatically today. De
 
 | Path | What it is |
 |---|---|
-| `C:\Project\uefn\fortnite\RapidHub\Content\RapidHub.verse` | Live Verse device source |
+| `map/Content/RapidHub.verse` | Verse device source in the UEFN project |
 | `verse/RapidHub.verse` | Working copy of the same file |
 | `map/` | UEFN project source: `.uefnproject`, `Content`, `Resources` |
 | `site/` | Static landing page, build write-up and devlog |
@@ -132,7 +134,6 @@ rank submitted results, but the island cannot push to it automatically today. De
 | `docs/design.md` | Full design and device plan (historical where it says 12/3) |
 | `docs/arena-kit.md`, `docs/hub-kit.md` | Course and hub geometry |
 | `docs/release-kit.md` | Store copy, media inventory, publish checklist |
-| `docs/parity.md` | Feature comparison with the original |
 | `tools/uptime-budget.js` | Full-session uptime model |
 | `tools/verse-check.js` | Static release checks |
 | `tools/court-inventory.js`, `tools/sign-check.js`, `tools/capture-game.js` | Live court counts, sign options and a game-viewport capture |
@@ -140,10 +141,9 @@ rank submitted results, but the island cannot push to it automatically today. De
 
 ## Build and test
 
-1. Open `map/RapidHub.uefnproject` (the repo copy) or
-   `C:\Project\uefn\fortnite\RapidHub\RapidHub.uefnproject` in UEFN.
+1. Open `map/RapidHub.uefnproject` in UEFN.
 2. Open the RapidHub map.
-3. `Verse > Build Verse Code`. The last build is **SUCCESS**.
+3. `Verse > Build Verse Code`. The last build on the build machine is **SUCCESS**.
 4. Start a session. The solo player should spawn with a loadout and queue.
 5. Set `WarmupReserveFrom` to 8, then publish an unlisted or private test version. A local UEFN play-in session cannot be joined from PC2. For a private code, add PC2 to the team or playtest group.
 6. Enter the same code on a **second human client**.
@@ -153,15 +153,15 @@ Run `bun run check` before publishing. It checks the Verse source, docs links an
 Run `bun test server` for the companion backend. It starts on `127.0.0.1:8787` with an `API_KEY`; see
 [`server/README.md`](server/README.md). `bun run check` does not replace the Verse compiler.
 
-Preview the static site with `bun run site` and open <http://127.0.0.1:4317/>.
-
 ## Honest scope
 
-- **Built:** the live map with 10 courses and 4 targets, the Verse loop, first-to-5, random course,
-  instant re-pair, warmup reserve, challenge board, season record, last-season summary, lifetime
-  record, eight session boards, HUD, test player settings, and a tested companion backend.
-- **Not verified:** a two-human duel, season or career persistence across sessions, the last-season
-  summary after a real reset, 32-player frame time, the 1080p/duel/result HUD, a live sign view and a
+- **Built:** the map source in `map/` with 10 courses and 4 targets, the Verse loop, first-to-5,
+  random course, instant re-pair, warmup reserve, challenge board, season record, last-season summary,
+  lifetime record, eight session boards, HUD, test player settings, and a tested companion backend.
+- **Not verified:** a two-human duel; the first-to-5 end, random course and instant re-pair (coded,
+  not observed with two humans); season or career persistence across sessions; the last-season
+  summary after a real reset; the live rank; the eight-board rotation; live board use and
+  training-range practice; 32-player frame time; the 1080p duel/result HUD; a live sign view; and a
   human art review. The 10 courts have live lighting views.
 - **Not built:** a global named leaderboard, a hosted backend URL, a Discord bot, 100 courses,
   weekly LTMs or an item wall.

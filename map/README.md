@@ -37,6 +37,7 @@ The live island settings are:
 | Building / Editing | Off |
 | Time of Day | 10:00 PM |
 | Warmup Reserve | `WarmupReserveFrom = 8` (keep 3 in the hub from 8 players) |
+| Test Players on Start | On, 3 players (debug). **Turn off for any real test.** |
 
 ## What is not included
 
@@ -52,6 +53,11 @@ assets are UEFN assets; open them with the matching UEFN version.
 The Verse device compiles and a solo session runs. The two-human duel, season persistence and the
 5/16/32-player runs are **not done**. There is no public island code. See the
 [root README](../README.md) for the full status.
+
+UEFN Test Players spawn, but they are not `player` agents in Verse (`participants=4 players=1`), so
+the matchmaker cannot use them. Turn **Test Players on Start** off before a two-human or scale run;
+the run sheets in [`docs/two-human-test.md`](../docs/two-human-test.md) and
+[`docs/scale-test-runs.md`](../docs/scale-test-runs.md) assume human clients only.
 
 ## License
 
