@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The two-human gate — Endless 1v1 ZB</title>
+  <meta name="description" content="A solo boot proves the device starts. It does not prove a duel. The PC2 limitation, the settings and the log lines for the next test.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The two-human gate">
+  <meta property="og:description" content="Why a solo boot is not enough, and what the next test must show.">
+  <meta property="og:image" content="../assets/social.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-was-made.html">How it was made</a>
+        <a href="index.html" aria-current="page">Devlog</a>
+        <!-- Replace with the repository URL after the first push. -->
+        <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Devlog · Testing</p>
+        <h1>The two-human gate.</h1>
+        <p class="lede">A solo boot proves the device starts. It does not prove a duel. Here is why PC2 cannot join a local play-in, and what the next test must show.</p>
+        <div class="page-meta">
+          <span>11 December 2026</span>
+          <span>7 min read</span>
+          <span>Test plan</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="article">
+      <a class="back-link" href="index.html">← All posts</a>
+
+      <p class="intro">The build compiles. A solo session starts, the player spawns, the HUD appears and the queue begins. That is enough to know the device is wired. It is not enough to call the island a playable 1v1, because no duel has happened.</p>
+
+      <h2 id="solo">What solo proved</h2>
+      <p>The 10 December build booted with <strong>Running</strong>, P1 spawned and queued, the uptime sample reached <strong>100% at 59 s</strong>, and the log had no Verse errors. The warmup HUD was viewed at 1280×720 and later at 1920×1080. The runtime rules line confirmed first to 5, a 180 s cap, a 0.2 s result beat, a 0.3 s relobby and ten courses.</p>
+      <p>That is a start, not a duel. The matchmaker needs two <code>player</code> agents. A solo client can enter the queue; it cannot complete the pairing path.</p>
+
+      <h2 id="testplayers">Why Test Players do not help</h2>
+      <p>UEFN Test Players on Start is enabled: three test players, random movement, debug settings on. They spawn, and the client log shows three test player states. But they are not <code>player</code> agents in Verse:</p>
+      <pre><code>RapidHub: participants=4 players=1</code></pre>
+      <p><code>GetParticipants()</code> returns four agents. <code>GetPlayers()</code> returns only the human. A <code>player[agent]</code> cast fails for all three test players. The player-based spawner, HUD, scoring and matchmaker cannot use them. Do not design a test plan around Test Players; the result is definitive.</p>
+
+      <h2 id="pc2">Why PC2 cannot join a local play-in</h2>
+      <p>A local UEFN play-in session is not joinable from a second PC. The test needs an <strong>unlisted or private island code</strong> published from the build. For a private code, PC2 must be added to the team or playtest group first. If that access is missing, the second client cannot enter and the test cannot start.</p>
+      <p>The build must not change after publishing. Set <code>WarmupReserveFrom</code> to <strong>8</strong>, build the Verse code, publish the private version, then use that code on both PCs. Do not lower the reserve to 2 for the test; at two players the reserve is already off, and changing it would hide the real setting.</p>
+
+      <h2 id="settings">The settings that matter</h2>
+      <ul>
+        <li><strong>Max Players 32</strong>, <strong>Minimum Players 1</strong>, <strong>Overtime Player Target 1</strong>.</li>
+        <li><strong>Queue Main Duration 0 s</strong> and <strong>Queue Overtime Duration 0 s</strong>. The warmup is the queue; a 3/3 s window would add up to six seconds before the first spawn.</li>
+        <li><strong>Backfill / Keep Full on</strong> and <strong>social joining on</strong>. Without backfill, every arrival gets a fresh empty session and the hub never fills.</li>
+        <li><strong>Respawn Time 600 s</strong>, with the device owning respawns. <strong>Building and editing off</strong>.</li>
+        <li><strong>Respawn Alive Player on</strong> on every spawn pad. <strong>Spawn Immunity Time 0</strong>, with the three protection windows granted by the device.</li>
+      </ul>
+
+      <h2 id="log">What the log must show</h2>
+      <p>The run sheet asks for the following, in order:</p>
+      <ol>
+        <li>Two <code>UPTIME player=P...</code> lines. If there is only one, the second client is not in the session.</li>
+        <li>The startup <code>rules ... reserve=8</code> line. If the reserve is not 8, the build is not the one under test.</li>
+        <li>A <code>DUEL event=start</code> line with both players and a course.</li>
+        <li>A duel that ends at five eliminations or at the 3:00 cap, with the correct winner or draw.</li>
+        <li>Both players back in the warmup and a re-pair within 2 s. The result beat is 0.2 s; there is no 15 s hold.</li>
+        <li>No Verse errors, no bind stall, no course left reserved and no player left frozen.</li>
+      </ol>
+      <p>The repository has a log checker for the duel lines. It is a helper, not a replacement for watching the session. The pass condition is the behavior, not the presence of a string.</p>
+
+      <h2 id="scale">After the gate: 5, 16, 32</h2>
+      <p>If the two-human duel passes, the scale ladder is 5, 16 and 32 players. The pass criteria are <strong>85%+ active at 5</strong> and <strong>90%+ at 16 and 32</strong>, measured from <code>UPTIME</code> lines, not from the model. The 32-player run also checks ten busy courses, no double-booking and frame time on the lowest supported platform.</p>
+      <p>The model predicts 93.5% at 32/10, 91.1% in the worst case and 94.3% at 8 with the reserve. Those are predictions. A scale run that disagrees wins.</p>
+
+      <blockquote>
+        <p>“The build is not playable because it compiles. It is playable when two people finish a duel and get paired again.”</p>
+      </blockquote>
+
+      <h2 id="stop">What would make me stop</h2>
+      <ul>
+        <li>Only one <code>UPTIME</code> line after both clients enter. The second client is not a player in the session.</li>
+        <li>A bind stall or a player frozen at arena entry after the 8 s abort.</li>
+        <li>A course that stays reserved after a leaver, or a duel that ends without a winner.</li>
+        <li>A re-pair longer than 2 s, or a player left in the hub without a queue.</li>
+        <li>Any Verse error in the log. Fix the cause before adding players.</li>
+      </ul>
+
+      <h2 id="status">The honest status</h2>
+      <p>This test has <strong>not run</strong>. There is no public island code. The site and the README say so because the difference between a compiled build and a verified duel is the whole point of the gate.</p>
+      <p>When it passes, the next post will include the two-player log, the first-to-5 score and the re-pair time. Until then, the correct claim is: the Verse device compiles, a solo session runs, and the two-human test is next.</p>
+
+      <div class="next">
+        <span>Read next</span>
+        <a href="../how-it-was-made.html">
+          <span>Build write-up</span>
+          <strong>How a two-player queue became a 32-player island →</strong>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. In development: the Verse device compiles and a solo session runs; the two-human duel and the 32-player scale run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-was-made.html">How it was made</a>
+          <a href="index.html">Devlog</a>
+          <a href="https://github.com/" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

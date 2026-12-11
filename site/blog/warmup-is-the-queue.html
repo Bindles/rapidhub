@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why the warmup is the queue — Endless 1v1 ZB</title>
+  <meta name="description" content="The two-player 1v1 loop loses time before every duel. The model, the reserve and the part that is still a prediction.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why the warmup is the queue">
+  <meta property="og:description" content="The model, the reserve and the part that is still a prediction.">
+  <meta property="og:image" content="../assets/social.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-was-made.html">How it was made</a>
+        <a href="index.html" aria-current="page">Devlog</a>
+        <!-- Replace with the repository URL after the first push. -->
+        <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Devlog · Design</p>
+        <h1>Why the warmup is the queue.</h1>
+        <p class="lede">The two-player format loses time before every fight. The fix is not faster matchmaking. It is a session that never stops.</p>
+        <div class="page-meta">
+          <span>8 December 2026</span>
+          <span>6 min read</span>
+          <span>Design</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="article">
+      <a class="back-link" href="index.html">← All posts</a>
+
+      <p class="intro">A fast 1v1 can still be a slow experience. If the island holds only two players, every match needs a new session, and the player pays for that session before the first shot. The interesting number is not the fight length. It is the share of the session that is actually a fight.</p>
+
+      <h2 id="stopwatch">The stopwatch</h2>
+      <p>The reference format is capped at two players. That is a session size, not a setting. The cycle is <strong>queue → create or join → load → 1v1 → leave → queue</strong>. The match can be three minutes; the setup is paid every time.</p>
+      <p>I modelled the cycle with a three-minute match, 30 seconds of setup and Poisson arrivals. At a realistic arrival rate it gives <strong>54.5% active time</strong>. Even if pairing were instant, the ceiling is <strong>85.7%</strong>, because the 30 seconds of setup is still there. Faster matchmaking cannot fix a two-player cap. Only the session shape can.</p>
+      <p>That is the whole argument for a persistent island. A larger session does not make the queue faster. It removes the need to leave the game between fights.</p>
+
+      <h2 id="shape">The shape</h2>
+      <p>The target is one 32-player island with ten private courses. Ten courses can host ten duels at once; the other twelve players stay in the hub. At sixteen players it is six duels and four in the hub. At five it is two duels and one in the warmup.</p>
+      <p>Those numbers are a design budget, not a measurement. The live map has the ten course pairs and 32 lobby spawns. A 32-player session has not been run. The model says <strong>93.5% active</strong> at 32 players and 10 courses, and 91.1% in the worst case where every duel is a stomp. The in-game logger is the authority, and the 5/16/32 runs are still open.</p>
+
+      <h2 id="reserve">The reserve</h2>
+      <p>A matcher that fills every free course can eat the warmup. At 32 players that would be ten duels and twelve in the hub, which is fine. At eight players, filling every course would leave nobody in the hub, and the island would feel like a set of private rooms with no social space.</p>
+      <p>The reserve is <strong>three players from eight up</strong>. Below eight, every free course can be used, so a small test still pairs. The two-human test keeps <code>WarmupReserveFrom = 8</code>: at two players the reserve is off and the pair still forms. Lowering it to 2 would change the test and hide the real setting.</p>
+
+      <h2 id="board">The challenge board</h2>
+      <p>The hub board is the only new input. It sends a non-modal call-out; accepting at the board removes both players from the queue and opens a course. It never takes movement, aim or fire. That is a hard rule, not a preference. A warmup that steals input for a menu is not a warmup.</p>
+      <p>The HUD is a canvas. It shows the state, the course, the score, the season and career records and eight rotating boards. The labels are P1/P2 because Verse cannot read display names. The board is physical because the hub needs a landmark that is not another spawn pad.</p>
+
+      <blockquote>
+        <p>“The queue is not a room. It is a fight that happens to end in a pairing.”</p>
+      </blockquote>
+
+      <h2 id="model">What the model does not prove</h2>
+      <p>The 93.5% figure is a model. It assumes arrivals, a three-minute match and the full session states. It does not prove that 32 clients run at frame rate, that ten courses stay free, or that players accept the re-pair beat. The first two need a scale run. The third needs two humans.</p>
+      <p>The solo boot on 10 December is a start, not a duel: Running, P1 spawned and queued, 100% UPTIME at 59 s, no Verse errors. The two-human test has to show two <code>UPTIME</code> lines, a <code>DUEL event=start</code>, first to 5 and a re-pair within 2 s. Until then, the loop is code, not a playtest.</p>
+
+      <h2 id="measure">What I would measure first</h2>
+      <ul>
+        <li><strong>Active share</strong> from the logger, not the model. Pass is 85%+ at 5 players and 90%+ at 16 and 32.</li>
+        <li><strong>Re-pair time</strong> from the winning point to the next duel start. The target is under 2 s.</li>
+        <li><strong>Course conflicts.</strong> No course double-booked, and no player left frozen at entry.</li>
+        <li><strong>Frame time</strong> at 32, on the lowest supported platform. The memory budget alone is not a performance result.</li>
+      </ul>
+      <p>If those pass, the reserve and the 32-player shape are real. If they do not, the design changes. The model is useful because it says what to measure, not because it settles the argument.</p>
+
+      <div class="next">
+        <span>Read next</span>
+        <a href="ten-courts.html">
+          <span>Devlog</span>
+          <strong>Ten courts, one hub: the level pass →</strong>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. In development: the Verse device compiles and a solo session runs; the two-human duel and the 32-player scale run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-was-made.html">How it was made</a>
+          <a href="index.html">Devlog</a>
+          <a href="https://github.com/" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

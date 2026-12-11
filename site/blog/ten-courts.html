@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ten courts, one hub — Endless 1v1 ZB</title>
+  <meta name="description" content="A 60 m hub, ten themed courts, 32 lobby pads and a fixed 10 PM sky. The level pass, the budget and the parts that are still unseen.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ten courts, one hub">
+  <meta property="og:description" content="The level pass, the 34.3 MiB budget and the parts that are still unseen.">
+  <meta property="og:image" content="../assets/social.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-was-made.html">How it was made</a>
+        <a href="index.html" aria-current="page">Devlog</a>
+        <!-- Replace with the repository URL after the first push. -->
+        <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Devlog · Level</p>
+        <h1>Ten courts, one hub.</h1>
+        <p class="lede">A 60 m hub, ten themed courts, 32 lobby pads and a fixed 10 PM sky. What the level pass changed, and what it still does not prove.</p>
+        <div class="page-meta">
+          <span>10 December 2026</span>
+          <span>7 min read</span>
+          <span>Level design</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="article">
+      <a class="back-link" href="index.html">← All posts</a>
+
+      <p class="intro">The hub is not a lobby. In a zero-queue island it is the room that keeps the session alive while ten private duels are running. That changed the level brief: the hub needs landmarks and a fight, and the courts need to read as separate places from the first second of a duel.</p>
+
+      <h2 id="hub">The hub is the product</h2>
+      <p>The live hub is <strong>60 m × 60 m</strong>. It has <strong>8 start pads and 24 overflow pads</strong>, one central Challenge Board and four training targets: East, West, North and South. The boundary walls are 500 uu tall. The board is the social landmark; the targets are the solo activity; the pads are the arrival surface.</p>
+      <p>The hub HUD was viewed live at 1920×1080. The board interaction and the training range were not tried in a live session. The editor renders show the board and one target dummy; that is not the same as a player using them.</p>
+
+      <h2 id="courts">The ten courts</h2>
+      <p>Every court has a theme, an entrance sign and one point light at its centre. The live walls are <strong>900 uu (9 m)</strong>, from Z 1000 to Z 1900. A collision trace between every pair of courts, and from every court to the hub, hit a wall at Z 1300 and Z 1600. The rooms are physically separate. That is a trace, not a live bullet-path test.</p>
+      <ul>
+        <li><strong>01 Rapid Classic</strong> — flat, six cover boxes, two pre-built ramps, rock and pines, two diagonal arches.</li>
+        <li><strong>02 Tilted Block</strong> — two three-storey street facades, six windows and gold building signs; no enterable floors.</li>
+        <li><strong>03 Container Yard</strong> — stacked containers and tight lanes.</li>
+        <li><strong>04 Frozen Pond</strong> — a snow-covered pond, snow ridges and pines; the 5 uu pond plane is a ground-plane exception.</li>
+        <li><strong>05 Desert Ruins</strong> — sandstone walls and broken columns.</li>
+        <li><strong>06 Jungle Temple</strong> — stone, vines and plants; no water plane.</li>
+        <li><strong>07 Bunker</strong> — single-level cell-wall corridors and containers.</li>
+        <li><strong>08 Foundry</strong> — shelves, floor-level catwalk plates and containers; no hazard strips.</li>
+        <li><strong>09 Rooftops</strong> — one roof deck and roof edge, antenna, AC units and signs.</li>
+        <li><strong>10 The Pit</strong> — the Pit-themed standard shell with arches, columns and containers.</li>
+      </ul>
+      <p>The final art pass added <strong>219 new theme props</strong> across courts 02–10, with <strong>221 labels</strong> including the two existing Pit arches. Court 01 has its own pass. Bounds checks pass for courts 02–10; court 04 reports five 5 uu ground-plane overlaps from the pond plane, not cover. Spawn clearance is at least 150 uu from both pads; the smallest reported gap is 186 uu. Props taller than 150 uu stay at least 250 uu off the spawn-to-spawn line.</p>
+
+      <h2 id="night">One night, ten lights</h2>
+      <p>The island time is fixed to <strong>10:00 PM</strong>. That removes the variable sky between sessions and makes the ten court lights readable. Each court has one point light at its centre, Z 2800, 100% intensity and size, shadows off, constant and always on, with a distinct theme tint.</p>
+      <p>Court 01 and court 02 were viewed live at 1920×1080. Courts 03–10 were viewed live at 800×450 on 10 December. A fixed-night recheck covers courts 03 and 10. All ten are readable with no dark spawn. The point tint is not isolated from the night ambient, and both court 07 requests resolved to the centre with no separate B view. A live sign view and a human art review are still open.</p>
+
+      <h2 id="budget">The budget</h2>
+      <p>The latest publish memory is <strong>34.3 MiB of 300 MiB (11.4%)</strong>, result 44, from 10 December 2026. The level includes the detail and polish layers and the 10:00 PM time. That is a memory result, not a frame-time result.</p>
+      <p>The static cull is the reason the number stays low. <strong>270 court props</strong> (223 theme, 47 base natural) cull at <strong>9000 uu</strong>. <strong>87 small props</strong> at or below 200 uu drop dynamic indirect lighting; <strong>86 of them</strong> also drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 63 detail-layer props (53 in courts, 10 in the hub) cull at 9000 with shadows and dynamic indirect off.</p>
+      <p>The stored probes are not a post-cut result. Five 100 uu probes exist; the four island spots have at most 18 of 30,074 frames over 16.67 ms. The 26.4% sample is a lobby probe at Z 50–150, not island play. There is no fight or 32-player frame run.</p>
+
+      <h2 id="shots">What the captures show</h2>
+      <p>The live captures are real, and they are all from a solo session. The hub HUD, court 01, court 02, court 03 and court 10 are in the repo. Courts 01 and 02 are 1920×1080; 03 and 10 are 800×450. The HUD is the warmup state. A duel HUD and a result state were not captured.</p>
+      <p>That distinction matters for the release kit. A screenshot of a solo warmup is not a screenshot of a duel. The Creator Portal set still needs six screenshots and a trailer, and the build still needs the two-human test before those are representative.</p>
+
+      <h2 id="open">The honest list</h2>
+      <ul>
+        <li><strong>No two-human duel.</strong> The level is dressed; the loop is not observed with two humans.</li>
+        <li><strong>No 32-player frame run.</strong> The memory budget is not a performance proof.</li>
+        <li><strong>No live sign view and no human art review.</strong> The editor renders and the live lighting views are separate evidence.</li>
+        <li><strong>No live release check at the spawn line.</strong> The cover is there; a live countdown release has not been viewed.</li>
+        <li><strong>No Creator Portal set.</strong> Three live captures exist; six screenshots and a trailer do not.</li>
+      </ul>
+      <p>The level pass is finished enough to test. It is not finished enough to publish. The next useful step is not another prop; it is a second human client in the same session.</p>
+
+      <div class="next">
+        <span>Read next</span>
+        <a href="two-human-gate.html">
+          <span>Devlog</span>
+          <strong>The two-human gate: what the next test must show →</strong>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. In development: the Verse device compiles and a solo session runs; the two-human duel and the 32-player scale run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-was-made.html">How it was made</a>
+          <a href="index.html">Devlog</a>
+          <a href="https://github.com/" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

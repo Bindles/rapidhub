@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080D18"/>
+      <stop offset="0.45" stop-color="#121A2A"/>
+      <stop offset="1" stop-color="#1E2738"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58D6C7"/>
+      <stop offset="1" stop-color="#1B8F91"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD36A"/>
+      <stop offset="1" stop-color="#E39A2D"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#58D6C7" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#58D6C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFC44D" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFC44D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58D6C7" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#58D6C7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="lineGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <clipPath id="safe">
+      <rect x="0" y="0" width="1920" height="1080"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#safe)">
+    <rect width="1920" height="1080" fill="url(#bg)"/>
+
+    <!-- atmospheric colour fields -->
+    <ellipse cx="285" cy="380" rx="560" ry="500" fill="url(#glowTeal)"/>
+    <ellipse cx="1660" cy="700" rx="620" ry="520" fill="url(#glowGold)"/>
+    <ellipse cx="960" cy="540" rx="760" ry="330" fill="#0A101C" opacity="0.55"/>
+
+    <!-- angular arena shards -->
+    <path d="M0 0 H690 L340 1080 H0 Z" fill="#0B1220" opacity="0.9"/>
+    <path d="M690 0 H830 L500 1080 H340 Z" fill="url(#teal)" opacity="0.14"/>
+    <path d="M1920 0 H1300 L1600 1080 H1920 Z" fill="#0B1220" opacity="0.9"/>
+    <path d="M1300 0 H1160 L1490 1080 H1600 Z" fill="url(#gold)" opacity="0.14"/>
+    <path d="M0 880 L960 470 L1920 880" fill="none" stroke="#58D6C7" stroke-opacity="0.09" stroke-width="2"/>
+
+    <!-- perspective floor -->
+    <g opacity="0.7">
+      <path d="M360 1080 L820 610 L1100 610 L1560 1080 Z" fill="url(#floor)"/>
+      <path d="M960 610 V1080 M760 660 L380 1080 M1160 660 L1540 1080 M650 730 L190 1080 M1270 730 L1730 1080 M540 820 L0 1080 M1380 820 L1920 1080" stroke="#58D6C7" stroke-opacity="0.28" stroke-width="2"/>
+      <path d="M820 610 H1100 M760 660 H1160 M650 730 H1270 M540 820 H1380" stroke="#F4B942" stroke-opacity="0.26" stroke-width="2"/>
+    </g>
+
+    <!-- central arena gate -->
+    <g opacity="0.9">
+      <path d="M655 1080 V760 L960 555 L1265 760 V1080" fill="none" stroke="#EEF5FF" stroke-opacity="0.2" stroke-width="8"/>
+      <path d="M690 1080 V778 L960 590 L1230 778 V1080" fill="none" stroke="#58D6C7" stroke-opacity="0.36" stroke-width="3"/>
+      <path d="M960 555 V1080" stroke="#F4B942" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="16 22"/>
+      <circle cx="960" cy="555" r="8" fill="#FFD36A"/>
+    </g>
+
+    <!-- duel silhouettes: original geometric key art, no map screenshot -->
+    <g transform="translate(270 795)">
+      <ellipse cx="90" cy="300" rx="122" ry="20" fill="#000" opacity="0.35"/>
+      <circle cx="90" cy="82" r="46" fill="#101827" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M26 300 L42 150 L90 118 L138 150 L154 300 Z" fill="#101827" stroke="url(#gold)" stroke-width="5"/>
+      <path d="M42 150 L4 220 L28 235 L60 185 M138 150 L176 220 L152 235 L120 185" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M60 300 L72 210 H108 L120 300" fill="none" stroke="#F4B942" stroke-opacity="0.5" stroke-width="4"/>
+    </g>
+    <g transform="translate(1490 795) scale(-1 1)">
+      <ellipse cx="90" cy="300" rx="122" ry="20" fill="#000" opacity="0.35"/>
+      <circle cx="90" cy="82" r="46" fill="#101827" stroke="url(#teal)" stroke-width="5"/>
+      <path d="M26 300 L42 150 L90 118 L138 150 L154 300 Z" fill="#101827" stroke="url(#teal)" stroke-width="5"/>
+      <path d="M42 150 L4 220 L28 235 L60 185 M138 150 L176 220 L152 235 L120 185" fill="none" stroke="url(#teal)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M60 300 L72 210 H108 L120 300" fill="none" stroke="#58D6C7" stroke-opacity="0.5" stroke-width="4"/>
+    </g>
+
+    <!-- sparks -->
+    <g fill="#FFD36A">
+      <circle cx="418" cy="696" r="4" opacity="0.8"/>
+      <circle cx="369" cy="742" r="2" opacity="0.6"/>
+      <circle cx="1489" cy="682" r="3" opacity="0.7"/>
+      <circle cx="1552" cy="741" r="2" opacity="0.5"/>
+      <circle cx="1250" cy="610" r="2" opacity="0.5"/>
+      <circle cx="640" cy="625" r="2" opacity="0.5"/>
+    </g>
+
+    <!-- edge framing -->
+    <rect x="28" y="28" width="1864" height="1024" fill="none" stroke="#F7FAFF" stroke-opacity="0.08" stroke-width="2"/>
+  </g>
+</svg>

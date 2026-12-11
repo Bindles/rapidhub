@@ -1,0 +1,748 @@
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import type { Database } from "bun:sqlite";
+import { createApp } from "../src/app";
+import { createDb } from "../src/db";
+import { normalizeIp, resolveClientIp } from "../src/client-ip";
+import { createRateLimiter } from "../src/rate-limit";
+import { resultLabel } from "../public/result-label.js";
+
+const API_KEY = "test-api-key-1234";
+
+let db: Database;
+let server: ReturnType<typeof Bun.serve>;
+let base: string;
+
+beforeEach(() => {
+  db = createDb(":memory:");
+  const app = createApp({ db, apiKey: API_KEY });
+  server = Bun.serve({
+    port: 0,
+    hostname: "127.0.0.1",
+    fetch: (req, srv) => app(req, srv.requestIP(req)?.address ?? "unknown"),
+  });
+  base = `http://127.0.0.1:${server.port}`;
+});
+
+afterEach(async () => {
+  await server.stop(true);
+  db.close();
+});
+
+function match(overrides: Record<string, unknown> = {}) {
+  return {
+    matchId: "m1",
+    season: 1,
+    playerA: { key: "a", handle: "Alpha", score: 5 },
+    playerB: { key: "b", handle: "Beta", score: 3 },
+    durationSeconds: 120,
+    course: "Rapid Classic",
+    endedAt: "2026-12-09T12:00:00.000Z",
+    ...overrides,
+  };
+}
+
+async function post(path: string, body: unknown, key: string | null = API_KEY) {
+  const headers: Record<string, string> = { "content-type": "application/json" };
+  if (key !== null) headers["x-api-key"] = key;
+  return fetch(`${base}${path}`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify(body),
+  });
+}
+
+async function get(path: string) {
+  return fetch(`${base}${path}`);
+}
+
+async function del(path: string, key: string | null = API_KEY) {
+  const headers: Record<string, string> = {};
+  if (key !== null) headers["x-api-key"] = key;
+  return fetch(`${base}${path}`, { method: "DELETE", headers });
+}
+
+async function bodyOf(response: Response) {
+  return (await response.json()) as any;
+}
+
+describe("health and auth", () => {
+  test("health responds without auth", async () => {
+    const response = await get("/api/health");
+    expect(response.status).toBe(200);
+    const body = await bodyOf(response);
+    expect(body.ok).toBe(true);
+    expect(body.service).toBe("endless-1v1-zb-backend");
+  });
+
+  test("match submission requires the API key", async () => {
+    const noKey = await post("/api/matches", match(), null);
+    expect(noKey.status).toBe(401);
+    expect((await bodyOf(noKey)).error.code).toBe("unauthorized");
+
+    const wrongKey = await post("/api/matches", match(), "wrong-key");
+    expect(wrongKey.status).toBe(401);
+  });
+
+  test("season creation requires the API key", async () => {
+    const response = await fetch(`${base}/api/seasons`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "Season 2", active: true }),
+    });
+    expect(response.status).toBe(401);
+  });
+});
+
+describe("rate limiting", () => {
+  function postAs(app: ReturnType<typeof createApp>, ip: string, body: unknown) {
+    return app(
+      new Request("http://local/api/matches", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": API_KEY },
+        body: JSON.stringify(body),
+      }),
+      ip,
+    );
+  }
+
+  test("a burst over the limit gets 429 and normal submissions pass", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      rateLimit: { limit: 3, windowMs: 60_000 },
+    });
+    const ip = "203.0.113.7";
+
+    for (let i = 1; i <= 3; i += 1) {
+      const allowed = await postAs(app, ip, match({ matchId: `burst-${i}` }));
+      expect(allowed.status).toBe(201);
+    }
+
+    const blocked = await postAs(app, ip, match({ matchId: "burst-4" }));
+    expect(blocked.status).toBe(429);
+    const body = await bodyOf(blocked);
+    expect(body.error.code).toBe("rate_limited");
+    expect(Number(blocked.headers.get("retry-after"))).toBeGreaterThan(0);
+
+    const stillBlocked = await postAs(app, ip, match({ matchId: "burst-5" }));
+    expect(stillBlocked.status).toBe(429);
+  });
+
+  test("the window resets after it expires", () => {
+    const limiter = createRateLimiter({ limit: 2, windowMs: 1000 });
+    expect(limiter.take("ip", 0).allowed).toBe(true);
+    expect(limiter.take("ip", 999).allowed).toBe(true);
+    expect(limiter.take("ip", 999).allowed).toBe(false);
+    expect(limiter.take("ip", 1000).allowed).toBe(true);
+  });
+
+  test("both write routes share the IP bucket", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      rateLimit: { limit: 1, windowMs: 60_000 },
+    });
+    const ip = "192.0.2.44";
+    const header = { "content-type": "application/json", "x-api-key": API_KEY };
+
+    const first = await app(
+      new Request("http://local/api/seasons", {
+        method: "POST",
+        headers: header,
+        body: JSON.stringify({ name: "Season X", active: false }),
+      }),
+      ip,
+    );
+    expect(first.status).toBe(201);
+
+    const second = await app(
+      new Request("http://local/api/seasons", {
+        method: "POST",
+        headers: header,
+        body: JSON.stringify({ name: "Season Y", active: false }),
+      }),
+      ip,
+    );
+    expect(second.status).toBe(429);
+  });
+
+  test("IPv6 groups by /64 and mapped IPv4 becomes IPv4", () => {
+    expect(normalizeIp("::ffff:203.0.113.9")).toBe("203.0.113.9");
+    expect(normalizeIp("2001:0DB8:1234:5678:aaaa:bbbb:cccc:dddd")).toBe(
+      "2001:db8:1234:5678::/64",
+    );
+    expect(normalizeIp("2001:db8:1234:5678::1")).toBe("2001:db8:1234:5678::/64");
+    expect(normalizeIp("2001:db8:1234:5678::2")).toBe("2001:db8:1234:5678::/64");
+    expect(normalizeIp("2001:db8:1234:9999::1")).not.toBe(
+      normalizeIp("2001:db8:1234:5678::1"),
+    );
+  });
+
+  test("proxy mode trusts the last forwarded hop only", () => {
+    expect(resolveClientIp("6.6.6.6, 198.51.100.5", "10.0.0.1", true)).toBe(
+      "198.51.100.5",
+    );
+    expect(resolveClientIp("6.6.6.6", "10.0.0.1", false)).toBe("10.0.0.1");
+    expect(resolveClientIp(null, "::ffff:192.0.2.7", true)).toBe("192.0.2.7");
+  });
+
+  test("the limit is per IP and does not count reads", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      rateLimit: { limit: 2, windowMs: 60_000 },
+    });
+
+    expect((await postAs(app, "198.51.100.1", match({ matchId: "ip-a-1" }))).status).toBe(201);
+    expect((await postAs(app, "198.51.100.1", match({ matchId: "ip-a-2" }))).status).toBe(201);
+    expect((await postAs(app, "198.51.100.1", match({ matchId: "ip-a-3" }))).status).toBe(429);
+
+    expect((await postAs(app, "198.51.100.2", match({ matchId: "ip-b-1" }))).status).toBe(201);
+    expect((await postAs(app, "198.51.100.2", match({ matchId: "ip-b-2" }))).status).toBe(201);
+    expect((await postAs(app, "198.51.100.2", match({ matchId: "ip-b-3" }))).status).toBe(429);
+
+    for (let i = 0; i < 5; i += 1) {
+      const read = await app(
+        new Request("http://local/api/leaderboard"),
+        "198.51.100.1",
+      );
+      expect(read.status).toBe(200);
+    }
+  });
+
+  test("a bare Bun.serve fetch handler does not use the server as an IP", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      rateLimit: { limit: 1, windowMs: 60_000 },
+    });
+    const bare = Bun.serve({ port: 0, hostname: "127.0.0.1", fetch: app });
+
+    try {
+      const url = `http://127.0.0.1:${bare.port}/api/matches`;
+      const send = (id: string) =>
+        fetch(url, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-api-key": API_KEY },
+          body: JSON.stringify(match({ matchId: id })),
+        });
+
+      expect((await send("bare-1")).status).toBe(201);
+      expect((await send("bare-2")).status).toBe(429);
+    } finally {
+      await bare.stop(true);
+    }
+  });
+
+  test("served requests get 429 after the limit", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      rateLimit: { limit: 2, windowMs: 60_000 },
+    });
+    const limited = Bun.serve({
+      port: 0,
+      hostname: "127.0.0.1",
+      fetch: (req, srv) => app(req, srv.requestIP(req)?.address ?? "unknown"),
+    });
+
+    try {
+      const url = `http://127.0.0.1:${limited.port}/api/matches`;
+      const send = (id: string) =>
+        fetch(url, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-api-key": API_KEY },
+          body: JSON.stringify(match({ matchId: id })),
+        });
+
+      expect((await send("http-1")).status).toBe(201);
+      expect((await send("http-2")).status).toBe(201);
+      const blocked = await send("http-3");
+      expect(blocked.status).toBe(429);
+      expect((await bodyOf(blocked)).error.code).toBe("rate_limited");
+    } finally {
+      await limited.stop(true);
+    }
+  });
+});
+
+describe("score validation", () => {
+  test("rejects a score above 5", async () => {
+    const response = await post(
+      "/api/matches",
+      match({ playerA: { key: "a", score: 6 }, playerB: { key: "b", score: 0 } }),
+    );
+    expect(response.status).toBe(400);
+  });
+
+  test("rejects 5-5", async () => {
+    const response = await post(
+      "/api/matches",
+      match({ playerA: { key: "a", score: 5 }, playerB: { key: "b", score: 5 } }),
+    );
+    expect(response.status).toBe(400);
+    expect((await bodyOf(response)).error.code).toBe("invalid_score");
+  });
+
+  test("rejects a below-5 result before the cap", async () => {
+    const response = await post(
+      "/api/matches",
+      match({
+        playerA: { key: "a", score: 3 },
+        playerB: { key: "b", score: 2 },
+        durationSeconds: 60,
+      }),
+    );
+    expect(response.status).toBe(400);
+    expect((await bodyOf(response)).error.code).toBe("invalid_score");
+  });
+
+  test("accepts a below-5 cap result at 180 seconds", async () => {
+    const response = await post(
+      "/api/matches",
+      match({
+        playerA: { key: "a", score: 3 },
+        playerB: { key: "b", score: 2 },
+        durationSeconds: 180,
+      }),
+    );
+    expect(response.status).toBe(201);
+    const body = await bodyOf(response);
+    expect(body.match.result).toBe("a");
+    expect(body.match.winnerKey).toBe("a");
+  });
+
+  test("rejects the same player on both sides", async () => {
+    const response = await post(
+      "/api/matches",
+      match({
+        playerA: { key: "a", score: 5 },
+        playerB: { key: "a", score: 3 },
+      }),
+    );
+    expect(response.status).toBe(400);
+  });
+});
+
+describe("match recording", () => {
+  test("updates season and career stats", async () => {
+    const response = await post("/api/matches", match());
+    expect(response.status).toBe(201);
+    const body = await bodyOf(response);
+    expect(body.match.result).toBe("a");
+    expect(body.leaderboard.rows[0].playerKey).toBe("a");
+    expect(body.leaderboard.rows[0].points).toBe(3);
+
+    const seasonA = db
+      .query("SELECT * FROM season_stats WHERE season_id = 1 AND player_key = 'a'")
+      .get() as any;
+    expect(seasonA.points).toBe(3);
+    expect(seasonA.wins).toBe(1);
+    expect(seasonA.losses).toBe(0);
+    expect(seasonA.matches).toBe(1);
+    expect(seasonA.eliminations).toBe(5);
+    expect(seasonA.deaths).toBe(3);
+    expect(seasonA.best_streak).toBe(1);
+    expect(seasonA.current_streak).toBe(1);
+    expect(seasonA.fastest_win_seconds).toBe(120);
+
+    const careerA = db
+      .query("SELECT * FROM career_stats WHERE player_key = 'a'")
+      .get() as any;
+    expect(careerA.points).toBe(3);
+    expect(careerA.wins).toBe(1);
+    expect(careerA.eliminations).toBe(5);
+
+    const seasonB = db
+      .query("SELECT * FROM season_stats WHERE season_id = 1 AND player_key = 'b'")
+      .get() as any;
+    expect(seasonB.points).toBe(0);
+    expect(seasonB.losses).toBe(1);
+    expect(seasonB.eliminations).toBe(3);
+    expect(seasonB.deaths).toBe(5);
+  });
+
+  test("rejects a duplicate match id and keeps stats unchanged", async () => {
+    expect((await post("/api/matches", match())).status).toBe(201);
+    const duplicate = await post("/api/matches", match());
+    expect(duplicate.status).toBe(409);
+    expect((await bodyOf(duplicate)).error.code).toBe("duplicate_match");
+
+    const count = db.query("SELECT COUNT(*) AS count FROM matches").get() as any;
+    expect(count.count).toBe(1);
+    const stats = db
+      .query("SELECT points FROM season_stats WHERE season_id = 1 AND player_key = 'a'")
+      .get() as any;
+    expect(stats.points).toBe(3);
+  });
+
+  test("tracks draws and resets the streak", async () => {
+    const response = await post(
+      "/api/matches",
+      match({
+        matchId: "draw-1",
+        playerA: { key: "a", score: 2 },
+        playerB: { key: "b", score: 2 },
+        durationSeconds: 180,
+      }),
+    );
+    expect(response.status).toBe(201);
+    const body = await bodyOf(response);
+    expect(body.match.result).toBe("draw");
+    expect(body.match.winnerKey).toBeNull();
+
+    const seasonA = db
+      .query("SELECT * FROM season_stats WHERE season_id = 1 AND player_key = 'a'")
+      .get() as any;
+    expect(seasonA.points).toBe(1);
+    expect(seasonA.draws).toBe(1);
+    expect(seasonA.current_streak).toBe(0);
+    expect(seasonA.fastest_win_seconds).toBeNull();
+  });
+
+  test("a cap win does not set a fastest win", async () => {
+    const response = await post(
+      "/api/matches",
+      match({
+        matchId: "cap-1",
+        playerA: { key: "a", handle: "Alpha", score: 4 },
+        playerB: { key: "b", handle: "Beta", score: 3 },
+        durationSeconds: 180,
+      }),
+    );
+    expect(response.status).toBe(201);
+    expect((await bodyOf(response)).match.result).toBe("a");
+
+    const season = db
+      .query(
+        "SELECT wins, fastest_win_seconds FROM season_stats WHERE season_id = 1 AND player_key = 'a'",
+      )
+      .get() as any;
+    expect(season.wins).toBe(1);
+    expect(season.fastest_win_seconds).toBeNull();
+
+    const career = db
+      .query("SELECT fastest_win_seconds FROM career_stats WHERE player_key = 'a'")
+      .get() as any;
+    expect(career.fastest_win_seconds).toBeNull();
+  });
+});
+
+describe("leaderboard", () => {
+  test("orders points, wins and fastest win correctly", async () => {
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({
+            matchId: "m1",
+            playerA: { key: "a", handle: "Alpha", score: 5 },
+            playerB: { key: "b", handle: "Beta", score: 3 },
+            durationSeconds: 120,
+          }),
+        )
+      ).status,
+    ).toBe(201);
+
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({
+            matchId: "m2",
+            playerA: { key: "a", handle: "Alpha", score: 5 },
+            playerB: { key: "b", handle: "Beta", score: 2 },
+            durationSeconds: 90,
+          }),
+        )
+      ).status,
+    ).toBe(201);
+
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({
+            matchId: "m3",
+            playerA: { key: "b", handle: "Beta", score: 5 },
+            playerB: { key: "a", handle: "Alpha", score: 2 },
+            durationSeconds: 100,
+          }),
+        )
+      ).status,
+    ).toBe(201);
+
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({
+            matchId: "m4",
+            playerA: { key: "a", handle: "Alpha", score: 5 },
+            playerB: { key: "b", handle: "Beta", score: 4 },
+            durationSeconds: 60,
+          }),
+        )
+      ).status,
+    ).toBe(201);
+
+    const points = await bodyOf(await get("/api/leaderboard?season=1&board=points&limit=50"));
+    expect(points.rows[0].playerKey).toBe("a");
+    expect(points.rows[0].points).toBe(9);
+    expect(points.rows[1].playerKey).toBe("b");
+    expect(points.rows[1].points).toBe(3);
+
+    const wins = await bodyOf(await get("/api/leaderboard?season=1&board=wins"));
+    expect(wins.rows[0].playerKey).toBe("a");
+    expect(wins.rows[0].wins).toBe(3);
+
+    const fastest = await bodyOf(await get("/api/leaderboard?season=1&board=fastest_win"));
+    expect(fastest.rows[0].playerKey).toBe("a");
+    expect(fastest.rows[0].fastestWinSeconds).toBe(60);
+    expect(fastest.rows[1].playerKey).toBe("b");
+
+    const a = db
+      .query("SELECT best_streak, current_streak FROM season_stats WHERE season_id = 1 AND player_key = 'a'")
+      .get() as any;
+    expect(a.best_streak).toBe(2);
+    expect(a.current_streak).toBe(1);
+  });
+
+  test("supports limits and empty results", async () => {
+    const empty = await bodyOf(await get("/api/leaderboard?season=1&board=points&limit=5"));
+    expect(empty.rows).toEqual([]);
+    expect(empty.season.id).toBe(1);
+
+    const badBoard = await get("/api/leaderboard?board=nope");
+    expect(badBoard.status).toBe(400);
+    const badSeason = await get("/api/leaderboard?season=99");
+    expect(badSeason.status).toBe(404);
+  });
+});
+
+describe("player removal", () => {
+  test("requires the API key", async () => {
+    const response = await del("/api/players/a", null);
+    expect(response.status).toBe(401);
+    expect((await bodyOf(response)).error.code).toBe("unauthorized");
+
+    const wrong = await del("/api/players/a", "wrong-key");
+    expect(wrong.status).toBe(401);
+  });
+
+  test("returns 404 for an unknown player", async () => {
+    const response = await del("/api/players/nobody");
+    expect(response.status).toBe(404);
+    expect((await bodyOf(response)).error.code).toBe("unknown_player");
+  });
+
+  test("rejects the reserved tombstone prefix as a real player key", async () => {
+    const response = await post(
+      "/api/matches",
+      match({ playerA: { key: "~deleted~not-a-real-key", score: 5 } }),
+    );
+    expect(response.status).toBe(400);
+    expect((await bodyOf(response)).error.code).toBe("invalid_player_key");
+  });
+
+  test("removes stats and tombstones the player's match side", async () => {
+    expect((await post("/api/matches", match())).status).toBe(201);
+
+    const response = await del("/api/players/a");
+    expect(response.status).toBe(200);
+    expect((await bodyOf(response)).removed).toEqual({
+      matches: 1,
+      seasonStats: 1,
+      careerStats: 1,
+      players: 1,
+    });
+
+    expect((await get("/api/players/a")).status).toBe(404);
+
+    const matchRow = db.query("SELECT * FROM matches").get() as any;
+    expect(matchRow.player_a_key.startsWith("~deleted~")).toBe(true);
+    expect(matchRow.player_b_key).toBe("b");
+    expect(matchRow.winner_key).toBe(matchRow.player_a_key);
+
+    const tombstone = db
+      .query("SELECT * FROM players WHERE player_key = ?")
+      .get(matchRow.player_a_key) as any;
+    expect(tombstone.handle).toBeNull();
+
+    const oldSeason = db
+      .query("SELECT 1 FROM season_stats WHERE player_key = 'a'")
+      .get();
+    const oldCareer = db
+      .query("SELECT 1 FROM career_stats WHERE player_key = 'a'")
+      .get();
+    const oldPlayer = db
+      .query("SELECT 1 FROM players WHERE player_key = 'a'")
+      .get();
+    expect(oldSeason).toBeNull();
+    expect(oldCareer).toBeNull();
+    expect(oldPlayer).toBeNull();
+  });
+
+  test("leaves the opponent's stats and match side unchanged", async () => {
+    expect((await post("/api/matches", match())).status).toBe(201);
+    expect((await del("/api/players/a")).status).toBe(200);
+
+    const seasonB = db
+      .query("SELECT * FROM season_stats WHERE season_id = 1 AND player_key = 'b'")
+      .get() as any;
+    expect(seasonB.points).toBe(0);
+    expect(seasonB.losses).toBe(1);
+    expect(seasonB.matches).toBe(1);
+    expect(seasonB.eliminations).toBe(3);
+    expect(seasonB.deaths).toBe(5);
+
+    const careerB = db
+      .query("SELECT * FROM career_stats WHERE player_key = 'b'")
+      .get() as any;
+    expect(careerB.matches).toBe(1);
+    expect(careerB.losses).toBe(1);
+
+    const profile = await bodyOf(await get("/api/players/b"));
+    expect(profile.player.handle).toBe("Beta");
+    expect(profile.career.matches).toBe(1);
+    expect(profile.seasons[0].losses).toBe(1);
+
+    const matchRow = db.query("SELECT * FROM matches").get() as any;
+    expect(matchRow.player_b_key).toBe("b");
+  });
+
+  test("a second delete returns 404", async () => {
+    expect((await post("/api/matches", match())).status).toBe(201);
+    expect((await del("/api/players/a")).status).toBe(200);
+
+    const second = await del("/api/players/a");
+    expect(second.status).toBe(404);
+    expect((await bodyOf(second)).error.code).toBe("unknown_player");
+  });
+
+  test("removal counts against the per-IP write limit", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      rateLimit: { limit: 1, windowMs: 60_000 },
+    });
+    const ip = "203.0.113.55";
+    const send = (key: string) =>
+      app(
+        new Request(`http://local/api/players/${key}`, {
+          method: "DELETE",
+          headers: { "x-api-key": API_KEY },
+        }),
+        ip,
+      );
+
+    expect((await send("a")).status).toBe(404);
+    const limited = await send("b");
+    expect(limited.status).toBe(429);
+    expect((await bodyOf(limited)).error.code).toBe("rate_limited");
+  });
+});
+
+describe("seasons and players", () => {
+  test("creates a new active season and keeps career totals across seasons", async () => {
+    expect((await post("/api/matches", match())).status).toBe(201);
+
+    const created = await post("/api/seasons", { name: "Season 2", active: true });
+    expect(created.status).toBe(201);
+    const season = (await bodyOf(created)).season;
+    expect(season.id).toBe(2);
+    expect(season.active).toBe(true);
+
+    const season2Match = await post(
+      "/api/matches",
+      match({
+        matchId: "m2",
+        season: 2,
+        playerA: { key: "a", handle: "Alpha", score: 5 },
+        playerB: { key: "b", handle: "Beta", score: 0 },
+        durationSeconds: 45,
+      }),
+    );
+    expect(season2Match.status).toBe(201);
+
+    const profile = await bodyOf(await get("/api/players/a"));
+    expect(profile.player.handle).toBe("Alpha");
+    expect(profile.career.matches).toBe(2);
+    expect(profile.career.wins).toBe(2);
+    expect(profile.career.points).toBe(6);
+    expect(profile.seasons).toHaveLength(2);
+    expect(profile.seasons[0].season).toBe(2);
+    expect(profile.seasons[0].points).toBe(3);
+    expect(profile.seasons[1].season).toBe(1);
+    expect(profile.seasons[1].points).toBe(3);
+
+    const seasons = await bodyOf(await get("/api/seasons"));
+    expect(seasons.seasons).toHaveLength(2);
+    expect(seasons.seasons[0].id).toBe(2);
+    expect(seasons.seasons[0].matchCount).toBe(1);
+    expect(seasons.seasons[1].matchCount).toBe(1);
+  });
+
+  test("returns 404 for an unknown player", async () => {
+    const response = await get("/api/players/nobody");
+    expect(response.status).toBe(404);
+    expect((await bodyOf(response)).error.code).toBe("unknown_player");
+  });
+
+  test("serves the leaderboard page", async () => {
+    const response = await get("/");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("text/html");
+    expect(await response.text()).toContain("Season leaderboard");
+  });
+
+  test("serves the Polish switch and translations", async () => {
+    const page = await (await get("/")).text();
+    expect(page).toContain('data-lang="pl"');
+    expect(page).toContain('data-i18n="title"');
+
+    const script = await (await get("/app.js")).text();
+    expect(script).toContain("Ranking sezonu");
+    expect(script).toContain("3 punkty za wygraną");
+    expect(script).toContain("endless-lang");
+
+    // Every hook in the page must have a dictionary entry. A missing key
+    // renders the key name in the page, which the browser pass caught once.
+    const keys = [...page.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
+    const ariaKeys = [...page.matchAll(/data-i18n-aria="([^"]+)"/g)].map(
+      (m) => m[1],
+    );
+    expect(keys.length).toBeGreaterThan(20);
+    for (const key of [...keys, ...ariaKeys]) {
+      expect(script).toContain(`${key}:`);
+    }
+  });
+
+  test("labels a cap win by the server result, not score 5", () => {
+    expect(resultLabel({ result: "a", scoreA: 4, scoreB: 3 })).toBe(
+      "Winner: player A · 4–3",
+    );
+    expect(resultLabel({ result: "b", scoreA: 3, scoreB: 4 })).toBe(
+      "Winner: player B · 3–4",
+    );
+    expect(resultLabel({ result: "draw", scoreA: 2, scoreB: 2 })).toBe("Draw 2–2");
+  });
+
+  test("serves the staff match entry page", async () => {
+    const response = await get("/admin");
+    expect(response.status).toBe(200);
+    const page = await response.text();
+    expect(page).toContain('id="match-form"');
+    expect(page).toContain('id="api-key"');
+    expect(page).toContain("noindex");
+
+    const script = await (await get("/admin.js")).text();
+    expect(script).toContain("/api/matches");
+    expect(script).toContain("x-api-key");
+    expect(script).toContain("sessionStorage");
+    expect(script).toContain("result-label.js");
+
+    const alias = await get("/admin/");
+    expect(alias.status).toBe(200);
+  });
+});

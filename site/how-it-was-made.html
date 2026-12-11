@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a two-player queue became a 32-player island — Endless 1v1 ZB</title>
+  <meta name="description" content="The design, map, Verse loop and open tests behind Endless 1v1 ZB, a zero-build 1v1 practice island for Fortnite and UEFN.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How a two-player queue became a 32-player island">
+  <meta property="og:description" content="The design, map, Verse loop and open tests behind Endless 1v1 ZB.">
+  <meta property="og:image" content="assets/social.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="how-it-was-made.html" aria-current="page">How it was made</a>
+        <a href="blog/index.html">Devlog</a>
+        <!-- Replace with the repository URL after the first push. -->
+        <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Build write-up</p>
+        <h1>How a two-player queue became a 32-player island.</h1>
+        <p class="lede">The design, the map, the Verse loop, and the tests I have not run yet.</p>
+        <div class="page-meta">
+          <span>11 December 2026</span>
+          <span>10 min read</span>
+          <span>UEFN 44.00 · Verse</span>
+          <span>In development</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="article">
+      <p class="intro">Endless 1v1 ZB did not start with a feature list. It started with a stopwatch. A two-player 1v1 island can make every duel feel fast and still waste most of the player's time, because the session itself is the bottleneck. The fix was not a faster queue. It was a different shape of session.</p>
+
+      <h2 id="problem">The problem with a two-player island</h2>
+      <p>The reference format is capped at two players. That is a session size, not a setting: every duel needs a fresh two-player server. The player cycle is <strong>queue → create or join → load → 1v1 → leave → queue</strong>. The fight can be three minutes; the setup is paid every time.</p>
+      <p>I modelled that cycle with a three-minute match, 30 seconds of setup and Poisson arrivals. At a realistic arrival rate it gives <strong>54.5% active time</strong>. Even with instant pairing, the ceiling is <strong>85.7%</strong>, because the 30 seconds of setup is still paid on every match. Faster matchmaking cannot fix a two-player cap. Only the session shape can.</p>
+      <p>So the question became: what would a 1v1 practice island look like if the wait happened inside the game, in a place where something is always happening?</p>
+
+      <h2 id="design">The design target: one island, ten courts</h2>
+      <p>The shipping target is one persistent 32-player island with ten private courses. Ten courses can host ten duels at once; the other twelve players stay in the hub. At sixteen players it is six duels and four in the hub. At five players it is two duels and one in the warmup. The hub is not a lobby that empties. It is the part of the island that keeps the session alive.</p>
+      <p>The rules are deliberately small:</p>
+      <ul>
+        <li><strong>First to 5 eliminations</strong>, with a <strong>3:00 cap</strong>. The higher score wins at the cap; an exact tie is a draw.</li>
+        <li>A win is <strong>3 season points</strong>, a draw is <strong>1</strong>, a loss is <strong>0</strong>.</li>
+        <li><strong>Random free course</strong> every duel. No fixed rotation, no double-booking.</li>
+        <li><strong>0.2 s result beat</strong>, then both players return to the warmup. No 15-second rematch hold.</li>
+        <li><strong>Reserve 3</strong> in the hub from 8 players up. Below 8, every free course can be used.</li>
+        <li><strong>No skill matching.</strong> FIFO by queue order. The island is a practice space, not a ranked ladder.</li>
+      </ul>
+      <p>The 32-player figure is a design target. It is not a measured result. The 93.5% uptime figure in the model is also a prediction; the in-game logger is the authority, and the 5/16/32 runs have not happened.</p>
+
+      <h2 id="warmup">The warmup is the queue</h2>
+      <p>The central decision is that there is no waiting-room state. A player joins the hub, gets a full zero-build loadout and starts fighting. A life comes back with a <strong>0.3 s re-queue</strong>. A hub respawn gets <strong>0.5 s of protection</strong>. The warmup has four training targets and a physical Challenge Board, so a solo player still has something to do.</p>
+      <p>The Challenge Board is the only new input. It sends a non-modal call-out and accepts a challenge at the board. It never takes movement, aim or fire. That constraint matters: a 1v1 island that steals input for a menu is not a warmup. The HUD is a canvas, not a modal screen.</p>
+      <blockquote>
+        <p>“If the wait is a fight, the queue stops being dead time.”</p>
+      </blockquote>
+      <p>The reserve protects the hub from being eaten by the matcher. At eight players, keeping three in the warmup means the island still has a place to arrive into. At two players, the reserve is off, which is why the two-human test uses <code>WarmupReserveFrom = 8</code> and still pairs.</p>
+
+      <h2 id="map">The map: a 60 m hub and ten 900 uu courts</h2>
+      <p>The live hub is <strong>60 m × 60 m</strong>, not the 90 m version in the early design notes. It has <strong>8 start pads and 24 overflow pads</strong>, one central Challenge Board and four training targets: East, West, North and South. The walls are 500 uu tall. The live court walls are <strong>900 uu (9 m)</strong> tall, from Z 1000 to Z 1900.</p>
+      <p>The ten courts are physically separate. A collision trace between every pair of courts, and from every court to the hub, hit a wall at Z 1300 and Z 1600. That is a trace, not a live bullet-path test, but it is enough to know the rooms are not open to each other.</p>
+
+      <figure class="shot">
+        <img src="assets/screens/court-01.jpg" alt="Court 01 Rapid Classic in a live solo session at night, with cover boxes, trees, rocks and a diagonal arch." loading="lazy" width="1600" height="900">
+        <figcaption><strong>Court 01 — Rapid Classic</strong><span>Live solo view · 10 Dec 2026</span></figcaption>
+      </figure>
+
+      <h3>The ten themes</h3>
+      <p>Each court has a name, an entrance sign and one point light at its centre. The signs match the Verse <code>ArenaNames</code> array; all ten faces were viewed in 1920×1080 editor renders.</p>
+      <ul>
+        <li><strong>01 Rapid Classic</strong> — flat, six cover boxes, two pre-built ramps, rock and pines, two diagonal arches.</li>
+        <li><strong>02 Tilted Block</strong> — two three-storey street facades, six windows and gold building signs; no enterable floors.</li>
+        <li><strong>03 Container Yard</strong> — stacked containers and tight lanes.</li>
+        <li><strong>04 Frozen Pond</strong> — a snow-covered pond, snow ridges and pines; the 5 uu pond plane is a ground-plane exception.</li>
+        <li><strong>05 Desert Ruins</strong> — sandstone walls and broken columns.</li>
+        <li><strong>06 Jungle Temple</strong> — stone, vines and plants; no water plane.</li>
+        <li><strong>07 Bunker</strong> — single-level cell-wall corridors and containers.</li>
+        <li><strong>08 Foundry</strong> — shelves, floor-level catwalk plates and containers; no hazard strips.</li>
+        <li><strong>09 Rooftops</strong> — one roof deck and roof edge, antenna, AC units and signs.</li>
+        <li><strong>10 The Pit</strong> — the Pit-themed standard shell with arches, columns and containers.</li>
+      </ul>
+      <p>The final art pass added <strong>219 new theme props</strong> across courts 02–10, with <strong>221 labels</strong> including the two existing Pit arches. Court 01 has its own pass. Bounds checks pass for courts 02–10; court 04 reports five 5 uu ground-plane overlaps from the pond plane, not cover. Spawn-A and spawn-B editor renders were viewed for all ten. Spawn clearance is at least 150 uu from both pads; the smallest reported gap is 186 uu. Props taller than 150 uu stay at least 250 uu off the spawn-to-spawn line.</p>
+
+      <h2 id="verse">The Verse device: a queue with no screen</h2>
+      <p>One Verse device owns the loop. The matcher runs every <strong>0.5 s</strong>. It takes the two oldest queued players when a course is free and pairing would not drop the hub below the reserve. It reserves a random free course, teleports both players and starts the readiness handshake.</p>
+      <pre><code>every 0.5 s:
+  if two present players are queued, a course is free,
+     and pairing would not drop the hub below the reserve:
+        take the two oldest, reserve a random free course,
+        teleport both, start the duel</code></pre>
+      <p>Both players are frozen at arena entry until both characters bind. The countdown is <strong>1 s</strong>. If a bind stalls, the entry aborts after <strong>8 s</strong>, frees the course and puts both players back in the queue. A mid-duel respawn gets 1 s of protection. A leaver gives the opponent the win and frees the course immediately.</p>
+      <p>The HUD shows the state (warmup, challenge, countdown, live score, result), the course name, the duel score, warmup stats, damage, the session record, the season record, the career record and eight rotating boards. The labels are P1/P2 because Verse cannot read display names. The island also stores a persistable season profile and career profile per player. The code is built; persistence across sessions has not been observed.</p>
+      <p>The test-player limit is worth repeating because it shaped the test plan. UEFN Test Players spawn, but they are not <code>player</code> agents in Verse. The log reads <code>participants=4 players=1</code>. A player-based matchmaker cannot use them. There is no substitute for two human clients.</p>
+
+      <h2 id="budget">The budget: 34.3 MiB and 9000 uu</h2>
+      <p>The latest publish memory is <strong>34.3 MiB of 300 MiB (11.4%)</strong>, result 44, from 10 December 2026. The level includes the detail and polish layers and the fixed 10:00 PM time. The budget is not the problem yet. The unknown is frame time with 32 players.</p>
+      <p>The static cull helps. <strong>270 court props</strong> (223 theme, 47 base natural) cull at <strong>9000 uu</strong>. <strong>87 small props</strong> at or below 200 uu drop dynamic indirect lighting; <strong>86 of them</strong> also drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 63 detail-layer props (53 in courts, 10 in the hub) cull at 9000 with shadows and dynamic indirect off.</p>
+      <p>Five stored 100 uu probes exist, but they are not a post-cut result. The four island spots have at most 18 of 30,074 frames over 16.67 ms. The 26.4% sample is a lobby probe at Z 50–150, not island play. No fight or 32-player frame run exists. Do not read the memory number as a performance result.</p>
+
+      <h2 id="test">The test ladder: solo, two humans, then scale</h2>
+      <p>The 10 December build booted solo: <strong>Running</strong>, P1 spawned and queued, <strong>100% UPTIME at 59 s</strong>, no Verse errors. That proves the device starts and the player loop begins. It does not prove a duel.</p>
+      <p>The next gate is two human clients. A local UEFN play-in session cannot be joined from PC2, so the test needs an unlisted or private island code. For a private code, PC2 must be in the team or playtest group. The device stays at <code>WarmupReserveFrom = 8</code>; at two players the reserve is off. The run sheet asks for two <code>UPTIME player=P...</code> lines, the startup <code>rules ... reserve=8</code> line, a <code>DUEL event=start</code>, first to 5, and a re-pair within 2 s.</p>
+      <p>After that, the scale ladder is 5, 16 and 32 players. The run sheet lists settings, log lines and pass criteria. The 32-player target is not a playtest until those runs exist. The model's 93.5% at 32/10 is a prediction.</p>
+
+      <div class="callout">
+        <p><strong>The line I will not cross:</strong> a successful Verse build is not a playable duel. Until two humans complete a duel, the honest status is “compiles and boots solo.” The site, the README and the release kit use that wording.</p>
+      </div>
+
+      <h2 id="open">What is not done</h2>
+      <ul>
+        <li><strong>Two-human duel.</strong> Not run. This is the first release blocker.</li>
+        <li><strong>First-to-5 end, random course and instant re-pair.</strong> Coded, not observed with two humans.</li>
+        <li><strong>Season and career persistence.</strong> Coded; not observed across a rejoin.</li>
+        <li><strong>32-player performance.</strong> No frame-time run; memory is within budget.</li>
+        <li><strong>Duel and result HUD at 1080p.</strong> The warmup HUD was viewed; the duel and result states were not.</li>
+        <li><strong>Live sign view and human art review.</strong> Editor renders exist; the live sign view is open.</li>
+        <li><strong>Creator Portal media.</strong> Six screenshots and a trailer are not done; no public island code.</li>
+      </ul>
+
+      <h2 id="next">What I would do next</h2>
+      <p>Run the two-human test before adding anything. If it passes, run 5, 16 and 32 with the logger, then decide whether the reserve holds and whether the 32-player frame budget is real. Only after that does the Creator Portal make sense. A public code before those tests would be a promise the build cannot keep yet.</p>
+      <p>The part I am most confident about is the shape: one island, a live warmup and a re-pair beat that does not send players back to a menu. The part I am least confident about is scale. That is exactly why the repo keeps the model and the measurements apart.</p>
+
+      <div class="next">
+        <span>Read next</span>
+        <a href="blog/two-human-gate.html">
+          <span>Devlog</span>
+          <strong>The two-human gate: why a solo boot is not enough →</strong>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. In development: the Verse device compiles and a solo session runs; the two-human duel and the 32-player scale run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-was-made.html">How it was made</a>
+          <a href="blog/index.html">Devlog</a>
+          <a href="https://github.com/" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

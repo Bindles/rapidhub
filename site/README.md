@@ -1,0 +1,46 @@
+# Website
+
+The static site for **Endless 1v1 ZB**. It is hand-written HTML and CSS with no build step,
+framework, external fonts or client-side JavaScript.
+
+## Pages
+
+- [`index.html`](index.html) — landing page: the loop, live solo captures and current status.
+- [`how-it-was-made.html`](how-it-was-made.html) — long build write-up: design, map, Verse and open tests.
+- [`blog/index.html`](blog/index.html) — devlog index.
+- [`blog/warmup-is-the-queue.html`](blog/warmup-is-the-queue.html) — the queue model and the reserve.
+- [`blog/ten-courts.html`](blog/ten-courts.html) — the hub, the ten courts and the memory budget.
+- [`blog/two-human-gate.html`](blog/two-human-gate.html) — the PC2 limitation and the next test.
+
+## Preview
+
+From the repository root:
+
+```bash
+bun run site
+```
+
+Open <http://127.0.0.1:4317/>. The preview server is [`tools/site-server.js`](../tools/site-server.js)
+and binds to `127.0.0.1` only. The images in `assets/` are compressed JPEG copies; the original
+PNGs are in `../assets/` and `../captures/`.
+
+## Deploy
+
+The workflow is [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It deploys `site/`
+to GitHub Pages on a push to `main`.
+
+In the GitHub repository, open **Settings → Pages**, then set **Build and deployment → Source** to
+**GitHub Actions**. The workflow needs the `pages` and `id-token` permissions it already declares.
+
+The workflow rewrites the generic `https://github.com/` links in the HTML to the repository URL
+before upload, so the deployed nav and footer point at this repository. The local preview keeps the
+generic link.
+
+## Content rules
+
+- The build is in development. Do not claim a two-human duel, season persistence or a 32-player
+  scale run has passed.
+- Do not add an island code, a hosted backend URL or a public release date until it is real.
+- The screenshots are solo captures from the 10 December 2026 build. Keep that label.
+- Original code and text are MIT-licensed. Epic assets and trademarks are covered by
+  [`../NOTICE.md`](../NOTICE.md).

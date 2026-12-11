@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endless 1v1 ZB — a zero-build 1v1 practice island</title>
+  <meta name="description" content="A zero-build 1v1 practice island for Fortnite and UEFN. A live warmup is the queue, ten private courses, first to 5. In development; no public island code yet.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Endless 1v1 ZB">
+  <meta property="og:description" content="A zero-build 1v1 practice island where waiting is fighting. Ten courses, a live warmup and first-to-5 duels. In development.">
+  <meta property="og:image" content="assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="how-it-was-made.html">How it was made</a>
+        <a href="blog/index.html">Devlog</a>
+        <!-- Replace with the repository URL after the first push. -->
+        <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Fortnite Creative · UEFN · In development</p>
+        <h1>Endless <span>1v1 ZB</span></h1>
+        <p class="lede">A zero-build 1v1 practice island where waiting is fighting. You spawn into a live warmup. When two players are free, a private course opens.</p>
+        <p class="status-line"><span class="dot" aria-hidden="true"></span> Solo build verified · Two-human test next · No public code yet</p>
+        <div class="actions">
+          <a class="button primary" href="how-it-was-made.html">How it was made</a>
+          <a class="button ghost" href="blog/index.html">Read the devlog</a>
+        </div>
+      </div>
+    </section>
+
+    <ul class="wrap stats" aria-label="Project at a glance">
+      <li><strong>10</strong><span>private courses</span></li>
+      <li><strong>32</strong><span>player design</span></li>
+      <li><strong>5</strong><span>elims to win</span></li>
+      <li><strong>0</strong><span>queue screens</span></li>
+    </ul>
+
+    <section class="section" aria-labelledby="idea">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The idea</p>
+            <h2 id="idea">Waiting is fighting.</h2>
+          </div>
+          <div>
+            <p>A two-player island pays a setup cost on every duel: queue, load, play, leave, queue again. Endless 1v1 ZB keeps one island alive and puts the wait inside the game.</p>
+            <p>The target is a 32-player session with ten private courses and a warmup that never stops. The loop is coded and compiles. The two-human test is the next gate.</p>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <article class="card">
+            <span class="num">01 / THE WARMUP</span>
+            <h3>The warmup is the queue.</h3>
+            <p>Spawn into a live free-for-all with a full zero-build loadout. Every life comes back with a 0.3 s re-queue and 0.5 s of hub protection.</p>
+            <p>There is no waiting-room state to sit in.</p>
+          </article>
+
+          <article class="card">
+            <span class="num">02 / THE COURSES</span>
+            <h3>Ten private courses.</h3>
+            <p>Each court is enclosed by 900 uu walls and dressed as its own theme. A duel takes a random free course, so consecutive fights do not repeat the same room.</p>
+            <span class="tag">10 of 10 dressed</span>
+          </article>
+
+          <article class="card">
+            <span class="num">03 / THE DUEL</span>
+            <h3>First to 5. Then again.</h3>
+            <p>A duel ends at five eliminations or three minutes. A win is three season points; an exact tie is a draw. After a 0.2 s result beat both players are back in the warmup.</p>
+          </article>
+
+          <article class="card">
+            <span class="num">04 / THE RESERVE</span>
+            <h3>Keep the hub alive.</h3>
+            <p>From eight players up, the matcher keeps three in the warmup. Below eight it fills every free course. The reserve is a test setting, not a fixed population cap.</p>
+          </article>
+
+          <article class="card">
+            <span class="num">05 / THE BOARD</span>
+            <h3>A challenge, not a menu.</h3>
+            <p>The hub board is the only new input. It sends a call-out; it never takes movement, aim or fire. Accepting a challenge removes both players from the queue and opens a course.</p>
+          </article>
+
+          <article class="card">
+            <span class="num">06 / THE RECORD</span>
+            <h3>A season that stays.</h3>
+            <p>Season and career records, eight session boards and a live rank among the players in the session. The HUD uses P1/P2 labels because Verse cannot read display names.</p>
+            <span class="tag">Persistence not yet observed</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flow">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The loop</p>
+            <h2 id="flow">One session, no lobby timer.</h2>
+          </div>
+          <p>The island is always in one of five states. The only place to wait is the warmup, and the warmup is a fight.</p>
+        </div>
+
+        <ol class="flow">
+          <li>
+            <span class="step">STEP 01</span>
+            <strong>Join</strong>
+            <p>Drop into the hub with backfill on. Minimum players is one.</p>
+          </li>
+          <li>
+            <span class="step">STEP 02</span>
+            <strong>Warm up</strong>
+            <p>Fight in the FFA, use the four training targets or call a challenge.</p>
+          </li>
+          <li>
+            <span class="step">STEP 03</span>
+            <strong>Pair</strong>
+            <p>Two free players and a free course start a private duel.</p>
+          </li>
+          <li>
+            <span class="step">STEP 04</span>
+            <strong>Duel</strong>
+            <p>First to 5 or the 3:00 cap. The course name is on the HUD.</p>
+          </li>
+          <li>
+            <span class="step">STEP 05</span>
+            <strong>Re-pair</strong>
+            <p>Back to the warmup and back into the queue on bind.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="screens">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">In the map</p>
+            <h2 id="screens">Live captures, solo build.</h2>
+          </div>
+          <div>
+            <p>These are real views from the 10 December 2026 build, not renders. The session had one human player. The two-human duel and the 32-player run are still open.</p>
+            <p>Every screenshot is labelled with its source so the evidence is clear.</p>
+          </div>
+        </div>
+
+        <div class="shots">
+          <figure class="shot wide">
+            <img src="assets/screens/court-01.jpg" alt="Court 01 Rapid Classic at night, with cover boxes, trees, rocks and an arch." width="1600" height="900">
+            <figcaption><strong>Court 01 — Rapid Classic</strong><span>Live capture · 1920×1080</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/hub.jpg" alt="The Endless 1v1 ZB hub warmup with the HUD visible, a blue sky and a dark roof structure." width="1600" height="900">
+            <figcaption><strong>Hub warmup — solo view</strong><span>Live capture · 1920×1080</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/court-02.jpg" alt="Court 02 Tilted Block at night, with street facades, building signs and a central cover box." width="1600" height="900">
+            <figcaption><strong>Court 02 — Tilted Block</strong><span>Live capture · 1920×1080</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/court-03.jpg" alt="Court 03 Container Yard at night, with stacked containers and a fixed 10 PM sky." width="800" height="450">
+            <figcaption><strong>Court 03 — Container Yard</strong><span>Live capture · 10 PM lighting</span></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screens/court-10.jpg" alt="Court 10 The Pit at night, with arches, columns, containers and a fixed 10 PM sky." width="800" height="450">
+            <figcaption><strong>Court 10 — The Pit</strong><span>Live capture · 10 PM lighting</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="status">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Status</p>
+            <h2 id="status">Built, not finished.</h2>
+          </div>
+          <p>A successful build is not a successful duel. This table keeps the line between what the code does and what a human has actually seen.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col">Result</th>
+                <th scope="col">Evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Verse build</td>
+                <td><span class="status ok">Success</span></td>
+                <td>10 December 2026, no diagnostics.</td>
+              </tr>
+              <tr>
+                <td>Solo session</td>
+                <td><span class="status ok">Verified</span></td>
+                <td>Running; P1 spawns and queues; 100% uptime at 59 s.</td>
+              </tr>
+              <tr>
+                <td>Map wiring</td>
+                <td><span class="status ok">Built</span></td>
+                <td>10 course pairs, 32 lobby spawns, 4 training targets.</td>
+              </tr>
+              <tr>
+                <td>Publish memory</td>
+                <td><span class="status ok">Within budget</span></td>
+                <td>34.3 MiB of 300 MiB (11.4%).</td>
+              </tr>
+              <tr>
+                <td>Two-human duel</td>
+                <td><span class="status pending">Not run</span></td>
+                <td>Needs two human clients on an unlisted or private code.</td>
+              </tr>
+              <tr>
+                <td>5 / 16 / 32 players</td>
+                <td><span class="status pending">Planned</span></td>
+                <td>Run sheet ready; no scale test has been run.</td>
+              </tr>
+              <tr>
+                <td>Public release</td>
+                <td><span class="status open">Not published</span></td>
+                <td>No island code, screenshots set or trailer yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: <code>docs/shipping-spec.md</code>. The 93.5% uptime figure is a model, not a playtest.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="made">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">The build</p>
+          <h2 id="made">From a two-player queue to one persistent island.</h2>
+          <p>The original format is capped at two players. Every duel needs a fresh session, so a large part of the player's time is queue and load. Modelling that cycle gives <strong>54.5% active</strong> at a realistic arrival rate.</p>
+          <p>Endless 1v1 ZB changes the shape of the session instead of speeding up the queue. One island, ten courts, a warmup that is always running, and a re-pair beat measured in tenths of a second.</p>
+          <div class="actions">
+            <a class="button primary" href="how-it-was-made.html">Read the full write-up</a>
+            <a class="button ghost" href="blog/ten-courts.html">See the level pass</a>
+          </div>
+        </div>
+        <aside class="pullquote" aria-label="Design note">
+          <p>“The warmup is the waiting room. If the wait is a fight, the queue stops being dead time.”</p>
+          <cite>Design note · shipping spec</cite>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="devlog">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Devlog</p>
+            <h2 id="devlog">Notes from the build.</h2>
+          </div>
+          <p>Short posts about the design, the level pass and the test ladder. They include the numbers that did not work, not only the ones that did.</p>
+        </div>
+
+        <div class="post-grid">
+          <a class="post-card" href="blog/warmup-is-the-queue.html">
+            <time datetime="2026-12-08">8 December 2026</time>
+            <h3>Why the warmup is the queue</h3>
+            <p>The two-player loop wastes time before every duel. Here is the model, the reserve and the part that is still only a prediction.</p>
+            <span class="read">Read post →</span>
+          </a>
+          <a class="post-card" href="blog/ten-courts.html">
+            <time datetime="2026-12-10">10 December 2026</time>
+            <h3>Ten courts, one hub</h3>
+            <p>A 60 m hub, ten themed courts, 32 lobby pads and a fixed 10 PM sky. What the level pass changed, and what it did not prove.</p>
+            <span class="read">Read post →</span>
+          </a>
+          <a class="post-card" href="blog/two-human-gate.html">
+            <time datetime="2026-12-11">11 December 2026</time>
+            <h3>The two-human gate</h3>
+            <p>Why a solo boot is not enough, why PC2 cannot join a local play-in, and what the next test must show.</p>
+            <span class="read">Read post →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="source">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">The source</p>
+          <h2 id="source">The map is in the repository.</h2>
+          <p>The UEFN project is in <code>map/</code>: the <code>.uefnproject</code> file, the ten court assets and the Verse device. The docs and the static site sit beside it. The map is 7.3 MB once the editor cache is excluded.</p>
+          <p>The companion leaderboard service is in <code>server/</code>. It is a submission service, not a live island feed.</p>
+          <div class="actions">
+            <!-- Replace with the repository URL after the first push. -->
+            <a class="button ghost" href="https://github.com/" rel="noopener">Open GitHub</a>
+          </div>
+        </div>
+        <aside class="pullquote" aria-label="Repository note">
+          <p>“A 32-player island is a design target, not a measured result. The repo says which is which.”</p>
+          <cite>Project status · 11 December 2026</cite>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. In development: the Verse device compiles and a solo session runs; the two-human duel and the 32-player scale run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-was-made.html">How it was made</a>
+          <a href="blog/index.html">Devlog</a>
+          <a href="https://github.com/" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <title>Match entry — Endless 1v1 ZB</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/admin.js"></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Endless 1v1 ZB · staff</p>
+          <h1>Match entry</h1>
+          <p class="subtitle">
+            Submit a finished duel to the ranked record. The API key stays in this
+            browser tab and is sent only to this service.
+          </p>
+        </div>
+        <div class="controls">
+          <a class="back" href="/">View leaderboard</a>
+        </div>
+      </header>
+
+      <form id="match-form" class="panel form-panel" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>API key</span>
+            <input
+              id="api-key"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </label>
+          <label class="field">
+            <span>Season</span>
+            <select id="season" required></select>
+          </label>
+        </div>
+
+        <fieldset class="result-set">
+          <legend>Result</legend>
+          <div class="form-grid">
+            <label class="field">
+              <span>Match ID</span>
+              <span class="inline">
+                <input id="match-id" maxlength="128" spellcheck="false" required />
+                <button type="button" id="new-id" class="btn ghost">New</button>
+              </span>
+            </label>
+            <label class="field">
+              <span>Duration (seconds)</span>
+              <input id="duration" type="number" min="0" max="3600" value="180" required />
+            </label>
+            <label class="field">
+              <span>Course</span>
+              <input id="course" maxlength="80" value="Rapid Classic" />
+            </label>
+            <label class="field">
+              <span>Ended at</span>
+              <input id="ended-at" type="datetime-local" required />
+            </label>
+          </div>
+
+          <div class="players">
+            <div class="player-card">
+              <h2>Player A</h2>
+              <label class="field">
+                <span>Player key</span>
+                <input id="a-key" maxlength="128" spellcheck="false" required />
+              </label>
+              <label class="field">
+                <span>Handle (optional)</span>
+                <input id="a-handle" maxlength="32" />
+              </label>
+              <label class="field">
+                <span>Score</span>
+                <input id="a-score" type="number" min="0" max="5" value="5" required />
+              </label>
+            </div>
+
+            <div class="player-card">
+              <h2>Player B</h2>
+              <label class="field">
+                <span>Player key</span>
+                <input id="b-key" maxlength="128" spellcheck="false" required />
+              </label>
+              <label class="field">
+                <span>Handle (optional)</span>
+                <input id="b-handle" maxlength="32" />
+              </label>
+              <label class="field">
+                <span>Score</span>
+                <input id="b-score" type="number" min="0" max="5" value="3" required />
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Submit match</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="hint">
+          A score of 5 wins. A lower score is valid only at the 180-second cap.
+          5–5 is rejected. A duplicate match ID is rejected.
+        </p>
+      </form>
+
+      <section id="receipt" class="panel receipt" hidden aria-labelledby="receipt-title">
+        <h2 id="receipt-title">Match saved</h2>
+        <p id="receipt-line" class="receipt-line"></p>
+        <h3>Points board</h3>
+        <ol id="receipt-rows" class="receipt-list"></ol>
+      </section>
+    </div>
+  </body>
+</html>

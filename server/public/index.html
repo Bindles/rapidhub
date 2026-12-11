@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Endless 1v1 ZB — Season Leaderboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Endless 1v1 ZB</p>
+          <h1 data-i18n="title">Season leaderboard</h1>
+          <p class="subtitle" data-i18n="subtitle">
+            Submitted match results. The UEFN island is the source of truth; this
+            site is the ranked record.
+          </p>
+        </div>
+        <div class="controls">
+          <div class="season-picker">
+            <label for="season" data-i18n="season">Season</label>
+            <select id="season" aria-label="Select a season" data-i18n-aria="seasonAria"></select>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language / Język">
+            <button type="button" class="lang is-active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang" data-lang="pl" aria-pressed="false">PL</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel" aria-labelledby="board-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="board-title" data-i18n="standings">Standings</h2>
+            <p id="board-note" class="board-note" data-i18n="notePoints">3 points per win, 1 per draw.</p>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite" data-i18n="loading">Loading…</p>
+        </div>
+
+        <nav class="tabs" id="boards" aria-label="Leaderboard boards" data-i18n-aria="boardAria" role="tablist">
+          <button type="button" class="tab is-active" data-board="points" role="tab" aria-selected="true" data-i18n="tabPoints">Points</button>
+          <button type="button" class="tab" data-board="wins" role="tab" aria-selected="false" data-i18n="tabWins">Wins</button>
+          <button type="button" class="tab" data-board="losses" role="tab" aria-selected="false" data-i18n="tabLosses">Losses</button>
+          <button type="button" class="tab" data-board="draws" role="tab" aria-selected="false" data-i18n="tabDraws">Draws</button>
+          <button type="button" class="tab" data-board="eliminations" role="tab" aria-selected="false" data-i18n="tabElims">Eliminations</button>
+          <button type="button" class="tab" data-board="best_streak" role="tab" aria-selected="false" data-i18n="tabStreak">Best streak</button>
+          <button type="button" class="tab" data-board="fastest_win" role="tab" aria-selected="false" data-i18n="tabFastest">Fastest win</button>
+          <button type="button" class="tab" data-board="matches" role="tab" aria-selected="false" data-i18n="tabMatches">Matches</button>
+        </nav>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="col-rank">#</th>
+                <th scope="col" data-i18n="colPlayer">Player</th>
+                <th scope="col" class="num" data-i18n="colPoints">Pts</th>
+                <th scope="col" class="num" data-i18n="colWins">W</th>
+                <th scope="col" class="num" data-i18n="colLosses">L</th>
+                <th scope="col" class="num" data-i18n="colDraws">D</th>
+                <th scope="col" class="num col-wide" data-i18n="colElims">Elims</th>
+                <th scope="col" class="num col-wide" data-i18n="colDeaths">Deaths</th>
+                <th scope="col" class="num col-wide" data-i18n="colKd">K/D</th>
+                <th scope="col" class="num" data-i18n="colStreak">Streak</th>
+                <th scope="col" class="num col-wide" data-i18n="colFastest">Fastest</th>
+                <th scope="col" class="num col-wide" data-i18n="colMatches">Matches</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p id="empty" class="empty" hidden data-i18n="empty">No submitted matches for this season yet.</p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p data-i18n="footNote">
+          Results are submitted by a moderator, Discord bot, or an approved
+          integration. This is not a live island feed.
+        </p>
+        <p class="muted" data-i18n="footSort">Fastest win is ascending; all other boards are descending.</p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1920" viewBox="0 0 1440 1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080D18"/>
+      <stop offset="0.5" stop-color="#121A2A"/>
+      <stop offset="1" stop-color="#1E2738"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58D6C7"/>
+      <stop offset="1" stop-color="#1B8F91"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD36A"/>
+      <stop offset="1" stop-color="#E39A2D"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#58D6C7" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#58D6C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFC44D" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#FFC44D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58D6C7" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#58D6C7" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="1920" fill="url(#bg)"/>
+  <ellipse cx="180" cy="720" rx="480" ry="650" fill="url(#glowTeal)"/>
+  <ellipse cx="1280" cy="1360" rx="500" ry="650" fill="url(#glowGold)"/>
+  <ellipse cx="720" cy="1000" rx="560" ry="440" fill="#0A101C" opacity="0.6"/>
+
+  <path d="M0 0 H470 L230 1920 H0 Z" fill="#0B1220" opacity="0.92"/>
+  <path d="M470 0 H590 L330 1920 H230 Z" fill="url(#teal)" opacity="0.15"/>
+  <path d="M1440 0 H970 L1210 1920 H1440 Z" fill="#0B1220" opacity="0.92"/>
+  <path d="M970 0 H850 L1110 1920 H1210 Z" fill="url(#gold)" opacity="0.15"/>
+
+  <g opacity="0.72">
+    <path d="M180 1920 L600 1050 L840 1050 L1260 1920 Z" fill="url(#floor)"/>
+    <path d="M720 1050 V1920 M560 1110 L120 1920 M880 1110 L1320 1920 M440 1220 L0 1920 M1000 1220 L1440 1920" stroke="#58D6C7" stroke-opacity="0.25" stroke-width="2"/>
+    <path d="M600 1050 H840 M560 1110 H880 M440 1220 H1000" stroke="#F4B942" stroke-opacity="0.24" stroke-width="2"/>
+  </g>
+
+  <g opacity="0.92">
+    <path d="M390 1740 V1120 L720 880 L1050 1120 V1740" fill="none" stroke="#EEF5FF" stroke-opacity="0.18" stroke-width="7"/>
+    <path d="M420 1740 V1138 L720 920 L1020 1138 V1740" fill="none" stroke="#58D6C7" stroke-opacity="0.33" stroke-width="3"/>
+    <path d="M720 880 V1740" stroke="#F4B942" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="14 20"/>
+    <circle cx="720" cy="880" r="7" fill="#FFD36A"/>
+  </g>
+
+  <g transform="translate(100 1340) scale(0.9)">
+    <ellipse cx="90" cy="300" rx="122" ry="20" fill="#000" opacity="0.35"/>
+    <circle cx="90" cy="82" r="46" fill="#101827" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M26 300 L42 150 L90 118 L138 150 L154 300 Z" fill="#101827" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M42 150 L4 220 L28 235 L60 185 M138 150 L176 220 L152 235 L120 185" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M60 300 L72 210 H108 L120 300" fill="none" stroke="#F4B942" stroke-opacity="0.5" stroke-width="4"/>
+  </g>
+  <g transform="translate(1240 1340) scale(-0.9 0.9)">
+    <ellipse cx="90" cy="300" rx="122" ry="20" fill="#000" opacity="0.35"/>
+    <circle cx="90" cy="82" r="46" fill="#101827" stroke="url(#teal)" stroke-width="5"/>
+    <path d="M26 300 L42 150 L90 118 L138 150 L154 300 Z" fill="#101827" stroke="url(#teal)" stroke-width="5"/>
+    <path d="M42 150 L4 220 L28 235 L60 185 M138 150 L176 220 L152 235 L120 185" fill="none" stroke="url(#teal)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M60 300 L72 210 H108 L120 300" fill="none" stroke="#58D6C7" stroke-opacity="0.5" stroke-width="4"/>
+  </g>
+
+  <rect x="24" y="24" width="1392" height="1872" fill="none" stroke="#F7FAFF" stroke-opacity="0.08" stroke-width="2"/>
+</svg>

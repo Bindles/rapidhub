@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="dimArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7f93b3"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#0b0f19"/>
+  <text x="600" y="40" text-anchor="middle" fill="#e8f1ff" font-size="26" font-weight="700">RAPIDHUB - 260 × 260 m TOP-DOWN PLAN</text>
+  <text x="600" y="64" text-anchor="middle" fill="#7f93b3" font-size="14">One persistent island · 12 identical 50 × 50 m shells · central 90 × 90 m warmup hub · drawn to scale</text>
+
+  <!-- scale and legend -->
+  <text x="24" y="104" fill="#7f93b3" font-size="11" letter-spacing="1">SCALE</text>
+  <line x1="24" y1="118" x2="144" y2="118" stroke="#8299ba" stroke-width="1.5"/>
+  <line x1="24" y1="112" x2="24" y2="124" stroke="#8299ba" stroke-width="1.5"/>
+  <line x1="84" y1="112" x2="84" y2="124" stroke="#8299ba" stroke-width="1.5"/>
+  <line x1="144" y1="112" x2="144" y2="124" stroke="#8299ba" stroke-width="1.5"/>
+  <text x="24" y="136" text-anchor="middle" fill="#8299ba" font-size="10">0</text>
+  <text x="84" y="136" text-anchor="middle" fill="#8299ba" font-size="10">20</text>
+  <text x="144" y="136" text-anchor="middle" fill="#8299ba" font-size="10">40 m</text>
+  <text x="24" y="160" fill="#cfe2f7" font-size="11">3 px = 1 m</text>
+  <text x="24" y="186" fill="#9db0cc" font-size="11">Shell 50 × 50 m</text>
+  <text x="24" y="206" fill="#9db0cc" font-size="11">Service corridor 20 m</text>
+  <text x="24" y="226" fill="#9db0cc" font-size="11">Hub clearance 35 m</text>
+  <rect x="24" y="244" width="6" height="6" fill="#31d0aa"/>
+  <text x="38" y="250" fill="#9db0cc" font-size="11">A/B spawn pads</text>
+  <text x="24" y="272" fill="#9db0cc" font-size="11">A1-A12 = index 0-11</text>
+  <text x="24" y="292" fill="#9db0cc" font-size="11">All shells yaw 0</text>
+
+  <!-- 260 x 260 m build footprint, X and Y -130..130 m -->
+  <rect x="210" y="90" width="780" height="780" rx="4" fill="#0e1522" stroke="#2b4a6f" stroke-width="1.5" stroke-dasharray="10 8"/>
+
+  <!-- top row: Y = +105 m -->
+  <g text-anchor="middle">
+    <rect x="210" y="90" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="285" y="157" fill="#dce9fb" font-size="20" font-weight="700">A1</text>
+    <text x="285" y="175" fill="#8299ba" font-size="9.5">V1.1 · Rapid Classic</text>
+    <text x="285" y="192" fill="#8aa2c2" font-size="10">(-105, 105)</text>
+    <rect x="222" y="222" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="342" y="102" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="420" y="90" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="495" y="157" fill="#dce9fb" font-size="20" font-weight="700">A2</text>
+    <text x="495" y="175" fill="#8299ba" font-size="9.5">V1.1 · Tilted Block</text>
+    <text x="495" y="192" fill="#8aa2c2" font-size="10">(-35, 105)</text>
+    <rect x="432" y="222" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="552" y="102" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="630" y="90" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="705" y="157" fill="#dce9fb" font-size="20" font-weight="700">A3</text>
+    <text x="705" y="175" fill="#8299ba" font-size="9.5">V1.1 · Container Yard</text>
+    <text x="705" y="192" fill="#8aa2c2" font-size="10">(35, 105)</text>
+    <rect x="642" y="222" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="762" y="102" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="840" y="90" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="915" y="157" fill="#dce9fb" font-size="20" font-weight="700">A4</text>
+    <text x="915" y="175" fill="#8299ba" font-size="9.5">V1.1 · Frozen Pond</text>
+    <text x="915" y="192" fill="#8aa2c2" font-size="10">(105, 105)</text>
+    <rect x="852" y="222" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="972" y="102" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+
+  <!-- side pairs: X = -90 m and X = +90 m, Y = +/-35 m -->
+  <g text-anchor="middle">
+    <rect x="255" y="300" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="330" y="367" fill="#dce9fb" font-size="20" font-weight="700">A5</text>
+    <text x="330" y="385" fill="#8299ba" font-size="9.5">V1.1 · Desert Ruins</text>
+    <text x="330" y="402" fill="#8aa2c2" font-size="10">(-90, 35)</text>
+    <rect x="267" y="432" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="387" y="312" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="255" y="510" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="330" y="577" fill="#dce9fb" font-size="20" font-weight="700">A6</text>
+    <text x="330" y="595" fill="#8299ba" font-size="9.5">V1.1 · Jungle Temple</text>
+    <text x="330" y="612" fill="#8aa2c2" font-size="10">(-90, -35)</text>
+    <rect x="267" y="642" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="387" y="522" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="795" y="300" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="870" y="367" fill="#dce9fb" font-size="20" font-weight="700">A7</text>
+    <text x="870" y="385" fill="#8299ba" font-size="9.5">V1.1 · Bunker</text>
+    <text x="870" y="402" fill="#8aa2c2" font-size="10">(90, 35)</text>
+    <rect x="807" y="432" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="927" y="312" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="795" y="510" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="870" y="577" fill="#dce9fb" font-size="20" font-weight="700">A8</text>
+    <text x="870" y="595" fill="#8299ba" font-size="9.5">V1.1 · Foundry</text>
+    <text x="870" y="612" fill="#8aa2c2" font-size="10">(90, -35)</text>
+    <rect x="807" y="642" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="927" y="522" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+
+  <!-- bottom row: Y = -105 m -->
+  <g text-anchor="middle">
+    <rect x="210" y="720" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="285" y="787" fill="#dce9fb" font-size="20" font-weight="700">A9</text>
+    <text x="285" y="805" fill="#8299ba" font-size="9.5">V1.1 · Rooftops</text>
+    <text x="285" y="822" fill="#8aa2c2" font-size="10">(-105, -105)</text>
+    <rect x="222" y="852" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="342" y="732" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="420" y="720" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="495" y="787" fill="#dce9fb" font-size="20" font-weight="700">A10</text>
+    <text x="495" y="805" fill="#8299ba" font-size="9.5">V1.1 · Slap Factory</text>
+    <text x="495" y="822" fill="#8aa2c2" font-size="10">(-35, -105)</text>
+    <rect x="432" y="852" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="552" y="732" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="630" y="720" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="705" y="787" fill="#dce9fb" font-size="20" font-weight="700">A11</text>
+    <text x="705" y="805" fill="#8299ba" font-size="9.5">V1.1 · Sniper Ridge</text>
+    <text x="705" y="822" fill="#8aa2c2" font-size="10">(35, -105)</text>
+    <rect x="642" y="852" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="762" y="732" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="840" y="720" width="150" height="150" rx="8" fill="#121a2b" stroke="#3d6ea8" stroke-width="2"/>
+    <text x="915" y="787" fill="#dce9fb" font-size="20" font-weight="700">A12</text>
+    <text x="915" y="805" fill="#8299ba" font-size="9.5">V1.1 · The Pit</text>
+    <text x="915" y="822" fill="#8aa2c2" font-size="10">(105, -105)</text>
+    <rect x="852" y="852" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+    <rect x="972" y="732" width="6" height="6" fill="#31d0aa" opacity="0.9"/>
+  </g>
+
+  <!-- central hub: 90 x 90 m at the origin -->
+  <g text-anchor="middle">
+    <rect x="465" y="345" width="270" height="270" rx="16" fill="#12243a" stroke="#31d0aa" stroke-width="3"/>
+    <text x="600" y="402" fill="#31d0aa" font-size="22" font-weight="700">WARMUP HUB</text>
+    <text x="600" y="426" fill="#cfe2f7" font-size="13">90 × 90 m · FFA / 1v1v1</text>
+    <text x="600" y="446" fill="#9fb4d0" font-size="11.5">8-pad ring · instant respawns</text>
+    <rect x="525" y="472" width="150" height="44" rx="8" fill="#0a1727" stroke="#f4b942" stroke-width="2"/>
+    <text x="600" y="499" fill="#f4b942" font-size="12.5" font-weight="700">CHALLENGE BOARD</text>
+    <text x="600" y="542" fill="#cfe2f7" font-size="12">challenge · rematch</text>
+    <text x="600" y="564" fill="#8299ba" font-size="10.5">training range on one wall</text>
+  </g>
+
+  <!-- dimensions: exact 20 m corridors, 35 m hub clearance, 90 m hub, 260 m footprint -->
+  <g stroke="#7f93b3" stroke-width="1.2">
+    <line x1="360" y1="165" x2="420" y2="165" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+    <line x1="330" y1="240" x2="330" y2="300" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+    <line x1="405" y1="375" x2="465" y2="375" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+    <line x1="600" y1="240" x2="600" y2="345" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+    <line x1="465" y1="634" x2="735" y2="634" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+    <line x1="210" y1="896" x2="990" y2="896" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+    <line x1="1014" y1="90" x2="1014" y2="870" marker-start="url(#dimArrow)" marker-end="url(#dimArrow)"/>
+  </g>
+  <text x="390" y="158" text-anchor="middle" fill="#9db0cc" font-size="10">20 m</text>
+  <text x="338" y="274" fill="#9db0cc" font-size="10">20 m</text>
+  <text x="435" y="368" text-anchor="middle" fill="#9db0cc" font-size="10">20 m</text>
+  <text x="592" y="296" text-anchor="end" fill="#9db0cc" font-size="10">35 m</text>
+  <text x="600" y="652" text-anchor="middle" fill="#9db0cc" font-size="10">90 m</text>
+  <text x="600" y="916" text-anchor="middle" fill="#9db0cc" font-size="11">260 m</text>
+  <text x="1036" y="480" text-anchor="middle" fill="#9db0cc" font-size="11" transform="rotate(90 1036 480)">260 m</text>
+
+  <!-- north -->
+  <text x="1140" y="100" text-anchor="middle" fill="#cfe2f7" font-size="12" font-weight="700">Y +</text>
+  <line x1="1140" y1="146" x2="1140" y2="112" stroke="#7f93b3" stroke-width="1.5" marker-end="url(#dimArrow)"/>
+  <text x="1140" y="164" text-anchor="middle" fill="#7f93b3" font-size="10">north</text>
+
+  <!-- notes -->
+  <text x="210" y="942" fill="#7f93b3" font-size="11">V1: all twelve shells are identical 50 × 50 m kit builds; the V1.1 names are future prop passes, not different rooms.</text>
+  <text x="210" y="960" fill="#7f93b3" font-size="11">Drawn to scale at 3 px = 1 m. Coordinates are shell origins in metres, +Y north. 20 m service corridors; 35 m hub-to-row clearance.</text>
+  <text x="210" y="978" fill="#7f93b3" font-size="11">Anchors and checks: docs/arena-kit.md section 6. Hub pieces: docs/hub-kit.md. Arenas are fully enclosed; no cross-arena sightlines.</text>
+</svg>

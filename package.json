@@ -1,0 +1,20 @@
+{
+  "name": "rapidhub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RapidHub UEFN gameplay source, product specs and release checks",
+  "scripts": {
+    "check": "bun tools/verse-check.js && bun tools/uptime-budget.js && bun test server",
+    "site": "bun tools/site-server.js",
+    "court-check-all": "bun tools/court-check-all.js",
+    "detail-bounds": "bun tools/detail-bounds.js",
+    "sim": "bun tools/uptime-sim.js",
+    "budget": "bun tools/uptime-budget.js",
+    "perf": "bun tools/perf-report.js",
+    "shadows": "bun tools/level-shadows.js",
+    "parity": "bun tools/parity-proof.js",
+    "verse:check": "bun tools/verse-check.js",
+    "server": "bun server/src/server.ts",
+    "test:server": "bun test server"
+  }
+}

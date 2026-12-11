@@ -1,0 +1,66 @@
+{
+	"fileVersion": 15,
+	"title": "RapidHub",
+	"description": "",
+	"keyArt": "Resources/Icon128.png",
+	"docsUrl": "",
+	"apiAccess": "Private",
+	"bindings":
+	{
+		"projectId": "de2c6acd-cfb6-4c66-baf7-ef8c1a99b763",
+		"modules":
+		{
+			"fc6ddbd1-28ed-4dd5-a3b1-31ee77ca9d36": "fc6ddbd1-28ed-4dd5-a3b1-31ee77ca9d36"
+		},
+		"bSuppressAutomaticVersePathAssignment": false,
+		"projectVersePath": ""
+	},
+	"compatibilityVersion": "44.00",
+	"requiredRedirectorStartingVersion": "43.11.60803671",
+	"editorPermissions": [],
+	"epicApp": "",
+	"sortPriority": 0,
+	"featureSet": "",
+	"plugins": [
+		{
+			"name": "fc6ddbd1-28ed-4dd5-a3b1-31ee77ca9d36",
+			"bIsRoot": true,
+			"bIsPublic": false
+		}
+	],
+	"dataSets":
+	{
+		"matchmaking":
+		{
+			"maxPlayers": 32,
+			"maxTeamCount": 32,
+			"maxTeamSize": 32,
+			"maxSocialPartySize": 32,
+			"allowJoinInProgress": true,
+			"allowSquadFillOption": false,
+			"islandQueuePrivacy": "Public",
+			"minPlayers": 1,
+			"overtimePlayerTarget": 1,
+			"queueMainDuration": 0,
+			"queueOvertimeDuration": 0,
+			"useSkillBasedMatchmaking": false,
+			"ratingType": "",
+			"splitscreenDisabled": false,
+			"version": 1
+		},
+		"experimental":
+		{
+			"DefaultPawn":
+			{
+				"bUseDefaultCharacter": true
+			},
+			"sceneGraph":
+			{
+				"bIsSceneGraphSystemAllowed": true,
+				"bEnableOneFilePerEntity": false
+			},
+			"version": 1
+		}
+	},
+	"characterTemplatePath": ""
+}
