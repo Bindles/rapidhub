@@ -15,11 +15,16 @@ The UEFN project source is in [`map/`](map/README.md). The static site is in
 
 ## Website, devlog and map
 
-- [`site/index.html`](site/index.html) — landing page: the loop, live solo captures and current status.
+- [`site/index.html`](site/index.html) — landing page: the loop, live solo captures, the ten-court atlas and current status.
 - [`site/how-it-was-made.html`](site/how-it-was-made.html) — long build write-up: design, map, Verse and the open tests.
 - [`site/blog/index.html`](site/blog/index.html) — three devlog posts: the warmup queue, the ten-court pass and the two-human gate.
 - [`map/README.md`](map/README.md) — the UEFN project source and how to open it.
 - [`site/README.md`](site/README.md) — local preview and GitHub Pages deployment.
+- [`docs/cover-variety-pass.md`](docs/cover-variety-pass.md) — the split cover pass: six hub pieces applied and checked; 50 court pieces descoped.
+
+A ten-idea level-design layer is documented in
+[`docs/level-next-layer.md`](docs/level-next-layer.md). It adds no actor and
+passes no gate; the live tests are still open.
 
 The GitHub Pages workflow is [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
@@ -115,14 +120,19 @@ rank submitted results, but the island cannot push to it automatically today. De
 | `map/Content/RapidHub.verse` | Verse device source in the UEFN project |
 | `verse/RapidHub.verse` | Working copy of the same file |
 | `map/` | UEFN project source: `.uefnproject`, `Content`, `Resources` |
-| `site/` | Static landing page, build write-up and devlog |
+| `site/` | Static landing page, build write-up, devlog, level board and logic board |
 | `LICENSE`, `NOTICE.md` | MIT license and Epic Games trademark notice |
 | `docs/shipping-spec.md` | **Authoritative shipping spec** |
 | `docs/tasklist.md` | **Detailed tasklist, status and definition of done** |
 | `docs/level-spec.md` | **Level design spec, 10-court status and L-01–L-18 tasks** |
+| `docs/level-kanban.md` | **Level design build: 20/20 static done, 9 release gates, 1 descoped pass** |
+| `docs/logic-features-kanban.md` | **Logic and features kanban: code done, live gates and backend work** |
 | `docs/level-optimization.md` | **Draw-distance pass, evidence and unmeasured limits** |
+| `docs/cover-variety-pass.md` | **Cover pass: 6 hub pieces applied; 50 court pieces descoped after 14 rolled-back applies** |
+| `docs/level-next-layer.md` | **Ten-idea level-design layer: lanes, budget, features, hub flow, night, cleanup, heatmap and high ground** |
 | `docs/parallel-plan.md` | **Spec review, parallel task board and lane ownership** |
 | `docs/two-human-test.md` | Two-human run sheet and `duel-log-check` usage |
+| `docs/publish-unlisted.md` | Unlisted test release: private version, Creator Portal fields and join steps |
 | `docs/scale-test-runs.md` | 5/16/32-player run sheet: settings, logs and pass criteria |
 | `docs/verse-review.md` | Static gameplay review and the fix status for F1-F5 |
 | `docs/creator-portal.md` | Paste-ready Creator Portal fields and media shot list |
@@ -145,7 +155,7 @@ rank submitted results, but the island cannot push to it automatically today. De
 2. Open the RapidHub map.
 3. `Verse > Build Verse Code`. The last build on the build machine is **SUCCESS**.
 4. Start a session. The solo player should spawn with a loadout and queue.
-5. Set `WarmupReserveFrom` to 8, then publish an unlisted or private test version. A local UEFN play-in session cannot be joined from PC2. For a private code, add PC2 to the team or playtest group.
+5. Set `WarmupReserveFrom` to 8, then publish an unlisted or private test version. A local UEFN play-in session cannot be joined from PC2. For a private code, add PC2 to the team or playtest group. For a normal island code that works with a party invite, follow [`docs/publish-unlisted.md`](docs/publish-unlisted.md).
 6. Enter the same code on a **second human client**.
 7. Confirm two `UPTIME player=P...` lines, the startup `rules ... reserve=8` line, a `DUEL event=start`, first to 5, and a re-pair within 2 s.
 
@@ -164,7 +174,8 @@ Run `bun test server` for the companion backend. It starts on `127.0.0.1:8787` w
   training-range practice; 32-player frame time; the 1080p duel/result HUD; a live sign view; and a
   human art review. The 10 courts have live lighting views.
 - **Not built:** a global named leaderboard, a hosted backend URL, a Discord bot, 100 courses,
-  weekly LTMs or an item wall.
+  weekly LTMs or an item wall. The optional court cover pass (50 pieces) is descoped; six hub cover pieces are in. The court plan is kept for a
+  future human pass.
 - **Not published:** the Creator Portal fields, screenshots and trailer remain.
 
 See [docs/shipping-spec.md](docs/shipping-spec.md) for the acceptance criteria and release

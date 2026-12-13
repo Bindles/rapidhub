@@ -1,14 +1,18 @@
 # Creator Portal field pack — Endless 1v1 ZB
 
 Status: **preparation complete, 11 December 2026. Field pack and rating path are ready; portal entry, name check and rating label are external. Do not submit or publish.**
+
+For an **Unlisted** test release, use [`publish-unlisted.md`](publish-unlisted.md).
+That runbook uses the safe test copy. The launch copy in this pack stays gated
+by the claim table in section 9.
 Source of truth: [`shipping-spec.md`](shipping-spec.md). Copy source:
 [`release-kit.md`](release-kit.md). Language source:
 [`localization.md`](localization.md).
 
 This pack is paste-ready for the **launch** submission, but most product
 sentences are not usable yet. The game compiles, and a solo session booted the 10 December build on 10 December (P1 queued, 100% UPTIME at 59 s, no Verse errors). A
-two-human duel, season persistence, 32-player scale, live lighting on the other
-eight courts and sign-face review are still open. The claim table in section 9 says which
+two-human duel, season persistence, 32-player scale, a live sign view and a
+human art review are still open. The claim table in section 9 says which
 sentences are usable now. **Do not paste a sentence marked No.**
 
 ## 1. Identity
@@ -159,20 +163,21 @@ rectangular limit. Sizes were read from the PNG headers and file bytes.
 
 | Portal slot | Required size | File | Measured | Bytes | Status |
 |---|---:|---|---:|---:|---|
-| Landscape, art and logo | 1920 × 1080 | [`../assets/rapidhub-thumbnail.png`](../assets/rapidhub-thumbnail.png) | 1920 × 1080 | 318,868 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 |
-| Landscape, art only | 1920 × 1080 | [`../assets/rapidhub-landscape-art-only.png`](../assets/rapidhub-landscape-art-only.png) | 1920 × 1080 | 1,158,481 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 |
-| Portrait, art and logo | 1440 × 1920 | [`../assets/rapidhub-portrait.png`](../assets/rapidhub-portrait.png) | 1440 × 1920 | 372,539 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 (tight margin) |
-| Portrait, art only | 1440 × 1920 | [`../assets/rapidhub-portrait-art-only.png`](../assets/rapidhub-portrait-art-only.png) | 1440 × 1920 | 1,591,436 | Viewed on white and black; ready as art; **32 PLAYERS** badge gated by SP-11 |
+| Landscape, art and logo | 1920 × 1080 | [`../assets/rapidhub-thumbnail.png`](../assets/rapidhub-thumbnail.png) | 1920 × 1080 | 697,275 | Viewed on white and black; badge-free after the 11 Dec 2026 regeneration; ready as art |
+| Landscape, art only | 1920 × 1080 | [`../assets/rapidhub-landscape-art-only.png`](../assets/rapidhub-landscape-art-only.png) | 1920 × 1080 | 1,158,481 | Viewed on white and black; no badge; ready as art |
+| Portrait, art and logo | 1440 × 1920 | [`../assets/rapidhub-portrait.png`](../assets/rapidhub-portrait.png) | 1440 × 1920 | 952,850 | Viewed on white and black; badge-free after the 11 Dec 2026 regeneration; ready as art |
+| Portrait, art only | 1440 × 1920 | [`../assets/rapidhub-portrait-art-only.png`](../assets/rapidhub-portrait-art-only.png) | 1440 × 1920 | 1,591,436 | Viewed on white and black; no badge; ready as art |
 | Island name logo | 1440 × 608, transparent | [`../assets/rapidhub-logo.png`](../assets/rapidhub-logo.png) | 1440 × 608 | 30,989 | Viewed on white and black; ready (dark outline; no player-count claim) |
 
 Editable SVG sources sit next to each PNG. All five images were viewed on white
-and black contact sheets. All five are ready as art; the **32 PLAYERS** badge is
-gated by SP-11. The transparent logo has a dark outline behind the letters, so it
-stays readable on white and black. The public-facing file name does not show in
-the portal; keeping `rapidhub-*` is safe but a rename to `endless-*` is cleaner.
+and black contact sheets. All five are ready as art. The two art-and-logo files
+were regenerated on 11 December 2026 without the **32 PLAYERS** and **NO QUEUE**
+badges. The art-only files and the logo already had no gated badge. Do not use an
+older copy with those badges.
 
-The **32 PLAYERS** badge in the listing images is gated by SP-11. If the
-32-player run does not pass, prepare and use a 24/8 variant before upload.
+The player-count and queue badges are not in the images. If you add one later,
+add it only after SP-11 and L-10 pass. A 24/8 variant is the fallback if the
+32-player run misses.
 
 **Do not** use a competitor's art, a fake gameplay screenshot, another creator's
 name, or the word "Bullseye".
@@ -213,7 +218,7 @@ means a UEFN limit, not missing work.
 | N-02 | "4-target training range" | Four target actors: East, West, North, South (shipping spec §8) | VERIFIED | — | **Yes** |
 | N-03 | "Free" | Release kit §3: price free, monetization none | VERIFIED | — | **Yes** |
 | N-04 | "English" | Shipping spec §8: HUD is English; release kit §3: submit English | VERIFIED | — | **Yes** |
-| N-05 | Five static images | Release kit §4 plus file check: files exist at the required sizes; all five were viewed on white and black and are ready as art. The **32 PLAYERS** badge is gated by SP-11 | VERIFIED (files) | SP-11 (badge) | **No** |
+| N-05 | Five static images | Release kit §4 plus file check: files exist at the required sizes; all five were viewed on white and black; the two art-and-logo files are badge-free after the 11 Dec 2026 regeneration | VERIFIED (files) | — | **Yes** |
 | S-01 | "Zero-queue zero-build 1v1" | No queue screen is the design; loadout is assigned. Multi-human loop not run | CODED | SP-02, SP-03 | **No** |
 | S-02 | "Fight the warmup until a private course opens" | Solo spawn and queue verified; pairing not observed | CODED | SP-04 | **No** |
 | S-03 | "First to 5, then straight into the next duel" | Runtime log confirms first-to-5; end and re-pair not observed | CODED | SP-05, SP-06 | **No** |
@@ -293,7 +298,7 @@ Capture notes:
 - [x] All 10 courts have a theme pass, spawn-A and spawn-B editor renders and an entrance sign (bounds-checked).
 - [ ] Review all signs by eye in a live session; courts 03–10 live lighting views now exist at 800×450, court 01 and court 02 at 1920×1080, and 10 point lights are placed, but a live sign view is open. See [`live-lighting-review.md`](live-lighting-review.md).
 - [x] Warmup HUD is visually reviewed at 1080p with no crosshair overlap; course, duel and result states remain open.
-- [x] Five static images reviewed on white and black; all five are ready as art. The **32 PLAYERS** badge is gated by SP-11.
+- [x] Five static images reviewed on white and black; all five are ready as art. The two art-and-logo files are badge-free after the 11 Dec 2026 regeneration.
 - [ ] Six screenshots are real captures from the named locations.
 - [ ] Trailer uses real gameplay and no fake code.
 
@@ -326,7 +331,7 @@ entered in the live portal.
 
 | Item | Result |
 |---|---|
-| Assets | All five PNGs exist at 1920 × 1080, 1440 × 1920 and 1440 × 608; all under 5 MB. All five were viewed on white and black and are ready as art; the **32 PLAYERS** badge is gated by SP-11. The logo has a dark outline. |
+| Assets | All five PNGs exist at 1920 × 1080, 1440 × 1920 and 1440 × 608; all under 5 MB. All five were viewed on white and black and are ready as art; the two art-and-logo files are badge-free after the 11 Dec 2026 regeneration. The logo has a dark outline. |
 | Broken links | None in this pack; every linked file exists. |
 | Softened | "10 enclosed courses" → "10 private courses"; the enclosure traces pass, but no live shot test. |
 | Softened | "No menus" → "No queue menu" to avoid a false absolute. |

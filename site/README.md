@@ -11,6 +11,8 @@ framework, external fonts or client-side JavaScript.
 - [`blog/warmup-is-the-queue.html`](blog/warmup-is-the-queue.html) — the queue model and the reserve.
 - [`blog/ten-courts.html`](blog/ten-courts.html) — the hub, the ten courts and the memory budget.
 - [`blog/two-human-gate.html`](blog/two-human-gate.html) — the PC2 limitation and the next test.
+- [`level-board.html`](level-board.html) — level-design kanban: 20/20 required build done, 9 separate release gates and 1 descoped pass.
+- [`logic-board.html`](logic-board.html) — logic and features kanban: gameplay loop, records, HUD, backend and the live gates.
 
 ## Preview
 

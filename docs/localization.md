@@ -9,7 +9,7 @@ until the Verse strings have Polish entries in the project's localization table.
 |---|---|---|
 | Leaderboard site | Yes, default | Yes; switch `EN / PL`, `?lang=pl`, choice saved in the browser |
 | Store copy | Yes | Yes, in [`release-kit.md`](release-kit.md) |
-| Island HUD | Yes | **No**; Polish source table at [`localization-pl.csv`](localization-pl.csv), dashboard import pending |
+| Island HUD | Yes | **Code ready**; Polish table at [`localization-pl.csv`](localization-pl.csv); UEFN dashboard import and a live Polish check pending |
 
 The site translates every label, board note, status line, empty state and footer. Season names come
 from the database and are not translated. Player handles are not translated.
@@ -24,8 +24,6 @@ table below is the readable copy; [`localization-pl.csv`](localization-pl.csv) i
 |---|---|---|
 | Warmup | `ENDLESS 1v1 ZB · warmup FFA · duels auto-match` | `ENDLESS 1v1 ZB · rozgrzewka FFA · pojedynki automatyczne` |
 | Challenge posted | `Challenge posted · Use board to cancel` | `Wyzwanie dodane · Anuluj przy tablicy` |
-| Rematch ready | `Accept rematch at the board · {Seconds}s` | `Przyjmij rewanż przy tablicy · {Seconds}s` |
-| Rematch waiting | `Waiting for opponent to accept` | `Czekanie na przeciwnika` |
 | Duel starting | `Get ready · First to {Target}` | `Przygotuj się · Do {Target}` |
 | Win | `Victory · {MyScore}–{TheirScore}` | `Zwycięstwo · {MyScore}–{TheirScore}` |
 | Forfeit win | `Victory · Opponent left` | `Zwycięstwo · Przeciwnik wyszedł` |
@@ -44,6 +42,8 @@ table below is the readable copy; [`localization-pl.csv`](localization-pl.csv) i
 | Open challenge | `Accept challenge at the board · {Seconds}s` | `Przyjmij wyzwanie przy tablicy · {Seconds}s` |
 | Course | `COURSE · {Name}` | `TOR · {Name}` |
 | Season | `SEASON {SeasonNo} · {Wins}W {Losses}L {Draws}D · {Points} pts · #{Rank} of {Players}` | `SEZON {SeasonNo} · {Wins}W {Losses}P {Draws}R · {Points} pkt · #{Rank} z {Players}` |
+| Last season | `LAST SEASON {SeasonNo} · {Wins}W {Losses}L {Draws}D · {Points} pts · last rank #{Rank} of {Players}` | `OSTATNI SEZON {SeasonNo} · {Wins}W {Losses}P {Draws}R · {Points} pkt · ostatnia pozycja #{Rank} z {Players}` |
+| Last season, no rank | `LAST SEASON {SeasonNo} · {Wins}W {Losses}L {Draws}D · {Points} pts · final rank not recorded` | `OSTATNI SEZON {SeasonNo} · {Wins}W {Losses}P {Draws}R · {Points} pkt · końcowa pozycja nie została zapisana` |
 | Career | `CAREER · {Wins}W {Losses}L {Draws}D · {Elims}E/{Deaths}D · best elim run {Best} · fastest {Fastest}` | `KARIERA · {Wins}W {Losses}P {Draws}R · {Elims}E/{Deaths}Ś · najlepsza seria elim {Best} · najszybciej {Fastest}` |
 | Board | `BOARD · {Title} · {Line}` | `TABLICA · {Title} · {Line}` |
 | Duel score | `{MyScore}–{TheirScore} · First to {Target} · {Seconds}s` | `{MyScore}–{TheirScore} · Do {Target} · {Seconds}s` |
@@ -61,26 +61,34 @@ table below is the readable copy; [`localization-pl.csv`](localization-pl.csv) i
 | Board title — draws | `DRAWS` | `REMISY` |
 | Board empty | `no scores` | `brak wyników` |
 
-The board titles and `no scores` are plain `string` values in `BoardTitle` and
-`SessionBoardText`, not `<localizes>` constants. They need a Verse change before the
-dashboard can translate them.
+The board titles and `no scores` are now `<localizes>` constants in `BoardTitle` and
+`SessionBoardText` (`BoardPointsTitle` through `BoardDrawsTitle`, and
+`BoardNoScoresText`). `BuildAll` returned no diagnostics. The dashboard import is
+the remaining step before the Polish HUD can be checked.
 
 ## CSV import source
 
 [`localization-pl.csv`](localization-pl.csv) is the import source. It has 43 data
-rows: 29 localizable HUD constants, 8 board titles, the `no scores` line, and five
-non-translated formats (`P{State.PIndex}`, `—`, `{Value}`, `{100000 - Value}s`,
-`{Seconds}s`). Columns: `surface`, `english`,
+rows: 38 localizable strings (29 HUD lines, 8 board titles and the `no scores`
+line) and five non-translated formats (`P{State.PIndex}`, `—`, `{Value}`,
+`{100000 - Value}s`, `{Seconds}s`). Columns: `surface`, `english`,
 `polish`, `placeholders`, `status`.
 
 | Status | Meaning |
 |---|---|
 | `ready` | A `<localizes>` constant. Add the Polish text in the Localization Dashboard. |
-| `needs-verse-localizes` | A plain string in Verse. Move it to a `<localizes>` constant first. |
+| `needs-verse-localizes` | A plain string in Verse. No rows use this status after the 11 Dec board-title change. |
 | `keep` | Not translated: player label, empty-value dash or numeric value format. |
 
 The CSV keeps the exact Verse spacing, including the triple spaces in the combat and
 performance lines.
+
+## Static check
+
+`bun tools/localization-check.js` reads the CSV, `verse/RapidHub.verse` and this
+page. It fails if a `<localizes>` string has no ready row, if a ready row has no
+string, if a placeholder is missing or extra, or if this page and the CSV
+disagree. It runs in `bun run check`.
 
 ## Editor step
 
@@ -100,7 +108,7 @@ Do not mark the island as Polish in the Creator Portal language list until step 
 - Every `{...}` token on the English side must appear the same number of times on the Polish side. No
   missing or extra tokens.
 - No empty Polish value for a `ready` row.
-- Last run: 43 rows, 0 placeholder mismatches, 0 empty `ready` rows.
+- Last run: 43 rows, 0 placeholder mismatches, 0 empty `ready` rows; all 38 localizable strings have Polish text and a matching `<localizes>` constant. `bun tools/localization-check.js` passes.
 - Keep the score dashes `–`, not a hyphen.
 - Use `W` for wins, `P` for losses and `R` for draws in Polish. `W` is the same letter in both languages,
   but `P` replaces `L`.

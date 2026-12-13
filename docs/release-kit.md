@@ -115,9 +115,9 @@ Creator Portal's current submission set (mandatory since 22 October 2026) has fi
 
 All five are PNGs under the rectangular 5 MB limit. Keep the wordmark inside each canvas's central 80% safe area. The portrait reflows the same art vertically; the logo is a transparent wordmark only.
 
-**Composition:** diagonal navy, teal and gold fields around a central geometric arena gate, two flanking duel silhouettes, a heavy **ENDLESS 1V1 ZB** wordmark, **ZERO QUEUE. ZERO BUILD. ALL FIGHT.** underneath, and three compact badges: **32 PLAYERS**, **10 COURSES**, **NO QUEUE**. The SVG sources and the three wordmark PNGs (logo, thumbnail, portrait) are updated to the new name and 10 courses. The two art-only PNGs have no wordmark and are unchanged.
+**Composition:** diagonal navy, teal and gold fields around a central geometric arena gate, two flanking duel silhouettes, a heavy **ENDLESS 1V1 ZB** wordmark, and one compact badge: **10 COURSES**. The two art-and-logo files were regenerated on 11 Dec 2026 without the **32 PLAYERS** and **NO QUEUE** badges because those claims are not verified. The SVG sources and the three wordmark PNGs (logo, thumbnail, portrait) are updated to the new name and 10 courses. The two art-only PNGs have no wordmark and are unchanged.
 
-The **32 PLAYERS** badge is gated by SP-11. If the 32-player run does not pass, prepare and use a 24/8 badge variant before upload; do not call the image final while the badge is unmeasured.
+Do not add a player-count or queue badge until SP-11 and L-10 pass. If the 32-player run misses, a 24/8 badge variant is the fallback.
 
 **Palette:** hub navy `#1B2230`, cover slate `#394150`, warmup gold `#F4B942`, duel teal `#58D6C7`, white text.
 
@@ -164,7 +164,7 @@ Do not put a fake island code in the trailer. Add the real code only after publi
 | Map geometry | **Built:** 10 course pairs, 32 lobby spawns, 4 training targets, 10 court art passes (court 01 own pass; 219 new theme props in 02–10), 10 point lights and 10 entrance signs; a Foundry wall pipe sits above spawn-B cover. Bounds checks pass; court 04's 5 uu pond plane is a ground-plane exception. Spawn-A and spawn-B editor renders were viewed; live views exist for all 10 courts (01/02 at 1920x1080, 03–10 at 800x450); a live sign view and a human review are open; all 10 sign faces were viewed in editor renders |
 | Verse compile | **SUCCESS**, 10 December 2026 after the dead 15 s rematch path removal; no diagnostics |
 | Playtest / SPs | **Solo verified on the 10 December build:** Running, P1 queued, 100% `UPTIME` at 59 s, no Verse errors. Warmup HUD captured at 1280x720; two court views captured at 1920x1080. Two-human duel, season persistence, 32-player performance and the duel/result HUD are open |
-| Static media | **Produced and reviewed:** all five mandatory Creator Portal slots - landscape with/without logo, portrait with/without logo, and the transparent island-name logo; original key art. All five are ready as art; the **32 PLAYERS** badge is gated by SP-11. The logo has a dark outline for light backgrounds |
+| Static media | **Produced and reviewed:** all five mandatory Creator Portal slots - landscape with/without logo, portrait with/without logo, and the transparent island-name logo; original key art. All five are ready as art; the two art-and-logo files are badge-free after the 11 Dec 2026 regeneration. The logo has a dark outline for light backgrounds |
 | Screenshots and trailer | **Three live captures exist** (court 01, court 02, hub HUD); the six-shot set and trailer need a two-human session |
 
 ## 7. Publish checklist

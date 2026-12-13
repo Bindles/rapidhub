@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic &amp; features board — Endless 1v1 ZB</title>
+  <meta name="description" content="Logic and features kanban for Endless 1v1 ZB: gameplay loop, records, HUD, backend and the live gates. A status view, not new test evidence.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Logic &amp; features board — Endless 1v1 ZB">
+  <meta property="og:description" content="The gameplay logic and feature work after the level build. Code-complete is not live-verified.">
+  <meta property="og:image" content="assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="how-it-was-made.html">How it was made</a>
+        <a href="blog/index.html">Devlog</a>
+        <a href="level-board.html">Board</a>
+        <a href="logic-board.html" aria-current="page">Logic</a>
+        <a href="index.html#courses">Courses</a>
+        <!-- Replace with the repository URL after the first push. -->
+        <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero board-hero">
+      <div class="wrap">
+        <p class="eyebrow">Logic &amp; features · Kanban</p>
+        <h1>Build the loop. Prove the loop.</h1>
+        <p class="lede">The level build is complete static. This board tracks the gameplay logic and the companion backend. A compiled card is not a live-duel result.</p>
+        <div class="page-meta">
+          <span>11 December 2026</span>
+          <span>17 cards</span>
+          <span>1 in progress</span>
+          <span>Status view</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section board-section" aria-labelledby="board-title">
+      <div class="board-wrap">
+        <div class="board-summary" aria-label="Board summary">
+          <span class="summary-chip summary-chip--progress"><b>1</b> In Progress</span>
+          <span class="summary-chip summary-chip--ready"><b>1</b> Ready</span>
+          <span class="summary-chip summary-chip--review"><b>2</b> Review</span>
+          <span class="summary-chip summary-chip--blocked"><b>5</b> Blocked</span>
+          <span class="summary-chip summary-chip--done"><b>8</b> Done</span>
+        </div>
+
+        <div class="board-legend">
+          <h2 id="board-title">How to read this</h2>
+          <dl>
+            <div>
+              <dt><span class="legend-dot legend-dot--progress" aria-hidden="true"></span>In Progress</dt>
+              <dd>Active work now.</dd>
+            </div>
+            <div>
+              <dt><span class="legend-dot legend-dot--ready" aria-hidden="true"></span>Ready</dt>
+              <dd>Can start with the current code and tools. An external dependency is named.</dd>
+            </div>
+            <div>
+              <dt><span class="legend-dot legend-dot--review" aria-hidden="true"></span>Review</dt>
+              <dd>Work exists. A live look or a second client is open.</dd>
+            </div>
+            <div>
+              <dt><span class="legend-dot legend-dot--blocked" aria-hidden="true"></span>Blocked</dt>
+              <dd>A named dependency is missing.</dd>
+            </div>
+            <div>
+              <dt><span class="legend-dot legend-dot--done" aria-hidden="true"></span>Done</dt>
+              <dd>Code or static check complete. Live gates stay out of Done.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-scroll">
+          <div class="board-grid">
+
+            <section class="board-col board-col--progress" aria-labelledby="col-progress">
+              <div class="board-col-head">
+                <h2 id="col-progress">In Progress</h2>
+                <span class="board-count">1</span>
+              </div>
+              <p class="board-col-note">Active work now. One code lane, no editor write.</p>
+              <div class="board-cards">
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">F-12</span>
+                    <span class="kstatus kstatus--progress">In progress</span>
+                  </div>
+                  <h3>HUD Polish</h3>
+                  <p>The Verse board titles and the <code>no scores</code> line are now <code>&lt;localizes&gt;</code> constants; <code>BuildAll</code> returned 0 diagnostics. The table now covers all 38 localizable strings, including both last-season lines; <code>localization-check</code> passes. The UEFN Localization Dashboard import and a Polish HUD check are open.</p>
+                  <p class="knext"><strong>Next:</strong> Import <code>localization-pl.csv</code>, then check win, loss and draw text on a Polish client.</p>
+                  <span class="klane">Feature lane</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="board-col board-col--ready" aria-labelledby="col-ready">
+              <div class="board-col-head">
+                <h2 id="col-ready">Ready</h2>
+                <span class="board-count">1</span>
+              </div>
+              <p class="board-col-note">Can start now. A missing external dependency is named.</p>
+              <div class="board-cards">
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">D-08 · host</span>
+                    <span class="kstatus kstatus--ready">Ready</span>
+                  </div>
+                  <h3>Host the tested backend</h3>
+                  <p>The Bun + SQLite service passes <strong>35 tests, 219 expectations</strong>. The Dockerfile and hosting runbook are ready. There is no host, HTTPS URL, persistent volume or production API key.</p>
+                  <p class="knext"><strong>Next:</strong> Pick one host, set <code>API_KEY</code>, mount a volume for <code>DATABASE_PATH</code>, and run the health check.</p>
+                  <span class="klane">Backend lane</span>
+                </article>
+
+              </div>
+            </section>
+
+            <section class="board-col board-col--review" aria-labelledby="col-review">
+              <div class="board-col-head">
+                <h2 id="col-review">Review</h2>
+                <span class="board-count">2</span>
+              </div>
+              <p class="board-col-note">Work exists. A live look or a second client is open.</p>
+              <div class="board-cards">
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">SP-02</span>
+                    <span class="kstatus kstatus--review">Review</span>
+                  </div>
+                  <h3>Solo boot and HUD</h3>
+                  <p>P1 spawned and queued. The session reached <strong>100% UPTIME at 59 s</strong>; no Verse errors. The warmup HUD was viewed at 1920×1080.</p>
+                  <p class="knext"><strong>Next:</strong> View the loadout, course line and duel/result HUD. Those need a second client.</p>
+                  <span class="klane">Test lane</span>
+                </article>
+
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">A-11 · duel</span>
+                    <span class="kstatus kstatus--review">Review</span>
+                  </div>
+                  <h3>Course, duel and result HUD</h3>
+                  <p>The warmup HUD is readable. The course line, live score and win/loss/draw text are not viewed.</p>
+                  <p class="knext"><strong>Next:</strong> Capture them in a two-human session. Do not substitute an editor render.</p>
+                  <span class="klane">HUD lane</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="board-col board-col--blocked" aria-labelledby="col-blocked">
+              <div class="board-col-head">
+                <h2 id="col-blocked">Blocked</h2>
+                <span class="board-count">5</span>
+              </div>
+              <p class="board-col-note">A named dependency is missing.</p>
+              <div class="board-cards">
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">A-03</span>
+                    <span class="kstatus kstatus--blocked">Blocked</span>
+                  </div>
+                  <h3>Two-human duel start</h3>
+                  <p>Pairing, the 1 s countdown and the arena bind are coded. No two-human <code>DUEL event=start</code> line exists.</p>
+                  <p class="kblock"><strong>Blocker:</strong> Needs a second Epic account and client.</p>
+                  <span class="klane">Gate: two-human</span>
+                </article>
+
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">A-12</span>
+                    <span class="kstatus kstatus--blocked">Blocked</span>
+                  </div>
+                  <h3>Season and career persistence</h3>
+                  <p>The two persistable profiles are coded. A win, leave and rejoin are not observed.</p>
+                  <p class="kblock"><strong>Blocker:</strong> Needs a second client and a completed duel.</p>
+                  <span class="klane">Gate: two-human</span>
+                </article>
+
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">A-15</span>
+                    <span class="kstatus kstatus--blocked">Blocked</span>
+                  </div>
+                  <h3>32-player scale and uptime</h3>
+                  <p>10 courts and 32 lobby spawns exist. The model predicts 93.5% active at 32/10; no measured 5/16/32 run exists.</p>
+                  <p class="kblock"><strong>Blocker:</strong> Needs 32 clients or external testers, plus a full cook.</p>
+                  <span class="klane">Gate: 32 players</span>
+                </article>
+
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">A-10</span>
+                    <span class="kstatus kstatus--blocked">Blocked</span>
+                  </div>
+                  <h3>Party challenge API</h3>
+                  <p><code>GetLocalParty</code> and the open fallback are coded. The live/private-session path is not tested.</p>
+                  <p class="kblock"><strong>Blocker:</strong> Needs 3 players, 2 in one party, in a live or private session.</p>
+                  <span class="klane">Gate: party</span>
+                </article>
+
+
+                <article class="kcard">
+                  <div class="kcard-top">
+                    <span class="kid">F-05 / F-08</span>
+                    <span class="kstatus kstatus--blocked">Blocked</span>
+                  </div>
+                  <h3>Portal media and preview</h3>
+                  <p>Three live 1920×1080 captures exist. The six-shot set, trailer and preview build are not produced.</p>
+                  <p class="kblock"><strong>Blocker:</strong> Needs a two-human session and Creator Portal access.</p>
+                  <span class="klane">Gate: portal</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="board-col board-col--done" aria-labelledby="col-done">
+              <div class="board-col-head">
+                <h2 id="col-done">Done</h2>
+                <span class="board-count">8</span>
+              </div>
+              <p class="board-col-note">Code or static check complete. Live gates stay out of Done.</p>
+              <div class="board-cards">
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">SP-01</span><span class="kstatus">Done</span></div>
+                  <h3>Verse build</h3>
+                  <p><code>BuildAll</code> returned no diagnostics; the live Verse build is SUCCESS.</p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">A-02</span><span class="kstatus">Done</span></div>
+                  <h3>Solo boot</h3>
+                  <p>P1 spawns and queues; 100% UPTIME at 59 s; no Verse errors.</p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">Loop</span><span class="kstatus">Done</span></div>
+                  <h3>Core loop code</h3>
+                  <p>Pairing, 1 s countdown, first-to-5, 180 s cap, 0.2 s result beat, random free court and forfeit are coded. <strong>Coded, not live-verified.</strong></p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">Records</span><span class="kstatus">Done</span></div>
+                  <h3>Season and career code</h3>
+                  <p>The season profile, career profile, points, rank and last-season summary are coded. <strong>Coded, not live-verified.</strong></p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">Boards</span><span class="kstatus">Done</span></div>
+                  <h3>Eight session boards code</h3>
+                  <p>POINTS, WINS, ELIMS, DEATHS, ELIM RUN, FASTEST, MATCHES and DRAWS rotate with P1/P2 labels. <strong>Coded, not live-verified.</strong></p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">HUD</span><span class="kstatus">Done</span></div>
+                  <h3>Warmup HUD</h3>
+                  <p>1920×1080 warmup view; readable with no crosshair overlap. The duel/result states remain in Review.</p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">Backend</span><span class="kstatus">Done</span></div>
+                  <h3>Backend tests</h3>
+                  <p><code>bun test server</code>: 35 pass, 219 expectations. Not hosted.</p>
+                </article>
+                <article class="kcard">
+                  <div class="kcard-top"><span class="kid">D-09</span><span class="kstatus">Done</span></div>
+                  <h3>Admin match submission</h3>
+                  <p><code>/admin</code> takes the API key, season, two players, scores, duration and course, then shows the updated points board. Manual only.</p>
+                </article>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <section class="court-lanes" aria-labelledby="not-planned-title">
+          <div class="board-subhead">
+            <div>
+              <p class="eyebrow">Not planned</p>
+              <h2 id="not-planned-title">Three items are outside this release.</h2>
+            </div>
+            <p>These are product limits or later content, not forgotten cards.</p>
+          </div>
+
+          <div class="court-table-wrap">
+            <table class="court-table">
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Global named leaderboard</th>
+                  <td>Not planned</td>
+                  <td>Verse cannot read display names, enumerate <code>weak_map</code> or make a supported public HTTP call. The honest product is a personal record, a live lobby rank and an external submission.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Discord bot</th>
+                  <td>Not planned</td>
+                  <td>It needs a bot, a host and moderation. The admin form is the current submission path.</td>
+                </tr>
+                <tr>
+                  <th scope="row">100 courses</th>
+                  <td>Not planned</td>
+                  <td>Ten courses ship at launch. More courses are a content roadmap, not a logic feature.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="next-actions" aria-labelledby="start-title">
+          <h2 id="start-title">Start here</h2>
+          <ol>
+            <li><strong>Run the two-human test.</strong> It unlocks the duel, record and HUD cards. Save the full <code>RapidHub:</code> log and run <code>bun tools/duel-log-check.js</code>. This is the first release gate.</li>
+            <li><strong>Host the backend.</strong> Pick a host, set a long <code>API_KEY</code>, mount a volume and check <code>/api/health</code>. Do not call the site a live island feed.</li>
+            <li><strong>Finish HUD Polish.</strong> Import <code>localization-pl.csv</code> in the UEFN Localization Dashboard, compile, and check the Polish HUD.</li>
+          </ol>
+        </section>
+
+        <p class="board-footnote">This board is a status view, not new test evidence. It does not claim a two-human duel, season or career persistence, a 32-player run, a hosted backend, a Polish live HUD, a global named board or a finished portal submission. Source: the shipping spec, the tasklist and the spec task board. Update the evidence and the card when a gate passes; do not move a card to Done on a plan alone.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. In development: the Verse device compiles and a solo session runs; the two-human duel and the 32-player scale run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-was-made.html">How it was made</a>
+          <a href="blog/index.html">Devlog</a>
+          <a href="level-board.html">Board</a>
+          <a href="logic-board.html" aria-current="page">Logic</a>
+          <a href="index.html#courses">Courses</a>
+          <a href="https://github.com/" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

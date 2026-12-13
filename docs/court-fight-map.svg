@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1250" viewBox="0 0 1600 1250" role="img" aria-labelledby="title desc">
+<title id="title">Court fight map</title>
+<desc id="desc">Ten courts with spawn points, centre crosses, lane bands and one fight feature each. Saved coordinates; lane bands are design intent.</desc>
+<rect width="1600" height="1250" fill="#0a1019"/>
+<text x="164.7" y="48" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#e8eef5" text-anchor="start">Court fight map</text>
+<text x="164.7" y="78" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#8fa3b8" text-anchor="start">Ten courts, ten features. Saved coordinates; lane bands are design intent, not a measured trace.</text>
+<text x="164.7" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#f4b942" text-anchor="start">10 courts / 10 features / 270 base props / 0 live traces</text>
+<rect x="693.8" y="665.2" width="242.4" height="242.4" rx="8" fill="#131e2c" stroke="#f4b942" stroke-width="1.4" opacity="0.96"/>
+<rect x="737.4" y="708.8" width="155.1" height="155.1" rx="4" fill="none" stroke="#2a3a4d" stroke-width="1"/>
+<text x="815" y="770.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f4b942" text-anchor="middle">HUB</text>
+<text x="815" y="790.4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e8eef5" text-anchor="middle">6000 x 6000</text>
+<text x="815" y="808.4" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8fa3b8" text-anchor="middle">32 pads / 4 targets</text>
+<rect x="164.7" y="130" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="202.6" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="275.6" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="348.7" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="202.6" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="348.7" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="196.5" y1="318.2" x2="403.5" y2="164" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 293 241.1 H 307 M 300 234.1 V 248.1" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="196.5" cy="318.2" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="403.5" cy="164" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="203.5" y="322.2" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="410.5" y="168" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="189.7" cy="154" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="189.7" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">01</text>
+<text x="212.7" y="159" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Rapid Classic</text>
+<text x="178.7" y="182" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Ramp Pinch</text>
+<rect x="508" y="130" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="545.9" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="619" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="692" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="545.9" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="692" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="539.8" y1="318.2" x2="746.8" y2="164" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 636.3 241.1 H 650.3 M 643.3 234.1 V 248.1" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="539.8" cy="318.2" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="746.8" cy="164" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="546.8" y="322.2" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="753.8" y="168" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="533" cy="154" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="533" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">02</text>
+<text x="556" y="159" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Tilted Block</text>
+<text x="522" y="182" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Street Crossfire</text>
+<rect x="851.4" y="130" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="889.2" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="962.3" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="1035.4" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="889.2" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="1035.4" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="883.2" y1="318.2" x2="1090.2" y2="164" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 979.7 241.1 H 993.7 M 986.7 234.1 V 248.1" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="883.2" cy="318.2" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="1090.2" cy="164" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="890.2" y="322.2" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="1097.2" y="168" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="876.4" cy="154" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="876.4" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">03</text>
+<text x="899.4" y="159" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Container Yard</text>
+<text x="865.4" y="182" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Container S-Lane</text>
+<rect x="1194.7" y="130" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="1232.6" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1305.6" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="1378.7" y="138" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1232.6" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="1378.7" y="138" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="1226.5" y1="318.2" x2="1433.5" y2="164" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 1323 241.1 H 1337 M 1330 234.1 V 248.1" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="1226.5" cy="318.2" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="1433.5" cy="164" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="1233.5" y="322.2" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="1440.5" y="168" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="1219.7" cy="154" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="1219.7" y="161" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">04</text>
+<text x="1242.7" y="159" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Frozen Pond</text>
+<text x="1208.7" y="182" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Pond Ridge</text>
+<rect x="164.7" y="937.8" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="202.6" y="945.8" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="275.6" y="945.8" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="348.7" y="945.8" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="202.6" y="945.8" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="348.7" y="945.8" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="196.5" y1="1126" x2="403.5" y2="971.8" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 293 1048.9 H 307 M 300 1041.9 V 1055.9" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="196.5" cy="1126" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="403.5" cy="971.8" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="203.5" y="1130" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="410.5" y="975.8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="189.7" cy="961.8" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="189.7" y="968.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">05</text>
+<text x="212.7" y="966.8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Desert Ruins</text>
+<text x="178.7" y="989.8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Colonnade Gate</text>
+<rect x="164.7" y="675.3" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="202.6" y="683.3" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="275.6" y="683.3" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="348.7" y="683.3" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="202.6" y="683.3" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="348.7" y="683.3" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="196.5" y1="863.5" x2="403.5" y2="709.3" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 293 786.4 H 307 M 300 779.4 V 793.4" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="196.5" cy="863.5" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="403.5" cy="709.3" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="203.5" y="867.5" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="410.5" y="713.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="189.7" cy="699.3" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="189.7" y="706.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">06</text>
+<text x="212.7" y="704.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Jungle Temple</text>
+<text x="178.7" y="727.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Temple Post</text>
+<rect x="164.7" y="412.7" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="202.6" y="420.7" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="275.6" y="420.7" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="348.7" y="420.7" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="202.6" y="420.7" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="348.7" y="420.7" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="196.5" y1="600.9" x2="403.5" y2="446.7" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 293 523.8 H 307 M 300 516.8 V 530.8" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="196.5" cy="600.9" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="403.5" cy="446.7" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="203.5" y="604.9" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="410.5" y="450.7" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="189.7" cy="436.7" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="189.7" y="443.7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">07</text>
+<text x="212.7" y="441.7" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Bunker</text>
+<text x="178.7" y="464.7" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Bunker Door Chain</text>
+<rect x="1194.7" y="937.8" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="1232.6" y="945.8" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1305.6" y="945.8" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="1378.7" y="945.8" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1232.6" y="945.8" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="1378.7" y="945.8" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="1226.5" y1="1126" x2="1433.5" y2="971.8" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 1323 1048.9 H 1337 M 1330 1041.9 V 1055.9" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="1226.5" cy="1126" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="1433.5" cy="971.8" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="1233.5" y="1130" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="1440.5" y="975.8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="1219.7" cy="961.8" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="1219.7" y="968.8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">08</text>
+<text x="1242.7" y="966.8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Foundry</text>
+<text x="1208.7" y="989.8" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Shelf Line</text>
+<rect x="1194.7" y="675.3" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="1232.6" y="683.3" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1305.6" y="683.3" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="1378.7" y="683.3" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1232.6" y="683.3" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="1378.7" y="683.3" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="1226.5" y1="863.5" x2="1433.5" y2="709.3" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 1323 786.4 H 1337 M 1330 779.4 V 793.4" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="1226.5" cy="863.5" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="1433.5" cy="709.3" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="1233.5" y="867.5" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="1440.5" y="713.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="1219.7" cy="699.3" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="1219.7" y="706.3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">09</text>
+<text x="1242.7" y="704.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">Rooftops</text>
+<text x="1208.7" y="727.3" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Roof Shuffle</text>
+<rect x="1194.7" y="412.7" width="270.6" height="222.2" rx="7" fill="#101a26" stroke="#2a3a4d" stroke-width="1.4"/>
+<rect x="1232.6" y="420.7" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1305.6" y="420.7" width="48.7" height="206.2" fill="#31d0aa" opacity="0.055"/>
+<rect x="1378.7" y="420.7" width="48.7" height="206.2" fill="#31d0aa" opacity="0.03"/>
+<rect x="1232.6" y="420.7" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<rect x="1378.7" y="420.7" width="48.7" height="206.2" fill="none" stroke="#31d0aa" stroke-width="0.6" opacity="0.16"/>
+<line x1="1226.5" y1="600.9" x2="1433.5" y2="446.7" stroke="#f4b942" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.42"/>
+<path d="M 1323 523.8 H 1337 M 1330 516.8 V 530.8" stroke="#8fa3b8" stroke-width="1.2" opacity="0.8"/>
+<circle cx="1226.5" cy="600.9" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<circle cx="1433.5" cy="446.7" r="4.6" fill="#31d0aa" stroke="#0a1019" stroke-width="1.4"/>
+<text x="1233.5" y="604.9" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">A</text>
+<text x="1440.5" y="450.7" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#31d0aa" text-anchor="start">B</text>
+<circle cx="1219.7" cy="436.7" r="16.5" fill="#131e2c" stroke="#f4b942" stroke-width="1.2"/>
+<text x="1219.7" y="443.7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#f4b942" text-anchor="middle">10</text>
+<text x="1242.7" y="441.7" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="650" fill="#e8eef5" text-anchor="start">The Pit</text>
+<text x="1208.7" y="464.7" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#f4b942" text-anchor="start" opacity="0.95">Pit Ring</text>
+<circle cx="82" cy="1192" r="4.6" fill="#31d0aa"/>
+<text x="94" y="1197" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8fa3b8" text-anchor="start">spawn A/B</text>
+<path d="M 208 1186 H 220 M 214 1180 V 1192" stroke="#8fa3b8" stroke-width="1.2"/>
+<text x="230" y="1197" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8fa3b8" text-anchor="start">centre</text>
+<rect x="326" y="1183" width="26" height="18" fill="#31d0aa" fill-opacity="0.12" stroke="#31d0aa" stroke-width="0.6" stroke-opacity="0.3"/>
+<text x="362" y="1197" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8fa3b8" text-anchor="start">lane band (diagram)</text>
+<rect x="548" y="1183" width="26" height="18" rx="2" fill="#101a26" stroke="#2a3a4d"/>
+<text x="584" y="1197" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8fa3b8" text-anchor="start">court edge 6700 x 5500</text>
+<rect x="802" y="1183" width="26" height="18" rx="2" fill="#131e2c" stroke="#f4b942"/>
+<text x="838" y="1197" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#8fa3b8" text-anchor="start">hub 6000 x 6000</text>
+<path d="M 1512 168 V 132 M 1504 142 L 1512 130 L 1520 142" stroke="#8fa3b8" stroke-width="1.4" fill="none"/>
+<text x="1512" y="122" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#8fa3b8" text-anchor="middle">N</text>
+<path d="M 1372 1216 H 1452.8 M 1372 1210 V 1222 M 1452.8 1210 V 1222" stroke="#8fa3b8" stroke-width="1.4"/>
+<text x="1372" y="1205" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa3b8" text-anchor="start">0</text>
+<text x="1452.8" y="1205" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa3b8" text-anchor="middle">20 m</text>
+<text x="164.7" y="1222" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#8fa3b8" text-anchor="start" opacity="0.9">No live trace. Run tools/court-audit.js in RapidHub for measured lanes.</text>
+</svg>

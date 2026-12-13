@@ -104,3 +104,26 @@ if (only === 'hub' || only === 'all') {
     console.log(`hub: .review/hub.png (${bytes.length} bytes)`);
   }
 }
+
+if (only === 'hub-top' || only === 'all') {
+  const res = await call('SceneCaptureToolset.SceneCaptureToolset', 'Capture', {
+    world: { refPath: WORLD },
+    camera: {
+      location: { x: 0, y: 0, z: 4200 },
+      rotation: { pitch: -89, yaw: 0, roll: 0 },
+      projectionMode: 'Perspective',
+      fOV: 90,
+    },
+    mode: 'FinalImage',
+    options: { width, height, screenPercentage: 1, visualizationSubMode: '' },
+  });
+  const image = (res.result?.content ?? []).find((c) => c.type === 'image');
+  if (!image?.data) {
+    console.error('hub top: no image');
+    process.exitCode = 1;
+  } else {
+    const bytes = Buffer.from(image.data, 'base64');
+    await Bun.write('.review/hub-top.png', bytes);
+    console.log(`hub top: .review/hub-top.png (${bytes.length} bytes)`);
+  }
+}

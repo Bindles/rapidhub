@@ -203,6 +203,12 @@ cull set and read back 63 of 63 at 9000 after the render-review removals, the
 polish pass and additions. The newest completed publish memory result is
 result 44, 35,918,334 B = 34.3 MiB (11.4% of 300 MiB).
 
+The 11 December hub extra adds **6 hub cover actors** (four crates and two
+benches). All 12 mesh components read 9000 draw distance after
+`cover-pass --fix-draw --court hub`; their shadow and dynamic-indirect flags are
+unchanged. They are outside the 270-court and 63-detail counts and are not in
+the 34.3 MiB result. No frame-time or memory result exists for them.
+
 ## 7. Still open
 
 - **No fight or 32-player frame run exists.** The five stored sources are

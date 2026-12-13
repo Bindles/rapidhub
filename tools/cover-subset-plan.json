@@ -1,0 +1,71 @@
+{
+  "status": "Plan only. No actor is saved. tools/free-space-probe.js must find a free cell in the live RapidHub court before any apply.",
+  "courts": [
+    {
+      "court": "03",
+      "theme": "Container Yard",
+      "props": [
+        {
+          "label": "RH_Court_03_Cover_Subset_Crate_W",
+          "asset": "Athena_Prop_Storage_Crate02",
+          "footprint": [120, 120],
+          "height": 120,
+          "anchor": [2350, 13700],
+          "search": 1000
+        },
+        {
+          "label": "RH_Court_03_Cover_Subset_Crate_E",
+          "asset": "Athena_Prop_Storage_Crate02",
+          "footprint": [120, 120],
+          "height": 120,
+          "anchor": [6150, 13300],
+          "search": 1000
+        }
+      ]
+    },
+    {
+      "court": "08",
+      "theme": "Foundry",
+      "props": [
+        {
+          "label": "RH_Court_08_Cover_Subset_Barrel_W",
+          "asset": "Storage_OilDrum_Barrel_1",
+          "footprint": [90, 90],
+          "height": 110,
+          "anchor": [10850, -6500],
+          "search": 1000
+        },
+        {
+          "label": "RH_Court_08_Cover_Subset_Barrel_E",
+          "asset": "Storage_OilDrum_Barrel_1",
+          "footprint": [90, 90],
+          "height": 110,
+          "anchor": [14650, -6500],
+          "search": 1000
+        }
+      ]
+    },
+    {
+      "court": "10",
+      "theme": "The Pit",
+      "props": [
+        {
+          "label": "RH_Court_10_Cover_Subset_Crate_W",
+          "asset": "Athena_Prop_Storage_Crate02",
+          "footprint": [120, 120],
+          "height": 120,
+          "anchor": [10850, 6500],
+          "search": 1000
+        },
+        {
+          "label": "RH_Court_10_Cover_Subset_Crate_E",
+          "asset": "Athena_Prop_Storage_Crate02",
+          "footprint": [120, 120],
+          "height": 120,
+          "anchor": [14650, 6500],
+          "search": 1000
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "private": true,
   "description": "RapidHub UEFN gameplay source, product specs and release checks",
   "scripts": {
-    "check": "bun tools/verse-check.js && bun tools/uptime-budget.js && bun test server",
+    "check": "bun tools/verse-check.js && bun tools/localization-check.js && bun tools/uptime-budget.js && bun tools/level-design-check.js && bun test server",
     "site": "bun tools/site-server.js",
     "court-check-all": "bun tools/court-check-all.js",
     "detail-bounds": "bun tools/detail-bounds.js",
@@ -13,6 +13,14 @@
     "perf": "bun tools/perf-report.js",
     "shadows": "bun tools/level-shadows.js",
     "parity": "bun tools/parity-proof.js",
+    "level-design": "bun tools/level-design-check.js",
+    "localization": "bun tools/localization-check.js",
+    "court-audit": "bun tools/court-audit.js",
+    "cover-probe": "bun tools/free-space-probe.js",
+    "court01-cleanup": "bun tools/court01-cleanup.js",
+    "night-cover": "bun tools/night-cover-check.js",
+    "heatmap": "bun tools/playtest-heatmap.js",
+    "level-maps": "bun tools/level-maps.js",
     "verse:check": "bun tools/verse-check.js",
     "server": "bun server/src/server.ts",
     "test:server": "bun test server"

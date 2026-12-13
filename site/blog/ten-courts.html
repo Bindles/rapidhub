@@ -25,6 +25,9 @@
         <a href="../index.html">Home</a>
         <a href="../how-it-was-made.html">How it was made</a>
         <a href="index.html" aria-current="page">Devlog</a>
+        <a href="../level-board.html">Board</a>
+        <a href="../logic-board.html">Logic</a>
+        <a href="../index.html#courses">Courses</a>
         <!-- Replace with the repository URL after the first push. -->
         <a class="nav-cta" href="https://github.com/" rel="noopener">GitHub</a>
       </nav>
@@ -39,6 +42,7 @@
         <p class="lede">A 60 m hub, ten themed courts, 32 lobby pads and a fixed 10 PM sky. What the level pass changed, and what it still does not prove.</p>
         <div class="page-meta">
           <span>10 December 2026</span>
+          <span>Updated 11 December 2026</span>
           <span>7 min read</span>
           <span>Level design</span>
         </div>
@@ -70,6 +74,17 @@
       </ul>
       <p>The final art pass added <strong>219 new theme props</strong> across courts 02–10, with <strong>221 labels</strong> including the two existing Pit arches. Court 01 has its own pass. Bounds checks pass for courts 02–10; court 04 reports five 5 uu ground-plane overlaps from the pond plane, not cover. Spawn clearance is at least 150 uu from both pads; the smallest reported gap is 186 uu. Props taller than 150 uu stay at least 250 uu off the spawn-to-spawn line.</p>
 
+      <h2 id="cover">The cover pass, partly applied</h2>
+      <p>The optional <strong>56-piece</strong> cover and variety layer is split. Six hub pieces are applied and checked; the 50 court pieces are descoped. The live map has the base 270 court props, so none of the 50 court pieces is in the current captures.</p>
+      <ul>
+        <li><strong>20 new cover pieces</strong> — a mirrored pair in every court, offset from the centre so neither spawn gets the short side.</li>
+        <li><strong>10 signatures</strong> — one per court on the spawn bisector, equally far from both pads: a pine, a mast, a broken arch, a blast door, a shelf stack.</li>
+        <li><strong>20 side accents</strong> — a mirrored pair per court for theme and edge reading, not extra sightline blocks.</li>
+        <li><strong>6 hub pieces</strong> — four warmup crates and two benches, clear of every pad and the board.</li>
+      </ul>
+      <p>The fairness rules are the same as the base pass: inside the floor, at least 150 uu from both pads, at least 250 uu off the spawn-to-spawn line for tall props, and no overlap. Each signature sits on the spawn bisector, and the check rejects more than 100 uu of bias between the two pads. A court with one failed placement is removed whole; nothing is saved if a check fails. The court plan was attempted 14 times and rolled back; 0 of 50 court pieces are in the map. The base level is final; a future human court placement pass or reduced pass can revisit it.</p>
+      <p><a href="../index.html#courses">Open the course atlas →</a></p>
+
       <h2 id="night">One night, ten lights</h2>
       <p>The island time is fixed to <strong>10:00 PM</strong>. That removes the variable sky between sessions and makes the ten court lights readable. Each court has one point light at its centre, Z 2800, 100% intensity and size, shadows off, constant and always on, with a distinct theme tint.</p>
       <p>Court 01 and court 02 were viewed live at 1920×1080. Courts 03–10 were viewed live at 800×450 on 10 December. A fixed-night recheck covers courts 03 and 10. All ten are readable with no dark spawn. The point tint is not isolated from the night ambient, and both court 07 requests resolved to the centre with no separate B view. A live sign view and a human art review are still open.</p>
@@ -89,9 +104,10 @@
         <li><strong>No 32-player frame run.</strong> The memory budget is not a performance proof.</li>
         <li><strong>No live sign view and no human art review.</strong> The editor renders and the live lighting views are separate evidence.</li>
         <li><strong>No live release check at the spawn line.</strong> The cover is there; a live countdown release has not been viewed.</li>
+        <li><strong>No new court cover in the live map.</strong> Six hub pieces are in and checked; the 50 court pieces are descoped; the atlas is a plan, not a capture.</li>
         <li><strong>No Creator Portal set.</strong> Three live captures exist; six screenshots and a trailer do not.</li>
       </ul>
-      <p>The level pass is finished enough to test. It is not finished enough to publish. The next useful step is not another prop; it is a second human client in the same session.</p>
+      <p>The base level is finished enough to test. It is not finished enough to publish. The court cover pass is descoped; six hub pieces are in the map. They do not replace the two-human gate. The next useful step is a second human client in the same session.</p>
 
       <div class="next">
         <span>Read next</span>
@@ -121,6 +137,9 @@
           <a href="../index.html">Home</a>
           <a href="../how-it-was-made.html">How it was made</a>
           <a href="index.html">Devlog</a>
+          <a href="../level-board.html">Board</a>
+        <a href="../logic-board.html">Logic</a>
+          <a href="../index.html#courses">Courses</a>
           <a href="https://github.com/" rel="noopener">GitHub</a>
         </nav>
       </div>

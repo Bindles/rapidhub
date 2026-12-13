@@ -16,6 +16,13 @@ were viewed for all 10 on 9 December 2026. Live lighting was viewed on
 a live sign view and a human art review are still open. All 10 sign faces were
 viewed in editor renders. See [`live-lighting-review.md`](live-lighting-review.md).
 
+> A separate 56-piece cover and variety pass is split: **six hub cover pieces
+> were applied and checked on 11 December 2026**; the 50 court pieces (20 cover,
+> 10 signatures, 20 accents) are **descoped after 14 full and per-court applies
+> were rolled back**. The court counts and placements below are the final base
+> build and do not include either. See
+> [`cover-variety-pass.md`](cover-variety-pass.md).
+
 ## Rules used
 
 - Props stay inside the court walls. The 02–05 pass kept the smallest wall gap at about 40 uu; the 06–10 wall gaps are not tabulated.

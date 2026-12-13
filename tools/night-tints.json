@@ -1,0 +1,17 @@
+{
+  "status": "Saved court point-light tints. Luminance is a model of the tint, not a screenshot. The live scorecard is the visual check.",
+  "floorZ": 1000,
+  "lightZ": 2800,
+  "courts": [
+    { "id": "01", "name": "Rapid Classic", "tint": [1.0, 0.93, 0.82] },
+    { "id": "02", "name": "Tilted Block", "tint": [1.0, 0.8, 0.55] },
+    { "id": "03", "name": "Container Yard", "tint": [0.82, 0.9, 1.0] },
+    { "id": "04", "name": "Frozen Pond", "tint": [0.65, 0.85, 1.0] },
+    { "id": "05", "name": "Desert Ruins", "tint": [1.0, 0.78, 0.55] },
+    { "id": "06", "name": "Jungle Temple", "tint": [0.72, 1.0, 0.82] },
+    { "id": "07", "name": "Bunker", "tint": [1.0, 0.72, 0.6] },
+    { "id": "08", "name": "Foundry", "tint": [1.0, 0.78, 0.52] },
+    { "id": "09", "name": "Rooftops", "tint": [0.78, 0.86, 1.0] },
+    { "id": "10", "name": "The Pit", "tint": [1.0, 0.78, 0.72] }
+  ]
+}

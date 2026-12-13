@@ -1,0 +1,47 @@
+{
+  "status": "Design flow. Saved hub cover and board coordinates; the eight-pad ring is an approximation of the saved pads, and the four target positions are direction labels, not exact coordinates.",
+  "floor": { "size": 6000, "topZ": 1000 },
+  "board": { "x": 0, "y": 0, "faces": "south" },
+  "pads": {
+    "note": "8 start pads on an approximate 2750 uu ring; 24 overflow pads are not plotted.",
+    "start": [
+      { "id": "01", "x": 0, "y": 2750 },
+      { "id": "02", "x": 1945, "y": 1945 },
+      { "id": "03", "x": 2750, "y": 0 },
+      { "id": "04", "x": 1945, "y": -1945 },
+      { "id": "05", "x": -157, "y": -2752 },
+      { "id": "06", "x": -1945, "y": -1945 },
+      { "id": "07", "x": -2750, "y": 0 },
+      { "id": "08", "x": -1945, "y": 1945 }
+    ]
+  },
+  "cover": [
+    { "label": "Crate NE", "x": 1600, "y": 700, "kind": "crate" },
+    { "label": "Crate NW", "x": -1600, "y": 700, "kind": "crate" },
+    { "label": "Crate SE", "x": 1600, "y": -700, "kind": "crate" },
+    { "label": "Crate SW", "x": -1600, "y": -700, "kind": "crate" },
+    { "label": "Bench N", "x": 0, "y": 1600, "kind": "bench" },
+    { "label": "Bench S", "x": 0, "y": -1600, "kind": "bench" }
+  ],
+  "targets": [
+    { "name": "East", "x": 2700, "y": -700 },
+    { "name": "West", "x": -2700, "y": -700 },
+    { "name": "North", "x": 0, "y": 2700 },
+    { "name": "South", "x": 0, "y": -2700 }
+  ],
+  "speed": 600,
+  "beats": [
+    { "from": 0, "to": 3, "title": "Spawn and read", "note": "Face the board. The pad ring shows the four routes: board, range, cover, fight." },
+    { "from": 3, "to": 8, "title": "Take cover", "note": "The north and south benches are about 1150 uu from the nearest pad. The crates are about 2600 uu." },
+    { "from": 8, "to": 20, "title": "First exchange", "note": "Fight around the crates and benches. The board stays visible as the centre landmark." },
+    { "from": 20, "to": 40, "title": "Board check", "note": "Approach the board from a bench or crate. A straight centre approach is open from four sides." },
+    { "from": 40, "to": 60, "title": "Duel or second fight", "note": "A duel start or a second warmup life. Respawn is 0.3 s and returns to a start pad." }
+  ],
+  "distances": [
+    { "from": "North pad", "to": "Board", "uu": 2750, "seconds": 4.6 },
+    { "from": "North pad", "to": "North bench", "uu": 1150, "seconds": 1.9 },
+    { "from": "North pad", "to": "Crate NE", "uu": 2600, "seconds": 4.3 },
+    { "from": "East pad", "to": "Board", "uu": 2750, "seconds": 4.6 },
+    { "from": "East pad", "to": "Crate NE", "uu": 1346, "seconds": 2.2 }
+  ]
+}

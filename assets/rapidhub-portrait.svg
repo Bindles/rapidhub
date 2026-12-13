@@ -70,28 +70,18 @@
 
   <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
     <text x="720" y="184" fill="#58D6C7" font-size="23" font-weight="700" letter-spacing="8">ZERO-BUILD 1V1 PRACTICE</text>
-    <text x="720" y="226" fill="#AEBBCB" font-size="18" letter-spacing="6">ONE ISLAND. NO QUEUE SCREEN.</text>
   </g>
 
   <g font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
     <text x="722" y="454" fill="#000" opacity="0.45" font-size="92" letter-spacing="4" filter="url(#softGlow)">ENDLESS 1V1 ZB</text>
     <text x="720" y="448" fill="#F7FAFF" font-size="92" letter-spacing="4">ENDLESS 1V1 <tspan fill="#FFD36A">ZB</tspan></text>
     <rect x="330" y="480" width="780" height="5" rx="2.5" fill="url(#gold)"/>
-    <text x="720" y="548" fill="#DDE7F2" font-size="27" font-weight="700" letter-spacing="4">ZERO QUEUE. ZERO BUILD. ALL FIGHT.</text>
   </g>
 
   <g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" font-size="22" letter-spacing="2.5">
     <g>
-      <rect x="150" y="630" width="360" height="64" rx="32" fill="#0A111D" stroke="#58D6C7" stroke-opacity="0.7" stroke-width="2"/>
-      <text x="330" y="671" fill="#9EF2E6">32 PLAYERS</text>
-    </g>
-    <g>
       <rect x="540" y="630" width="360" height="64" rx="32" fill="#0A111D" stroke="#FFD36A" stroke-opacity="0.75" stroke-width="2"/>
       <text x="720" y="671" fill="#FFE0A0">10 COURSES</text>
-    </g>
-    <g>
-      <rect x="930" y="630" width="360" height="64" rx="32" fill="#0A111D" stroke="#58D6C7" stroke-opacity="0.7" stroke-width="2"/>
-      <text x="1110" y="671" fill="#9EF2E6">NO QUEUE</text>
     </g>
   </g>
 

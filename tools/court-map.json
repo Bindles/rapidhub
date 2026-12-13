@@ -1,0 +1,206 @@
+{
+  "status": "Design map. Coordinates are saved level positions from the court, sign and screenshot records. Lane words are design intent, not a measured trace. Run tools/court-audit.js in RapidHub for measured lanes.",
+  "floor": { "width": 6700, "depth": 5500, "topZ": 1000 },
+  "courts": [
+    {
+      "id": "01",
+      "name": "Rapid Classic",
+      "center": [-12750, 13500],
+      "spawnA": [-15312, 11591],
+      "spawnB": [-10188, 15409],
+      "props": 27,
+      "detail": 4,
+      "actors": 70,
+      "feature": "Ramp Pinch",
+      "featureNote": "Two low ramps flank the centre box and the two arches close the far lane.",
+      "lanes": {
+        "west": "West wall lane, about 2.9k wide at the centre box",
+        "centre": "Centre box and ramp loop",
+        "east": "East wall lane, about 2.9k wide at the centre box"
+      },
+      "sightline": "The base centre box blocks the spawn line; one arch sits behind each spawn view.",
+      "highGround": "Two 200 uu ramps and the 320 uu centre box. No tall walkable top.",
+      "fallRisk": "Low. The ramps are 200 uu and no floor edge is open."
+    },
+    {
+      "id": "02",
+      "name": "Tilted Block",
+      "center": [-4250, 13500],
+      "spawnA": [-6812, 11591],
+      "spawnB": [-1688, 15409],
+      "props": 53,
+      "detail": 6,
+      "actors": 77,
+      "feature": "Street Crossfire",
+      "featureNote": "Two three-storey street fronts and six windows frame a canyon around the centre box.",
+      "lanes": {
+        "west": "West street lane under the facade",
+        "centre": "Centre box between the two street fronts",
+        "east": "East street lane under the facade"
+      },
+      "sightline": "The base centre box blocks the spawn line; the facades cut both long wall lanes.",
+      "highGround": "The facades are thin 82 uu shells. Their tops are not walkable.",
+      "fallRisk": "Low. No walkable shell top and no floor edge."
+    },
+    {
+      "id": "03",
+      "name": "Container Yard",
+      "center": [4250, 13500],
+      "spawnA": [1688, 11591],
+      "spawnB": [6812, 15409],
+      "props": 20,
+      "detail": 6,
+      "actors": 44,
+      "feature": "Container S-Lane",
+      "featureNote": "Stacked far containers and two inner open containers make an S around the centre.",
+      "lanes": {
+        "west": "West wall lane behind the open containers",
+        "centre": "Centre box and the inner container pair",
+        "east": "East lane through the stacked yard"
+      },
+      "sightline": "The centre box blocks the spawn line; the inner containers break both diagonals.",
+      "highGround": "One-high containers are about 295 uu. The stacked pair reaches about 1590 uu (5.9 m).",
+      "fallRisk": "Moderate at the two-high stack. The top has no rail and a 5.9 m drop."
+    },
+    {
+      "id": "04",
+      "name": "Frozen Pond",
+      "center": [12750, 13500],
+      "spawnA": [10188, 11591],
+      "spawnB": [15312, 15409],
+      "props": 19,
+      "detail": 5,
+      "actors": 42,
+      "feature": "Pond Ridge",
+      "featureNote": "A flat snow pond, four low snow ridges and two pines make a wide slide with hard far edges.",
+      "lanes": {
+        "west": "West pond bank and pine",
+        "centre": "Open flat pond over the centre box",
+        "east": "East pond bank and pine"
+      },
+      "sightline": "The centre box blocks the spawn line; the flat pond leaves the longest open flank lanes.",
+      "highGround": "The pond is flat. The snow ridges are low. The pines are 60 percent scale and not walkable.",
+      "fallRisk": "Low. The pond is flat and has no hole or open edge. The 5 uu pond plane is not cover."
+    },
+    {
+      "id": "05",
+      "name": "Desert Ruins",
+      "center": [-12750, -6500],
+      "spawnA": [-15312, -8409],
+      "spawnB": [-10188, -4591],
+      "props": 22,
+      "detail": 8,
+      "actors": 48,
+      "feature": "Colonnade Gate",
+      "featureNote": "Broken columns and half arches make a gate on the north and east; the south-west stays open.",
+      "lanes": {
+        "west": "Open south-west sand lane",
+        "centre": "Centre box under the broken colonnade",
+        "east": "Colonnade lane between the arches"
+      },
+      "sightline": "The centre box blocks the spawn line; the colonnade breaks the east diagonal.",
+      "highGround": "Column and arch tops are thin and not walkable. The sand mounds are 64 uu.",
+      "fallRisk": "Low. No walkable high top and no floor edge."
+    },
+    {
+      "id": "06",
+      "name": "Jungle Temple",
+      "center": [-12750, 0],
+      "spawnA": [-15312, -1909],
+      "spawnB": [-10188, 1909],
+      "props": 29,
+      "detail": 1,
+      "actors": 50,
+      "feature": "Temple Post",
+      "featureNote": "A temple arch and two columns on the east make a hard post inside the green.",
+      "lanes": {
+        "west": "West tree and grass lane",
+        "centre": "Centre box and temple post",
+        "east": "East column and plant lane"
+      },
+      "sightline": "The centre box blocks the spawn line; the east columns break the long diagonal.",
+      "highGround": "Arch and column tops are thin and not walkable. The base trees are tall but not climbable.",
+      "fallRisk": "Low. The court floor is flat and enclosed."
+    },
+    {
+      "id": "07",
+      "name": "Bunker",
+      "center": [-12750, 6500],
+      "spawnA": [-15312, 4591],
+      "spawnB": [-10188, 8409],
+      "props": 22,
+      "detail": 4,
+      "actors": 46,
+      "feature": "Bunker Door Chain",
+      "featureNote": "Two cell-wall runs with doorways and two open containers make a chain of short rooms.",
+      "lanes": {
+        "west": "West cell-wall corridor",
+        "centre": "Centre box and the doorway chain",
+        "east": "East container lane"
+      },
+      "sightline": "The centre box blocks the spawn line; each cell wall cuts the side lane again.",
+      "highGround": "Container tops are about 295 uu. The cell walls are chokepoints, not walkable towers.",
+      "fallRisk": "Moderate-low. The container top is about 3 m with no rail."
+    },
+    {
+      "id": "08",
+      "name": "Foundry",
+      "center": [12750, -6500],
+      "spawnA": [10188, -8409],
+      "spawnB": [15312, -4591],
+      "props": 27,
+      "detail": 6,
+      "actors": 51,
+      "feature": "Shelf Line",
+      "featureNote": "Warehouse shelves and a central container make a production line with hard stops.",
+      "lanes": {
+        "west": "West shelf lane",
+        "centre": "Centre container and crate line",
+        "east": "East shelf and wall-pipe lane"
+      },
+      "sightline": "The centre box blocks the spawn line; the shelf pair cuts the far lane and the wall pipe marks spawn B.",
+      "highGround": "The shelves are tall; the container top is about 295 uu. The two catwalk plates are at floor level.",
+      "fallRisk": "Moderate-low at the container and shelf edges. No open floor hole."
+    },
+    {
+      "id": "09",
+      "name": "Rooftops",
+      "center": [12750, 0],
+      "spawnA": [10188, -1909],
+      "spawnB": [15312, 1909],
+      "props": 25,
+      "detail": 6,
+      "actors": 51,
+      "feature": "Roof Shuffle",
+      "featureNote": "AC units, two masts and roof signs break the deck into short shuffles around the centre.",
+      "lanes": {
+        "west": "West roof-sign lane",
+        "centre": "Centre box between the AC units",
+        "east": "East mast and AC lane"
+      },
+      "sightline": "The centre box blocks the spawn line; the AC units and mast break the north-south lane.",
+      "highGround": "AC units are low. The masts are about 1424 uu and thin, not walkable.",
+      "fallRisk": "Low. The roof deck is flat and enclosed."
+    },
+    {
+      "id": "10",
+      "name": "The Pit",
+      "center": [12750, 6500],
+      "spawnA": [10188, 4591],
+      "spawnB": [15312, 8409],
+      "props": 26,
+      "detail": 7,
+      "actors": 51,
+      "feature": "Pit Ring",
+      "featureNote": "Arches, columns and containers ring the centre; two stone blocks tighten the inner ring.",
+      "lanes": {
+        "west": "West pit-column lane",
+        "centre": "Centre box inside the ring",
+        "east": "East arch and container lane"
+      },
+      "sightline": "The centre box blocks the spawn line; the north arches and columns break the far ring.",
+      "highGround": "The container tops are about 295 uu. The arch and column tops are thin.",
+      "fallRisk": "Moderate-low at the container top. The floor is flat; The Pit is a theme, not a hole."
+    }
+  ]
+}

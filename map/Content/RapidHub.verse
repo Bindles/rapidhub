@@ -51,6 +51,15 @@ LastSeasonText<localizes>(SeasonNo : int, Wins : int, Losses : int, Draws : int,
 LastSeasonNoRankText<localizes>(SeasonNo : int, Wins : int, Losses : int, Draws : int, Points : int) : message = "LAST SEASON {SeasonNo} · {Wins}W {Losses}L {Draws}D · {Points} pts · final rank not recorded"
 CareerText<localizes>(Wins : int, Losses : int, Draws : int, Elims : int, Deaths : int, Best : int, Fastest : string) : message = "CAREER · {Wins}W {Losses}L {Draws}D · {Elims}E/{Deaths}D · best elim run {Best} · fastest {Fastest}"
 BoardText<localizes>(Title : string, Line : string) : message = "BOARD · {Title} · {Line}"
+BoardPointsTitle<localizes> : message = "POINTS"
+BoardWinsTitle<localizes> : message = "WINS"
+BoardElimsTitle<localizes> : message = "ELIMS"
+BoardDeathsTitle<localizes> : message = "DEATHS"
+BoardElimRunTitle<localizes> : message = "ELIM RUN"
+BoardFastestTitle<localizes> : message = "FASTEST"
+BoardMatchesTitle<localizes> : message = "MATCHES"
+BoardDrawsTitle<localizes> : message = "DRAWS"
+BoardNoScoresText<localizes> : message = "no scores"
 
 DuelScoreText<localizes>(MyScore : int, TheirScore : int, Target : int, Seconds : int) : message = "{MyScore}–{TheirScore} · First to {Target} · {Seconds}s"
 CombatStatsText<localizes>(Score : int, Real : int, Reload : int, RealDeaths : int, ReloadDeaths : int) : message = "Score {Score}   ·   Duel {Real}E/{RealDeaths}D   ·   Reload {Reload}E/{ReloadDeaths}D"
@@ -969,22 +978,22 @@ rapid_hub_device := class(creative_device):
 
     # ---------------------------- session boards ----------------------------
 
-    BoardTitle(Board : int) : string =
+    BoardTitle(Board : int) : message =
         if (Board = 0):
-            return "POINTS"
+            return BoardPointsTitle
         if (Board = 1):
-            return "WINS"
+            return BoardWinsTitle
         if (Board = 2):
-            return "ELIMS"
+            return BoardElimsTitle
         if (Board = 3):
-            return "DEATHS"
+            return BoardDeathsTitle
         if (Board = 4):
-            return "ELIM RUN"
+            return BoardElimRunTitle
         if (Board = 5):
-            return "FASTEST"
+            return BoardFastestTitle
         if (Board = 6):
-            return "MATCHES"
-        "DRAWS"
+            return BoardMatchesTitle
+        BoardDrawsTitle
 
     BoardValue(Player : player, Board : int) : int =
         # Read the session state directly. Do not call SeasonProfileFor here;
@@ -1045,9 +1054,9 @@ rapid_hub_device := class(creative_device):
                         if (Value > B3):
                             set B3 = Value
                             set N3 = Label
-        Title := BoardTitle(SessionBoardIndex)
+        Title := Localize(BoardTitle(SessionBoardIndex))
         if (B1 < 0):
-            return BoardText(Title, "no scores")
+            return BoardText(Title, Localize(BoardNoScoresText))
         var Line : string = "{N1} {BoardValueText(B1, SessionBoardIndex)}"
         if (B2 >= 0):
             set Line = "{Line} · {N2} {BoardValueText(B2, SessionBoardIndex)}"

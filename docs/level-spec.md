@@ -1,7 +1,9 @@
 # Level design spec — Endless 1v1 ZB
 
-Date: 10 December 2026. Scope: the hub and courts 01–10 in the live UEFN
-project. This is a level-design status map, not new test evidence.
+Date: 12 December 2026. Scope: the hub and courts 01–10 in the live UEFN
+project. This is a level-design status map, not new test evidence. A ten-idea
+design layer was added on 12 December; it adds no actor and passes no gate. See
+[`level-next-layer.md`](level-next-layer.md).
 [`shipping-spec.md`](shipping-spec.md) is the contract; the 12-arena layouts in
 [`design.md`](design.md) are historical, not the shipping layout.
 
@@ -62,6 +64,15 @@ strips and a shallow-water plane are not part of the shipping layout. These are
 accepted adaptations, not missing meshes. Court 01 now has two matching far-wall
 landmarks, so each spawn has one in view.
 
+A separate [`cover-variety-pass.md`](cover-variety-pass.md) defines a **56-piece**
+cover and variety plan: 20 cover pieces, 10 signatures, 20 accents and 6 hub
+pieces. Six hub pieces are applied and checked; the 50 court pieces are
+**descoped** after fourteen full and per-court applies were rolled back because
+the new court props overlap the base tree/rock bounds or hit unloadable asset
+paths. The base 270 court props are final. The apply script is
+`tools/cover-pass.js`; the court plan is kept for a future human placement pass
+or reduced pass.
+
 ## 4. Measurable acceptance
 
 | Area | Acceptance |
@@ -79,9 +90,13 @@ landmarks, so each spawn has one in view.
 
 ## 5. Task list
 
-Status words: **DONE** static work is complete; **PARTIAL** has static evidence
-with a named gap; **LIVE-ONLY** needs a working play-in client; **OPEN** has not
-started.
+Status words: **DONE** static work is complete; **DESCOPED** is planned but not
+in the base build; **RELEASE GATE** is a live check, not build work; **PARTIAL**
+has static evidence with a named gap; **LIVE-ONLY** needs a working play-in
+client; **OPEN** has not started.
+
+The required build is **20/20 Done**. L-11, L-14–L-18 are **RELEASE GATE** rows,
+not build tasks, and are not counted in the 20/20 build.
 
 | ID | Task | Status | Evidence or gate |
 |---|---|---|---|
@@ -96,14 +111,16 @@ started.
 | L-08 | Entrance sign text and device values | **DONE** | 10 of 10 texts and settings match |
 | L-09 | Sign faces and both gold shades | **DONE** | All 10 faces render the court name in 1920x1080 editor renders; both gold shades read. The 01, 03, 04 and 05 signs were raised to Z 1291 to match the rest. See [`captures/level-review-2026-12-10/`](../captures/level-review-2026-12-10/README.md). A live view remains L-16 |
 | L-10 | One point light per court | **DONE** | 10 lights placed and saved; distinct tints |
-| L-11 | Live night lighting and colour contrast | **PARTIAL** | Court 01 and court 02 spawn A viewed live at 1920x1080: blue night light, readable cover and no dark spawn. Courts 03–10 viewed live at 800x450: all readable under the original variable skies; the fixed-night recheck covers 03/10. The island Time of Day is fixed to 10:00 PM; follow-up views of court 03 A and 10 A show the same night sky, readable and no dark spawn. Both 07 requests resolved to the centre with no separate B court view; the point tint is not isolated from the night ambient. See [`live-lighting-review.md`](live-lighting-review.md). |
+| L-11 | Live night lighting and colour contrast | **RELEASE GATE** | Court 01 and court 02 spawn A viewed live at 1920x1080: blue night light, readable cover and no dark spawn. Courts 03–10 viewed live at 800x450: all readable under the original variable skies; the fixed-night recheck covers 03/10. The island Time of Day is fixed to 10:00 PM; follow-up views of court 03 A and 10 A show the same night sky, readable and no dark spawn. Both 07 requests resolved to the centre with no separate B court view; the point tint is not isolated from the night ambient. See [`live-lighting-review.md`](live-lighting-review.md). |
 | L-12 | Spawn-A and spawn-B render review | **DONE** | Both 10-court contact sheets viewed |
 | L-13 | Court enclosure and cross-court sightlines | **DONE** | 900 uu (9 m) walls. Traces at Z 1300 and Z 1600 hit a wall between every pair of courts and from every court to the hub; every spawn line is blocked at eye height by the base centre cover. A collision trace, not a live shot |
-| L-14 | Spawn safety at countdown release | **PARTIAL** | A/B renders show centre cover; no live release check |
-| L-15 | Hub live visual, board use and training range | **PARTIAL** | Hub HUD view captured at 1920x1080. Editor renders show the Duel Board and one target dummy; board use and range practice not tried |
-| L-16 | 1080p level captures for portal and trailer | **PARTIAL** | Three 1920x1080 captures: court 01, court 02 and hub warmup HUD. No other court, portal or trailer set. See [`captures/live-2026-12-10/`](../captures/live-2026-12-10/README.md). |
-| L-17 | Cooked size and 32-player level performance | **PARTIAL** | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the current level includes the detail and polish layers and the 10:00 PM time setting. 270 court props cull at 9000 uu; 87 small props drop dynamic indirect light and 86 of them drop shadows, read back after a reload. The 63 detail props (53 court, 10 hub) cull at 9000 with shadows and dynamic indirect off; the old 270-prop counts are unchanged. Five stored 100 uu probes; the four island spots have at most 18 of 30,074 frames over 16.67 ms, and the 26.4% sample is a lobby probe at Z 50-150. No post-cut, fight or 32-player frame run; no full cook. See [`level-optimization.md`](level-optimization.md). |
-| L-18 | Final level sign-off and evidence freeze | **OPEN** | Needs L-11 and L-14–L-17 |
+| L-14 | Spawn safety at countdown release | **RELEASE GATE** | A/B renders show centre cover; no live release check |
+| L-15 | Hub live visual, board use and training range | **RELEASE GATE** | Hub HUD view captured at 1920x1080. Editor renders show the Duel Board and one target dummy; board use and range practice not tried |
+| L-16 | 1080p level captures for portal and trailer | **RELEASE GATE** | Three 1920x1080 captures: court 01, court 02 and hub warmup HUD. No other court, portal or trailer set. See [`captures/live-2026-12-10/`](../captures/live-2026-12-10/README.md). |
+| L-17a | Court cover pass (50 pieces, descoped) | **DESCOPED** | Six hub pieces applied and checked separately. 56 pieces planned with a 56-path manifest; 14 court applies rolled back. New court props overlap the base tree/rock bounds or hit unloadable asset paths; 0 of 50 court pieces saved; base 270 court props unchanged. The base level is final; the court plan is kept for a future human pass or reduced pass. See [`cover-variety-pass.md`](cover-variety-pass.md) |
+| L-17b | Hub cover mini-pass | **DONE** | Four crates and two benches saved 11 December 2026; hub check 6/6, 0 overlaps; all 12 mesh components at 9000; south-facing and top-down renders viewed. Extra; not counted in the 20/20 required build. |
+| L-17 | Cooked size and 32-player level performance | **RELEASE GATE** | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the current level includes the detail and polish layers and the 10:00 PM time setting. 270 court props cull at 9000 uu; 87 small props drop dynamic indirect light and 86 of them drop shadows, read back after a reload. The 63 detail props (53 court, 10 hub) cull at 9000 with shadows and dynamic indirect off; the old 270-prop counts are unchanged. Five stored 100 uu probes; the four island spots have at most 18 of 30,074 frames over 16.67 ms, and the 26.4% sample is a lobby probe at Z 50-150. No post-cut, fight or 32-player frame run; no full cook. See [`level-optimization.md`](level-optimization.md). |
+| L-18 | Final level sign-off and evidence freeze | **RELEASE GATE** | Needs L-11, L-14–L-17; L-17a court part is descoped and L-17b is done. This is a release gate, not build work |
 
 ## 6. Parallel delivery lanes
 
@@ -152,7 +169,29 @@ pad.
   `NumFailedDownloads: 0` and the new log has no `localhost:35783` errors.
   Courts 03–10 live views now exist (800x450, 10 Dec); a live sign view and the spawn release are unviewed. See [`live-lighting-review.md`](live-lighting-review.md).
 
-## 8. Do not claim
+## 8. Next design layer
+
+The 12 December layer is outside the 20/20 build and the nine gates. It adds
+no actor and makes no live claim.
+
+| Idea | Result | Status |
+|---|---|---|
+| Two-human route record | Six-waypoint sheet and heatmap schema | Live blocked |
+| Free-space probe | Read-only probe; 3 courts × 2 low props; 0 saved | Live blocked |
+| Lane and sightline map | Court atlas and per-court table | Design done; live measure open |
+| Cover budget | 60 / 8 / 80 caps; all 10 pass the saved record | Design done |
+| Fight feature per court | Ten features on existing props | Design done |
+| Hub first minute | Five beats and a distance model | Design done; live walk open |
+| Night cover | Tint model 4 pass / 6 review; scorecard blank | Live blocked |
+| Court 01 cleanup | Four candidates; 0 actors changed | Design done; apply open |
+| Playtest heatmap | CSV writer and summary; 0 samples | Live blocked |
+| High ground and fall risk | Static table; live top check open | Design done |
+
+The measured tools are read-only and need RapidHub. The six hub pieces are
+still the only extra actors. The 50 court cover pieces stay descoped. Full
+record: [`level-next-layer.md`](level-next-layer.md).
+
+## 9. Do not claim
 
 - No live sign view and no spawn-release view. Court 01 and court 02 1080p lighting, courts 03–10 800x450 lighting and the hub HUD were viewed. The per-court point tint is not isolated in live views. See [`live-lighting-review.md`](live-lighting-review.md).
 - No two-human duel, season or career persistence, or 32-player performance.

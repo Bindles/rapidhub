@@ -36,6 +36,8 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 | B-10 Screenshot spots | **DONE (plan)** | [`screenshot-spots.md`](screenshot-spots.md) has 10 court A/B spots, four hub shots and a 20 s trailer plan. Court 01 A, court 02 A and the hub warmup HUD are captured at 1920x1080; the other spots are unshot. | Use the spots in a live session; portal shots 3–5 need two humans. |
 | A-11 / C-01 1080p HUD | **PARTIAL** | 1920x1080 hub warmup HUD and court views; title, score, record, season, career, board and rank readable, no crosshair overlap. Course and duel/result states not viewed. | Review a course line, duel and result with a second client. |
 | B-03a Court 01 review | **DONE** | Spawn-A and spawn-B editor renders reviewed with both diagonal arches; cover and spawn line read. Live release remains B-09. | None. |
+| B-04a Court cover pass (50 pieces) | **DESCOPED** | Six hub pieces applied and checked separately. 50 court pieces: 14 court applies rolled back; 0 of 50 court pieces saved; the base 270 court props are unchanged. | The base level is final. The court plan is kept for a future human placement or reduced court pass; it is not a release gate. |
+| B-04b Hub cover mini-pass | **DONE** | Six pieces saved 11 December 2026; hub check 6/6, 0 overlaps; all 12 mesh components at 9000; renders viewed. | Extra level design; not a release gate. |
 | B-02 Enclosure | **DONE** | Walls are 900 uu (9 m) tall, Z 1000–1900. A trace at Z 1300 and Z 1600 hit a wall between every pair of courts and from every court to the hub; every spawn line is blocked at eye height by the base centre cover. | No live shot test yet; check both spawns in a live session. |
 | F-04 Static images | **DONE** | All five viewed on white and black. The transparent logo now has a dark outline and is readable on both. | Use the files in the matching portal slots. |
 | F-06 / F-07 Portal fields | **PARTIAL** | Field pack, content declarations, IARC rating path and aligned store copy are ready; portal entry, name check and rating label are external. | Paste after the claim gates pass; verify the live rating label. |
@@ -47,11 +49,12 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 - [x] Docs truth — shipping spec, release kit and portal pack updated to the current art evidence.
 - [x] Screenshot spots — one camera spot per court.
 - [x] HUD code review — dark backing, text cues and non-modal input confirmed; 1080p warmup HUD viewed. Course and duel/result views remain open.
-- [x] Static image review — all five on white and black; the logo has a dark outline, so all five are ready as art. The **32 PLAYERS** badge is gated by SP-11.
+- [x] Static image review — all five on white and black; the logo has a dark outline, so all five are ready as art. The two art-and-logo files are badge-free after the 11 Dec 2026 regeneration.
 - [x] Live lighting — 10 lights placed; courts 01/02 were seen live at 1920×1080 and courts 03–10 at 800×450 on 10 Dec. Time of Day fixed to 10:00 PM; courts 03 and 10 checked again at night, readable and no dark spawn. Both 07 requests resolved to the centre with no separate B court view; the point tint is not isolated. See [`live-lighting-review.md`](live-lighting-review.md).
 - [x] Live 1080p HUD — 1920x1080 hub warmup HUD and court views captured; course and duel/result states remain open.
 - [x] Portal copy alignment — release kit copy and feature bullets match the gated portal pack, including the cap and warmup-reserve rows; no competitor name or "clone".
 - [ ] 24/8 fallback — plan documented, not applied. `MaxActiveArenas` is `@editable`; set it to 8 and island max players to 24 if the 32/10 run misses; no code rewrite.
+- [x] Cover pass split — six hub pieces are applied and checked; the 50 court pieces are descoped after 14 rolled-back court applies. 0 of 50 court pieces saved; the base 270 court props are final. The court plan is kept for a future human pass. See [`cover-variety-pass.md`](cover-variety-pass.md).
 - [x] Name web check — no public use of "Endless 1v1 ZB" found on 11 Dec 2026; Creator Portal check still external.
 
 ## 4. Do not claim
@@ -59,9 +62,10 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 - No two-human duel is verified.
 - No season or career persistence is verified.
 - No 32-player scale or uptime is measured.
-- No **32 PLAYERS** badge is cleared; it is gated by SP-11.
+- No **32 PLAYERS** claim is cleared; the badge was removed from the five images on 11 Dec 2026 and remains gated by SP-11.
 - No backend is hosted; there is no public URL.
 - No six-shot set or trailer exists; three live 1920x1080 captures are available (court 01, court 02, hub HUD).
 - No live sign review is complete. Court 01 and court 02 and courts 03–10 live lighting views exist; a live sign view and spawn release are open; all 10 sign faces were viewed in editor renders. Spawn-A and spawn-B editor renders are not a live review.
 - No human art review or full live lighting sign-off exists; court 01 and court 02 lighting were viewed.
+- Six hub cover pieces are in the live map and checked. The 50 court cover pieces are descoped after 14 rolled-back court applies; the base 270 court props are final.
 - No global named board or automatic island-to-backend push exists.

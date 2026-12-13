@@ -338,6 +338,15 @@ if (!fs.existsSync(versePath)) {
   } else {
     pass("Result-beat eliminations cannot clear the pending result");
   }
+
+  const mapVersePath = path.join(root, "map", "Content", "RapidHub.verse");
+  if (!fs.existsSync(mapVersePath)) {
+    fail("map/Content/RapidHub.verse is missing");
+  } else if (!fs.readFileSync(mapVersePath).equals(fs.readFileSync(versePath))) {
+    fail("verse/RapidHub.verse and map/Content/RapidHub.verse differ");
+  } else {
+    pass("Verse working and UEFN copies are identical");
+  }
 }
 
 // ---------------------------------------------------------------------------

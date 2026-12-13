@@ -3,15 +3,16 @@
 // detail prop in courts 01-10. The UEFN editor must be open with MCP at
 // 127.0.0.1:8000.
 const courts = [
-  ['02', 'RH_Court_02_(Block|Dumpster|Trash|Bench|AC|Antenna|Sign_|Window)'],
-  ['03', 'RH_Court_03_(Container|Barrel|Crate)'],
-  ['04', 'RH_Court_04_(Pond|Snow|Pine)'],
-  ['05', 'RH_Court_05_(Ruin|Skeleton|DeadTree|Sand|Tumbleweed)'],
-  ['06', 'RH_Court_06_Jungle_'],
-  ['07', 'RH_Court_07_Bunker_'],
-  ['08', 'RH_Court_08_Foundry'],
-  ['09', 'RH_Court_09_Roof_'],
-  ['10', 'RH_Court_10_Pit'],
+  ['01', 'RH_Court_01_(Landmark|Cover|Signature|Accent)'],
+  ['02', 'RH_Court_02_(Block|Dumpster|Trash|Bench|AC|Antenna|Sign_|Window|Cover|Signature|Accent)'],
+  ['03', 'RH_Court_03_(Container|Barrel|Crate|Cover|Signature|Accent)'],
+  ['04', 'RH_Court_04_(Pond|Snow|Pine|Cover|Signature|Accent)'],
+  ['05', 'RH_Court_05_(Ruin|Skeleton|DeadTree|Sand|Tumbleweed|Cover|Signature|Accent)'],
+  ['06', 'RH_Court_06_(Jungle_|Cover|Signature|Accent)'],
+  ['07', 'RH_Court_07_(Bunker_|Cover|Signature|Accent)'],
+  ['08', 'RH_Court_08_(Foundry|Cover|Signature|Accent)'],
+  ['09', 'RH_Court_09_(Roof_|Cover|Signature|Accent)'],
+  ['10', 'RH_Court_10_(Pit|Cover|Signature|Accent)'],
 ];
 
 let failed = 0;
@@ -51,4 +52,4 @@ if (failed) {
   console.error(`\n${failed} live bound check(s) failed.`);
   process.exit(1);
 }
-console.log('\nPASS: all 9 theme courts (02-10) and all detail props in courts 01-10 passed the live bounds check.');
+console.log('\nPASS: all 10 theme/cover sets (01-10) and all detail props in courts 01-10 passed the live bounds check.');

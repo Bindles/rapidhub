@@ -66,6 +66,10 @@ const padGap = (b, pad) => Math.round(Math.hypot(
   Math.max(pad.min[0] - b.max[0], b.min[0] - pad.max[0], 0),
   Math.max(pad.min[1] - b.max[1], b.min[1] - pad.max[1], 0)));
 
+const padDistance = (b, pad) => Math.round(Math.hypot(
+  (b.min[0] + b.max[0] - pad.min[0] - pad.max[0]) / 2,
+  (b.min[1] + b.max[1] - pad.min[1] - pad.max[1]) / 2));
+
 const lineGap = (b) => {
   const cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2;
   const dx = bC[0] - aC[0], dy = bC[1] - aC[1];
@@ -95,6 +99,11 @@ for (const a of added) {
   const size = [r(b.max[0] - b.min[0]), r(b.max[1] - b.min[1]), r(b.max[2] - b.min[2])];
   const gA = padGap(b, padA), gB = padGap(b, padB), lg = lineGap(b), tall = size[2] > 150;
   console.log(`${a.label} | ${r(b.min[0])},${r(b.min[1])},${r(b.min[2])} | ${size.join('x')} | ${gA} | ${gB} | ${lg}`);
+  if (/Signature/i.test(a.label)) {
+    const dA = padDistance(b, padA), dB = padDistance(b, padB);
+    console.log(`  signature pad-centre distance: A ${dA} / B ${dB}`);
+    if (Math.abs(dA - dB) > 100) fails.push(`${a.label}: signature is biased (A ${dA} / B ${dB}); mirror it or move it to the spawn bisector`);
+  }
   const inside = b.min[0] >= interior.min[0] && b.max[0] <= interior.max[0]
     && b.min[1] >= interior.min[1] && b.max[1] <= interior.max[1];
   if (!inside) fails.push(`${a.label}: outside interior`);

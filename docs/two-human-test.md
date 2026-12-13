@@ -10,8 +10,10 @@ readability, season persistence or 32-player scale.
 **Use a published code, not the local play-in.** A local UEFN `Launch Session`
 play-in cannot be joined from PC2. Publish an unlisted or private test version
 and enter its code on both PCs. For a private version, add PC2 to the team or
-playtest group first. Keep `WarmupReserveFrom` at **8**; do not lower it for
-this test.
+playtest group first. For a normal island code that works with a party invite,
+publish an **Unlisted** release; see [`publish-unlisted.md`](publish-unlisted.md).
+It still goes through moderation. Keep `WarmupReserveFrom` at **8**; do not
+lower it for this test.
 
 ## 1. What you need
 
