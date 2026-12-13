@@ -87,7 +87,7 @@ or reduced pass.
 | Spawn views | Spawn-A and spawn-B editor renders were viewed for all 10. No live countdown-release check exists. |
 | Enclosure | Walls are 900 uu (9 m) tall, from Z 1000 to Z 1900. A collision trace on 10 Dec hit a wall from every court to every other court and to the hub at Z 1300 and Z 1600. Every spawn line is blocked at eye height by the base centre cover. No live bullet-path test exists. |
 | Hub | 32 lobby pads, 1 board and 4 targets are present. The hub HUD was viewed; editor renders show the Duel Board and one target; live board use and range practice are open. |
-| Performance | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the current level includes the detail and polish layers and the 10:00 PM time setting. 270 court props (223 theme, 47 base natural) cull at 9000 uu. 87 small props (<= 200 uu) drop dynamic indirect light; 86 of them drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 63 detail-layer props (53 court, 10 hub) have 9000 uu draw distance, no shadows and no dynamic indirect light. 32-player frame time is not measured. Five stored 100 uu probes: the four island spots have at most 18 of 30,074 frames over 16.67 ms; the 26.4% sample is a lobby probe at Z 50-150, not island play. See [`level-optimization.md`](level-optimization.md). |
+| Performance | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the current level includes the detail and polish layers and the 10:00 PM time setting. 270 court props (223 theme, 47 base natural) cull at 9000 uu. 87 small props (<= 200 uu) drop dynamic indirect light; 86 of them drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 63 detail-layer props (53 court, 10 hub) have 9000 uu draw distance, no shadows and no dynamic indirect light. A separate 14-actor exterior skyline layer (10 court, 4 hub) is saved outside the floors at 9000 uu; its cook and memory are not measured. 32-player frame time is not measured. Five stored 100 uu probes: the four island spots have at most 18 of 30,074 frames over 16.67 ms; the 26.4% sample is a lobby probe at Z 50-150, not island play. See [`level-optimization.md`](level-optimization.md). |
 
 ## 5. Task list
 
@@ -139,7 +139,7 @@ lane so two lanes cannot add or move props at the same time.
 
 ## 7. Evidence
 
-- `bun run check`: **43 tests pass, 308 expectations**. This covers static docs
+- `bun run check`: **71 tests pass, 451 expectations**. This covers static docs
   and the companion server, not the live level.
 - `bun run court-check-all`: **9/9 courts 02–10 pass** the live bounds check.
   Court 04 reports five 5 uu ground-plane overlaps from the pond plane. Its

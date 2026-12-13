@@ -3,8 +3,8 @@
 Status: **DESIGN CLOSED, 13 December 2026.** Ten level-design ideas are
 implemented as design pages, checked maps and read-only tools. **Six are design
 complete** and **four need live data**; the four now sit in the release gate
-track. **0 live gates are claimed.** The design is frozen; the final decisions
-are in [`level-final.md`](level-final.md).
+track. **0 live gates are claimed.** The design is frozen; the six final
+decisions are in [`level-final.md`](level-final.md).
 
 The base level is unchanged: **20/20 static**, nine release gates, one descoped
 court-cover pass. No actor was added, moved or removed for this layer. The six
@@ -244,15 +244,17 @@ is not a walkable-surface test.
 | [`../tools/playtest-heatmap.js`](../tools/playtest-heatmap.js) | CSV to SVG and summary |
 | [`../tools/level-maps.js`](../tools/level-maps.js) | Atlas and hub map writer |
 | [`../tools/level-design-check.js`](../tools/level-design-check.js) | JSON checks and all self-tests |
+| [`../tools/level-final-check.js`](../tools/level-final-check.js) | Six decisions and key counts across the docs and site |
 | [`night-cover-scorecard.csv`](night-cover-scorecard.csv) | Blank 10-court scorecard template |
 
 The site section is on [`../site/level-board.html`](../site/level-board.html)
-under **The next design layer**.
+under **Design layer, delivered and closed**.
 
 ## Commands that pass now
 
 ```bash
 bun tools/level-design-check.js
+bun tools/level-final-check.js
 bun tools/level-maps.js --check
 bun tools/night-cover-check.js --tints
 bun tools/night-cover-check.js --self-test
@@ -263,7 +265,9 @@ bun tools/court01-cleanup.js --self-test
 
 `bun tools/level-design-check.js` validates the four shared JSON files and runs
 the court-audit, free-space-probe, court 01 cleanup, night scorecard and heatmap
-self-tests, plus the map check. `bun run check` now includes it.
+self-tests, plus the map check. `bun tools/level-final-check.js` compares the
+six decisions and the final counts in [`level-final.md`](level-final.md) with
+the site copy and the board pages. `bun run check` includes both.
 
 ## Commands that need RapidHub
 

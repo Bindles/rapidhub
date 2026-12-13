@@ -15,7 +15,7 @@
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { relativeLuminance, chroma } from './level-geometry.js';
+import { NIGHT_RULE, nightRead } from './level-geometry.js';
 
 const HERE = import.meta.dir;
 const TINTS_PATH = join(HERE, 'night-tints.json');
@@ -95,9 +95,7 @@ function printTints() {
   let reviews = 0;
   for (const court of data.courts) {
     const rgb = court.tint.map(Number);
-    const y = relativeLuminance(rgb);
-    const c = chroma(rgb);
-    const ok = y >= 0.7 && c <= 0.45;
+    const { y, chroma: c, pass: ok } = nightRead(rgb);
     if (!ok) reviews += 1;
     const name = COURT_NAMES.find(([id]) => id === court.id)?.[1] ?? court.name;
     console.log(
@@ -108,7 +106,7 @@ function printTints() {
   }
   console.log(
     `\n${data.courts.length} tints: ${data.courts.length - reviews} PASS, ${reviews} REVIEW`
-    + ' (rule: luminance >= 0.70, chroma <= 0.45).',
+    + ` (rule: luminance >= ${NIGHT_RULE.minLuminance.toFixed(2)}, chroma <= ${NIGHT_RULE.maxChroma.toFixed(2)}).`,
   );
   console.log(
     'Model only: a linearized sRGB tint is not a screenshot. PASS means the tint is not near-black or over-saturated; it does not prove cover, floor or sign readability.',

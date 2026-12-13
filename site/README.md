@@ -13,7 +13,7 @@ framework, external fonts or client-side JavaScript.
 - [`blog/ten-courts.html`](blog/ten-courts.html) — the hub, the ten courts and the memory budget.
 - [`blog/two-human-gate.html`](blog/two-human-gate.html) — the PC2 limitation and the next test.
 - [`level-final.html`](level-final.html) — final static level record: counts, six decisions, change freeze and the open gates.
-- [`level-board.html`](level-board.html) — level-design kanban: 20/20 required build done and frozen, 9 open release gates and 1 descoped pass.
+- [`level-board.html`](level-board.html) — level-design kanban: 20/20 required build done and frozen, 9 open release gates and 1 descoped pass, plus a filterable ten-court atlas with design notes.
 - [`logic-board.html`](logic-board.html) — logic and features kanban: gameplay loop, records, HUD, backend and the live gates.
 
 ## Preview

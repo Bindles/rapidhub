@@ -100,6 +100,19 @@ export function chroma(rgb) {
   return Math.max(...c.slice(0, 3)) - Math.min(...c.slice(0, 3));
 }
 
+// One rule for the saved-tint model. It is not a live night read.
+export const NIGHT_RULE = { minLuminance: 0.70, maxChroma: 0.45 };
+
+export function nightRead(rgb) {
+  const y = relativeLuminance(rgb);
+  const c = chroma(rgb);
+  return {
+    y,
+    chroma: c,
+    pass: y >= NIGHT_RULE.minLuminance && c <= NIGHT_RULE.maxChroma,
+  };
+}
+
 // 2D slab test. Z is ignored: this answers "does the line cross the footprint".
 function segmentHitsBox2D(a, b, box, pad) {
   const minX = box.min.x - pad;

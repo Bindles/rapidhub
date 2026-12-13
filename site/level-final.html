@@ -38,7 +38,7 @@
       <div class="wrap">
         <p class="eyebrow">Level design · Final static</p>
         <h1>The level design is final.</h1>
-        <p class="lede">The ten courts, the hub, the 32 lobby spawns and the 270 base court props are frozen at 20/20 static. The nine release gates are separate and open.</p>
+        <p class="lede">The ten courts, the hub, the 32 lobby spawns and the 270 base court props are frozen at 20/20 static. A separate 14-piece exterior skyline layer (10 court, 4 hub) is saved outside every playable floor. The nine release gates are separate and open.</p>
         <div class="page-meta">
           <span>13 December 2026</span>
           <span>20/20 frozen</span>
@@ -51,7 +51,7 @@
     <article class="article">
       <a class="back-link" href="level-board.html">← Level board</a>
 
-      <p class="intro">The required static level work is complete and frozen. No actor was added, moved or removed for this record. The six decisions below close the design questions that were still open. The live checks remain open; this page does not claim one.</p>
+      <p class="intro">The required static level work is complete and frozen. No base actor was added, moved or removed for this record. A separate 14-piece exterior skyline layer is saved outside every playable floor; it is extra to the frozen base. The six decisions below close the design questions that were still open. The live checks remain open; this page does not claim one.</p>
 
       <h2 id="final">What is final</h2>
       <div class="court-table-wrap">
@@ -69,6 +69,7 @@
             <tr><th scope="row">Hub</th><td>6000 × 6000 uu</td><td>Floor top Z 1000; 500 uu boundary walls</td></tr>
             <tr><th scope="row">Lobby spawns</th><td>32</td><td>8 start pads + 24 overflow pads</td></tr>
             <tr><th scope="row">Hub cover</th><td>6 extra pieces</td><td>Four crates and two benches; outside the 270</td></tr>
+            <tr><th scope="row">Skyline layer</th><td>14 extra pieces</td><td>10 court + 4 hub; outside every floor; 620 RH actors</td></tr>
             <tr><th scope="row">Entrance signs</th><td>10 of 10</td><td>Text matches <code>ArenaNames</code>; editor faces viewed</td></tr>
             <tr><th scope="row">Court lights</th><td>10</td><td>One per court, Z 2800; Time of Day 10:00 PM</td></tr>
             <tr><th scope="row">Publish memory</th><td>34.3 MiB of 300 MiB</td><td>Result 44; static memory, not a cook</td></tr>
@@ -76,7 +77,7 @@
           </tbody>
         </table>
       </div>
-      <p>The six hub cover pieces are extra. They are outside the 20/20 build and the 34.3 MiB result. The 50-piece court cover pass is descoped.</p>
+      <p>The six hub cover pieces are extra. They are outside the 20/20 build and the 34.3 MiB result. The 14 skyline pieces are also extra; their labels, assets, positions, yaw and scale are in <code>tools/skyline-plan.json</code>. Revert with <code>bun tools/skyline-pass.js --remove</code>, then save the level. The 50-piece court cover pass is descoped.</p>
 
       <h2 id="decisions">Six final decisions</h2>
 

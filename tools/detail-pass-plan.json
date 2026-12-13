@@ -1,0 +1,510 @@
+{
+  "status": "Plan only. No actor is saved. The live probe ran on 2026-12-13 in RapidHub; every x/y below is the best free cell from --probe. Run --check, then --apply when RapidHub is open.",
+  "caps": {
+    "detail": 8,
+    "actors": 80
+  },
+  "courts": [
+    {
+      "court": "01",
+      "name": "Rapid Classic",
+      "currentDetail": 4,
+      "currentActors": 70,
+      "pieces": [
+        {
+          "label": "RH_Court_01_Detail_Crate_N",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04.PPID_CR_Legacy_Athena_Prop_Storage_Crate04",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_6e30e6a5.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_6e30e6a5",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_33c1b819.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_33c1b819"
+          ],
+          "x": -12350,
+          "y": 15700,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 2000,
+          "note": "North wall lane; live probe cell, paired with the south crate."
+        },
+        {
+          "label": "RH_Court_01_Detail_Crate_S",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_6e30e6a5.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_6e30e6a5",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8a74662b.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8a74662b",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f"
+          ],
+          "x": -13250,
+          "y": 11300,
+          "z": 1000,
+          "yaw": 180,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 2000,
+          "note": "South wall lane; live probe cell, paired with the north crate."
+        }
+      ]
+    },
+    {
+      "court": "02",
+      "name": "Tilted Block",
+      "currentDetail": 6,
+      "currentActors": 77,
+      "pieces": [
+        {
+          "label": "RH_Court_02_Detail_Crate_W",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_de59d426.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_de59d426",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_33c1b819.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_33c1b819"
+          ],
+          "x": -6750,
+          "y": 13500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 1200,
+          "note": "West street wall lane; live probe cell."
+        },
+        {
+          "label": "RH_Court_02_Detail_Crate_E",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_de59d426.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_de59d426",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8a74662b.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8a74662b"
+          ],
+          "x": -1450,
+          "y": 13500,
+          "z": 1000,
+          "yaw": 180,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 1200,
+          "note": "East street wall lane; live probe cell."
+        }
+      ]
+    },
+    {
+      "court": "03",
+      "name": "Container Yard",
+      "currentDetail": 6,
+      "currentActors": 44,
+      "pieces": [
+        {
+          "label": "RH_Court_03_Detail_Barrel_W",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37",
+          "alternates": [
+            "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_Storage_Barrel_02.PPID_CRP_TRV_Athena_Prop_Storage_Barrel_02",
+            "/CR_Legacy/Creative/Maps/Prefabs/Pirates/Large/PPIDs/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_eeb7ae76.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_eeb7ae76"
+          ],
+          "x": 1250,
+          "y": 13500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            90,
+            90
+          ],
+          "height": 110,
+          "search": 1200,
+          "note": "West wall centre; mirrored with the east barrel."
+        },
+        {
+          "label": "RH_Court_03_Detail_Barrel_E",
+          "asset": "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_Storage_Barrel_02.PPID_CRP_TRV_Athena_Prop_Storage_Barrel_02",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_01.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_01"
+          ],
+          "x": 7250,
+          "y": 13500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            90,
+            90
+          ],
+          "height": 110,
+          "search": 1200,
+          "note": "East wall centre; mirrored with the west barrel."
+        }
+      ]
+    },
+    {
+      "court": "04",
+      "name": "Frozen Pond",
+      "currentDetail": 5,
+      "currentActors": 42,
+      "pieces": [
+        {
+          "label": "RH_Court_04_Detail_Snow_W",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Winter_SnowPile_01_3c944927.PPID_CR_Legacy_Apollo_Winter_SnowPile_01_3c944927",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Winter_SnowPile_02_c0a503b6.PPID_CR_Legacy_Apollo_Winter_SnowPile_02_c0a503b6",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Winter_SnowPile.PPID_CR_Legacy_Athena_Prop_Winter_SnowPile"
+          ],
+          "x": 9750,
+          "y": 13500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            200,
+            200
+          ],
+          "height": 100,
+          "search": 1200,
+          "note": "West pond bank; mirrored with the east snow pile."
+        },
+        {
+          "label": "RH_Court_04_Detail_Snow_E",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Winter_SnowPile_02_c0a503b6.PPID_CR_Legacy_Apollo_Winter_SnowPile_02_c0a503b6",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Winter_SnowPile_01_3c944927.PPID_CR_Legacy_Apollo_Winter_SnowPile_01_3c944927",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Winter_SnowPile2.PPID_CR_Legacy_Athena_Prop_Winter_SnowPile2"
+          ],
+          "x": 15750,
+          "y": 13500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            200,
+            200
+          ],
+          "height": 100,
+          "search": 1200,
+          "note": "East pond bank; mirrored with the west snow pile."
+        }
+      ]
+    },
+    {
+      "court": "05",
+      "name": "Desert Ruins",
+      "currentDetail": 8,
+      "currentActors": 48,
+      "pieces": [],
+      "note": "At the 8-detail cap. No new actor. Keep the cap."
+    },
+    {
+      "court": "06",
+      "name": "Jungle Temple",
+      "currentDetail": 1,
+      "currentActors": 50,
+      "pieces": [
+        {
+          "label": "RH_Court_06_Detail_Plant_W",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Plant_Jungle_A.PPID_CR_Legacy_Athena_Prop_Plant_Jungle_A",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Plant_Jungle_B.PPID_CR_Legacy_Athena_Prop_Plant_Jungle_B"
+          ],
+          "x": -15750,
+          "y": -800,
+          "z": 1000,
+          "yaw": 90,
+          "scale": 1,
+          "footprint": [
+            150,
+            150
+          ],
+          "height": 250,
+          "search": 1200,
+          "note": "West grass wall lane; live probe cell."
+        },
+        {
+          "label": "RH_Court_06_Detail_Plant_E",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Plant_Jungle_B.PPID_CR_Legacy_Athena_Prop_Plant_Jungle_B",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Plant_Jungle_A.PPID_CR_Legacy_Athena_Prop_Plant_Jungle_A"
+          ],
+          "x": -10250,
+          "y": 900,
+          "z": 1000,
+          "yaw": 270,
+          "scale": 1,
+          "footprint": [
+            150,
+            150
+          ],
+          "height": 250,
+          "search": 1200,
+          "note": "East grass wall lane; live probe cell."
+        }
+      ]
+    },
+    {
+      "court": "07",
+      "name": "Bunker",
+      "currentDetail": 4,
+      "currentActors": 46,
+      "pieces": [
+        {
+          "label": "RH_Court_07_Detail_Crate_W",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8f66dcb6.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8f66dcb6",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b058300d.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b058300d",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b3bf3177.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b3bf3177"
+          ],
+          "x": -15550,
+          "y": 6500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 1200,
+          "note": "West cell-wall lane; live probe cell."
+        },
+        {
+          "label": "RH_Court_07_Detail_Crate_E",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b058300d.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b058300d",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b3bf3177.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b3bf3177",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c29ae8f0.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c29ae8f0"
+          ],
+          "x": -9950,
+          "y": 6500,
+          "z": 1000,
+          "yaw": 180,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 1200,
+          "note": "East cell-wall lane; live probe cell."
+        }
+      ]
+    },
+    {
+      "court": "08",
+      "name": "Foundry",
+      "currentDetail": 6,
+      "currentActors": 51,
+      "pieces": [
+        {
+          "label": "RH_Court_08_Detail_Barrel_W",
+          "asset": "/CR_Legacy/Creative/Maps/Prefabs/Pirates/Large/PPIDs/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_eeb7ae76.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_eeb7ae76",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37",
+            "/CRP_TRV/SetupAssets/PlaysetProps/PPID_CRP_TRV_Athena_Prop_Storage_Barrel_02.PPID_CRP_TRV_Athena_Prop_Storage_Barrel_02"
+          ],
+          "x": 9750,
+          "y": -6500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            90,
+            90
+          ],
+          "height": 110,
+          "search": 1200,
+          "note": "West shelf wall centre; mirrored with the east barrel."
+        },
+        {
+          "label": "RH_Court_08_Detail_Barrel_E",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_01.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_01",
+          "alternates": [
+            "/CR_Legacy/Creative/Maps/Prefabs/Pirates/Large/PPIDs/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_eeb7ae76.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_eeb7ae76",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37.PPID_CR_Legacy_Athena_Prop_Storage_Barrel_02_9a916a37"
+          ],
+          "x": 15750,
+          "y": -6500,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            90,
+            90
+          ],
+          "height": 110,
+          "search": 1200,
+          "note": "East shelf wall centre; mirrored with the west barrel."
+        }
+      ]
+    },
+    {
+      "court": "09",
+      "name": "Rooftops",
+      "currentDetail": 6,
+      "currentActors": 51,
+      "pieces": [
+        {
+          "label": "RH_Court_09_Detail_AC_W",
+          "asset": "/AlleyT_Comp/SetupAssets/Maps/PPIDs/PPID_AlleyT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6.PPID_AlleyT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6",
+          "alternates": [
+            "/BeachT_Comp/SetupAssets/Maps/PPIDs/PPID_BeachT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6.PPID_BeachT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6",
+            "/BeachT_Comp/SetupAssets/Maps/PPIDs/PPID_BeachT_Comp_Asteria_Industrial_HVAC_Unit_E_031ade99.PPID_BeachT_Comp_Asteria_Industrial_HVAC_Unit_E_031ade99"
+          ],
+          "x": 9750,
+          "y": -400,
+          "z": 1000,
+          "yaw": 180,
+          "scale": 1,
+          "footprint": [
+            200,
+            200
+          ],
+          "height": 150,
+          "search": 1200,
+          "note": "West roof-sign lane; live probe cell."
+        },
+        {
+          "label": "RH_Court_09_Detail_AC_E",
+          "asset": "/BeachT_Comp/SetupAssets/Maps/PPIDs/PPID_BeachT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6.PPID_BeachT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6",
+          "alternates": [
+            "/Burd_Comp/SetupAssets/Maps/PPIDs/PPID_Burd_Comp_Asteria_Industrial_HVAC_Unit_B_dbe288e1.PPID_Burd_Comp_Asteria_Industrial_HVAC_Unit_B_dbe288e1",
+            "/AlleyT_Comp/SetupAssets/Maps/PPIDs/PPID_AlleyT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6.PPID_AlleyT_Comp_Asteria_Industrial_HVAC_Unit_C_8599f5b6"
+          ],
+          "x": 15750,
+          "y": 0,
+          "z": 1000,
+          "yaw": 0,
+          "scale": 1,
+          "footprint": [
+            200,
+            200
+          ],
+          "height": 150,
+          "search": 1200,
+          "note": "East mast and AC lane; live probe cell."
+        }
+      ]
+    },
+    {
+      "court": "10",
+      "name": "The Pit",
+      "currentDetail": 7,
+      "currentActors": 51,
+      "pieces": [
+        {
+          "label": "RH_Court_10_Detail_Crate_E",
+          "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8a74662b.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8a74662b",
+          "alternates": [
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_33c1b819.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_33c1b819",
+            "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c94c7b7f"
+          ],
+          "x": 15550,
+          "y": 6500,
+          "z": 1000,
+          "yaw": 180,
+          "scale": 1,
+          "footprint": [
+            120,
+            120
+          ],
+          "height": 120,
+          "search": 1200,
+          "note": "East pit wall lane; live probe cell."
+        }
+      ]
+    }
+  ],
+  "hub": {
+    "currentDetail": 10,
+    "pieces": [
+      {
+        "label": "RH_Hub_Detail_Bench_E",
+        "asset": "/GGlacier_Comp/SetupAssets/Maps/PPIDs/PPID_GGlacier_Comp_BP_Outdoor_Bench_A_1a204687.PPID_GGlacier_Comp_BP_Outdoor_Bench_A_1a204687",
+        "alternates": [
+          "/Fencing_Comp/SetupAssets/Maps/PPIDs/PPID_Fencing_Comp_BP_Outdoor_Bench_A_1a204687.PPID_Fencing_Comp_BP_Outdoor_Bench_A_1a204687"
+        ],
+        "x": 1900,
+        "y": -200,
+        "z": 1000,
+        "yaw": 270,
+        "scale": 1,
+        "footprint": [
+          300,
+          104
+        ],
+        "height": 117,
+        "search": 800,
+        "note": "East hub seating, live probe cell."
+      },
+      {
+        "label": "RH_Hub_Detail_Bench_W2",
+        "asset": "/Fencing_Comp/SetupAssets/Maps/PPIDs/PPID_Fencing_Comp_BP_Outdoor_Bench_A_1a204687.PPID_Fencing_Comp_BP_Outdoor_Bench_A_1a204687",
+        "alternates": [
+          "/GGlacier_Comp/SetupAssets/Maps/PPIDs/PPID_GGlacier_Comp_BP_Outdoor_Bench_A_1a204687.PPID_GGlacier_Comp_BP_Outdoor_Bench_A_1a204687"
+        ],
+        "x": -1900,
+        "y": 200,
+        "z": 1000,
+        "yaw": 90,
+        "scale": 1,
+        "footprint": [
+          300,
+          104
+        ],
+        "height": 117,
+        "search": 800,
+        "note": "West hub seating, live probe cell."
+      },
+      {
+        "label": "RH_Hub_Detail_Crate_N",
+        "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b3bf3177.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b3bf3177",
+        "alternates": [
+          "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c29ae8f0.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c29ae8f0",
+          "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8f66dcb6.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8f66dcb6"
+        ],
+        "x": 0,
+        "y": 1900,
+        "z": 1000,
+        "yaw": 0,
+        "scale": 1,
+        "footprint": [
+          120,
+          120
+        ],
+        "height": 120,
+        "search": 800,
+        "note": "North hub supply crate, live probe cell."
+      },
+      {
+        "label": "RH_Hub_Detail_Crate_S",
+        "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c29ae8f0.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_c29ae8f0",
+        "alternates": [
+          "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8f66dcb6.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_8f66dcb6",
+          "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b058300d.PPID_CR_Legacy_Athena_Prop_Storage_Crate04_b058300d"
+        ],
+        "x": 0,
+        "y": -1900,
+        "z": 1000,
+        "yaw": 180,
+        "scale": 1,
+        "footprint": [
+          120,
+          120
+        ],
+        "height": 120,
+        "search": 800,
+        "note": "South hub supply crate, live probe cell."
+      }
+    ]
+  }
+}

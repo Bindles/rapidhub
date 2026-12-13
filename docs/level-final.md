@@ -2,9 +2,10 @@
 
 Status: **DESIGN FINAL (static), 13 December 2026.** The required level build is
 **20/20 static**. The ten courts, the hub, the 32 lobby spawns, the ten signs,
-the ten point lights and the 270 base court props are **frozen**. **No actor was
-added, moved or removed for this record.** The nine release gates are separate
-and **0/9**. Live checks remain open; this page does not claim one.
+the ten point lights and the 270 base court props are **frozen**. **No base actor was
+added, moved or removed for this record.** A separate 14-piece exterior skyline
+layer (10 court, 4 hub) is saved outside every playable floor; it is extra to the
+frozen base. The nine release gates are separate and **0/9**. Live checks remain open; this page does not claim one.
 
 This page closes the static design. It records the decisions for the open
 questions in [`level-next-layer.md`](level-next-layer.md) and sets the change
@@ -24,13 +25,17 @@ freeze. The gate list is in
 | Hub | **6000 × 6000 uu**, top Z 1000 | Floor and 500 uu boundary walls |
 | Lobby spawns | **32** | 8 start pads + 24 overflow pads |
 | Hub cover | **6 extra pieces** | Four crates and two benches; outside the 270 |
+| Skyline layer | **14 extra pieces** | 10 court + 4 hub; outside every floor; 620 RH actors |
 | Entrance signs | **10 of 10** | Text matches `ArenaNames`; editor faces viewed |
 | Court lights | **10** | One per court, Z 2800; Time of Day 10:00 PM |
 | Publish memory | **34.3 MiB of 300 MiB (11.4%)** | Result 44; static memory, not a cook |
 | Release gates | **0 of 9** | Live or human checks; not design work |
 
 The six hub cover pieces are extra. They are outside the 20/20 build and the
-34.3 MiB result. The 50-piece court cover pass is **descoped**.
+34.3 MiB result. The 14 skyline pieces are also extra; their labels, assets,
+positions, yaw and scale are in [`../tools/skyline-plan.json`](../tools/skyline-plan.json).
+Revert with `bun tools/skyline-pass.js --remove`, then save the level. The
+50-piece court cover pass is **descoped**.
 
 ## 2. Six final decisions
 
@@ -147,13 +152,14 @@ These passed on 13 December 2026:
 
 ```bash
 bun tools/level-design-check.js
+bun tools/level-final-check.js
 bun tools/level-maps.js --check
 bun run check
 ```
 
 `bun run check` runs the Verse static checks, the Polish HUD check, the uptime
-model, the level-design checks and the 43 companion server tests (308
-expectations). The local Markdown link check covers the `.md` links in this
+model, the level-design checks, the final-decisions check and the companion
+server test suite. The local Markdown link check covers the `.md` links in this
 record; the site page is served and checked separately.
 
 ## 6. Sources

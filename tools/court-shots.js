@@ -105,6 +105,29 @@ if (only === 'hub' || only === 'all') {
   }
 }
 
+if (only === 'hub-south' || only === 'all') {
+  const res = await call('SceneCaptureToolset.SceneCaptureToolset', 'Capture', {
+    world: { refPath: WORLD },
+    camera: {
+      location: { x: 0, y: 2400, z: 1200 },
+      rotation: { pitch: -5, yaw: 270, roll: 0 },
+      projectionMode: 'Perspective',
+      fOV: 90,
+    },
+    mode: 'FinalImage',
+    options: { width, height, screenPercentage: 1, visualizationSubMode: '' },
+  });
+  const image = (res.result?.content ?? []).find((c) => c.type === 'image');
+  if (!image?.data) {
+    console.error('hub south: no image');
+    process.exitCode = 1;
+  } else {
+    const bytes = Buffer.from(image.data, 'base64');
+    await Bun.write('.review/hub-south.png', bytes);
+    console.log(`hub south: .review/hub-south.png (${bytes.length} bytes)`);
+  }
+}
+
 if (only === 'hub-top' || only === 'all') {
   const res = await call('SceneCaptureToolset.SceneCaptureToolset', 'Capture', {
     world: { refPath: WORLD },

@@ -98,14 +98,17 @@ for (const court of plan.courts ?? []) {
 
 runSelfTest('court-audit.js');
 runSelfTest('free-space-probe.js');
+runSelfTest('detail-pass.js');
 runSelfTest('court01-cleanup.js');
 runSelfTest('night-cover-check.js');
 runSelfTest('playtest-heatmap.js');
 runTool('level-maps.js', ['--check']);
+runTool('level-atlas.js', ['--check']);
+runTool('detail-pass.js', ['--check']);
 
 if (fails.length) {
   console.error(`FAIL level-design-check (${fails.length})`);
   for (const line of fails) console.error(` - ${line}`);
   process.exit(1);
 }
-console.log('PASS level-design-check: 4 shared JSON files, court audit, free-space probe, court 01 cleanup, night scorecard, heatmap and maps');
+console.log('PASS level-design-check: 4 shared JSON files, court audit, free-space probe, detail pass, court 01 cleanup, night scorecard, heatmap, maps and court atlas');

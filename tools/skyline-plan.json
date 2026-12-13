@@ -1,0 +1,146 @@
+{
+  "status": "Extra skyline layer. Every piece sits outside the court and hub floors. It is not part of the 20/20 base build, the 270 court props, the 53 court detail props or the 530 court actors.",
+  "notes": "Large theme silhouettes read over the 900 uu court walls and the 500 uu hub walls. Base scale is 1; the scale column is applied to the whole actor. The four former water towers are now a frozen pine, a temple arch, a rooftop billboard and a fish-stick statue.",
+  "pieces": [
+    {
+      "label": "RH_Skyline_01_Windmill",
+      "area": "01",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_CP_Farm_Windmill_NoSpinning.PPID_CR_Legacy_CP_Farm_Windmill_NoSpinning",
+      "x": -11200,
+      "y": 17400,
+      "z": 1000,
+      "yaw": 0,
+      "scale": 3
+    },
+    {
+      "label": "RH_Skyline_02_FoodTruck",
+      "area": "02",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_NeoTilted_FoodTruck_SnowCone_d4f2d23e.PPID_CR_Legacy_NeoTilted_FoodTruck_SnowCone_d4f2d23e",
+      "x": -4250,
+      "y": 17800,
+      "z": 1400,
+      "yaw": 90,
+      "scale": 3.5
+    },
+    {
+      "label": "RH_Skyline_03_Crane",
+      "area": "03",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Coastal_Loading_Crane_01.PPID_CR_Legacy_Apollo_Coastal_Loading_Crane_01",
+      "x": 4250,
+      "y": 18200,
+      "z": 1000,
+      "yaw": 90,
+      "scale": 4
+    },
+    {
+      "label": "RH_Skyline_04_FrozenPine",
+      "area": "04",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Athena_LargePine_02.PPID_CR_Legacy_Athena_LargePine_02",
+      "x": 12750,
+      "y": 17700,
+      "z": 1000,
+      "yaw": 0,
+      "scale": 2
+    },
+    {
+      "label": "RH_Skyline_05_Statue",
+      "area": "05",
+      "asset": "/Squibbly_Comp/SetupAssets/Maps/PPIDs/PPID_Squibbly_Comp_Apollo_Atlantis_Statue_02_3a43e6bc.PPID_Squibbly_Comp_Apollo_Atlantis_Statue_02_3a43e6bc",
+      "x": -17400,
+      "y": -6500,
+      "z": 1000,
+      "yaw": 90,
+      "scale": 6
+    },
+    {
+      "label": "RH_Skyline_06_TempleArch",
+      "area": "06",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Coliseum_Arch_01_Half_508105f5.PPID_CR_Legacy_Coliseum_Arch_01_Half_508105f5",
+      "x": -7400,
+      "y": 2200,
+      "z": 1000,
+      "yaw": 180,
+      "scale": 6
+    },
+    {
+      "label": "RH_Skyline_07_Radar",
+      "area": "07",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_OilRig_Radar_02.PPID_CR_Legacy_Apollo_OilRig_Radar_02",
+      "x": -8000,
+      "y": 8000,
+      "z": 1300,
+      "yaw": 0,
+      "scale": 6
+    },
+    {
+      "label": "RH_Skyline_08_Turbine",
+      "area": "08",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_PowerPlant_Turbine_02.PPID_CR_Legacy_Apollo_PowerPlant_Turbine_02",
+      "x": 18000,
+      "y": -6500,
+      "z": 1100,
+      "yaw": 0,
+      "scale": 6
+    },
+    {
+      "label": "RH_Skyline_09_Billboard",
+      "area": "09",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_BP_Oak_Prop_Billboard_01.PPID_CR_Legacy_BP_Oak_Prop_Billboard_01",
+      "x": 17700,
+      "y": 0,
+      "z": 1000,
+      "yaw": 180,
+      "scale": 3
+    },
+    {
+      "label": "RH_Skyline_10_Monument",
+      "area": "10",
+      "asset": "/CCamp_Comp/SetupAssets/Maps/PPIDs/PPID_CCamp_Comp_Athena_Prop_Ranger_LodgeStatue_01_10ef4873.PPID_CCamp_Comp_Athena_Prop_Ranger_LodgeStatue_01_10ef4873",
+      "x": 17400,
+      "y": 6500,
+      "z": 1000,
+      "yaw": -90,
+      "scale": 6
+    },
+    {
+      "label": "RH_Hub_Skyline_Dragon",
+      "area": "hub",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_ChinaTown_Dragon_Balloon.PPID_CR_Legacy_ChinaTown_Dragon_Balloon",
+      "x": 5000,
+      "y": 5000,
+      "z": 1000,
+      "yaw": 180,
+      "scale": 4
+    },
+    {
+      "label": "RH_Hub_Skyline_Crane",
+      "area": "hub",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Coastal_Loading_Crane_01.PPID_CR_Legacy_Apollo_Coastal_Loading_Crane_01",
+      "x": -5200,
+      "y": 5200,
+      "z": 1000,
+      "yaw": 0,
+      "scale": 4
+    },
+    {
+      "label": "RH_Hub_Skyline_FishStick",
+      "area": "hub",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_Apollo_Coastal_FishStick_Statue_Tall_01.PPID_CR_Legacy_Apollo_Coastal_FishStick_Statue_Tall_01",
+      "x": 6500,
+      "y": -6500,
+      "z": 1300,
+      "yaw": 0,
+      "scale": 6
+    },
+    {
+      "label": "RH_Hub_Skyline_Windmill",
+      "area": "hub",
+      "asset": "/CR_Legacy/Playsets/PlaysetProps/PPID_CR_Legacy_CP_Farm_Windmill_NoSpinning.PPID_CR_Legacy_CP_Farm_Windmill_NoSpinning",
+      "x": -4800,
+      "y": -4800,
+      "z": 1000,
+      "yaw": 0,
+      "scale": 3
+    }
+  ]
+}

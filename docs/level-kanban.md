@@ -4,7 +4,7 @@ Status: **DESIGN FINAL (static), 13 December 2026.** The 20 required
 level-design cards are **Done static** and frozen. **0 required cards are
 open.** The 9 release gates are a separate track and are **0/9**. The optional
 56-piece cover pass is split: **6 hub pieces are applied and checked**; the
-**50 court pieces are Descoped**. The final decisions are in
+**50 court pieces are Descoped**. The six final decisions are in
 [`level-final.md`](level-final.md).
 
 The board has **30 cards**: **20 Done**, **9 Release gates** and **1 Descoped**.
@@ -44,8 +44,9 @@ The required level-design build is complete:
   courts at 1080p/800x450.
 - Memory read: **34.3 MiB of 300 MiB (11.4%)**.
 
-The base **270 court props** are final. Six extra hub cover pieces are saved;
-the 50 court pieces are descoped.
+The base **270 court props** are final. Six extra hub cover pieces and 14
+exterior skyline landmarks (10 court, 4 hub) are saved; the 50 court pieces are
+descoped.
 
 ## 3. Release gates (9)
 
@@ -125,7 +126,7 @@ gate, not a build card.
 
 ## 7. Evidence and limits
 
-- `bun run check`: **43 tests pass, 308 expectations**; every local Markdown
+- `bun run check`: **71 tests pass, 451 expectations**; every local Markdown
   link resolves.
 - `court-check-all`: **9/9 courts 02–10 pass**; court 04 reports five 5 uu
   ground-plane overlaps from the pond plane.

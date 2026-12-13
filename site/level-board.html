@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Level board — Endless 1v1 ZB</title>
-  <meta name="description" content="Final static level-design board for Endless 1v1 ZB: 20/20 required tasks frozen, 9 open release gates and 1 descoped cover pass. A status view, not new test evidence.">
+  <meta name="description" content="Final static level-design board for Endless 1v1 ZB: 20/20 required tasks frozen, 9 open release gates, 1 descoped cover pass and a ten-court atlas with design notes. A status view, not new test evidence.">
   <meta name="theme-color" content="#0a1019">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Level board — Endless 1v1 ZB">
@@ -279,6 +279,7 @@
                 <span class="board-count">1</span>
               </div>
               <p class="board-col-note">The 50 court pieces are not required. The base 270 court props are final; the six hub pieces are extra.</p>
+                  <p class="board-col-note">A separate 14-piece skyline layer is saved: one large landmark outside each court wall plus four at the hub corners. All 14 sit outside the playable floors; the 270/53/530 counts are unchanged.</p>
               <div class="board-cards">
                 <article class="kcard">
                   <div class="kcard-top"><span class="kid">L-17a / B-04a</span><span class="kstatus kstatus--review">Descoped</span></div>
@@ -298,140 +299,469 @@
         <section class="court-lanes" aria-labelledby="court-lanes-title">
           <div class="board-subhead">
             <div>
-              <p class="eyebrow">Court lanes</p>
-              <h2 id="court-lanes-title">Ten courts, all done static.</h2>
+              <p class="eyebrow">Court atlas</p>
+              <h2 id="court-lanes-title">Ten courts, ten reads.</h2>
             </div>
-            <p>Live actor totals follow the court dressing record. Human art review is a release gate, not a build card.</p>
+            <p>Each card holds the saved counts and the design read for one court. Open the notes for lanes, sightlines and fall risk. Filter by the checks that still matter.</p>
           </div>
 
-          <div class="court-table-wrap">
-            <table class="court-table">
-              <thead>
-                <tr>
-                  <th scope="col">Court</th>
-                  <th scope="col">Theme</th>
-                  <th scope="col">Actors</th>
-                  <th scope="col">Static</th>
-                  <th scope="col">Note</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">01</th><td>Rapid Classic</td><td>70</td><td class="ok">Done</td><td>Two matching arches; A/B renders viewed.</td></tr>
-                <tr><th scope="row">02</th><td>Tilted Block</td><td>77</td><td class="ok">Done</td><td>Street façades and six windows; 51-of-51 check.</td></tr>
-                <tr><th scope="row">03</th><td>Container Yard</td><td>44</td><td class="ok">Done</td><td>Stacked containers; bounds pass.</td></tr>
-                <tr><th scope="row">04</th><td>Frozen Pond</td><td>42</td><td class="ok">Done</td><td>5 uu pond plane is a ground-plane exception, not cover.</td></tr>
-                <tr><th scope="row">05</th><td>Desert Ruins</td><td>48</td><td class="ok">Done</td><td>Broken colonnade; bounds pass.</td></tr>
-                <tr><th scope="row">06</th><td>Jungle Temple</td><td>50</td><td class="ok">Done</td><td>Temple arch and columns; one flowerbed.</td></tr>
-                <tr><th scope="row">07</th><td>Bunker</td><td>46</td><td class="ok">Done</td><td>Cell-wall corridors; 46 live actors.</td></tr>
-                <tr><th scope="row">08</th><td>Foundry</td><td>51</td><td class="ok">Done</td><td>Shelves and wall pipe; 25-of-25 focused check.</td></tr>
-                <tr><th scope="row">09</th><td>Rooftops</td><td>51</td><td class="ok">Done</td><td>AC units and masts; 51 actors.</td></tr>
-                <tr><th scope="row">10</th><td>The Pit</td><td>51</td><td class="ok">Done</td><td>Arches and columns; 51 actors.</td></tr>
-              </tbody>
-            </table>
+          <!-- level-atlas:start -->
+        <div class="atlas-tools" role="group" aria-label="Filter the court atlas">
+          <input class="atlas-radio" type="radio" name="atlas-filter" id="atlas-all" checked>
+          <input class="atlas-radio" type="radio" name="atlas-filter" id="atlas-night">
+          <input class="atlas-radio" type="radio" name="atlas-filter" id="atlas-tight">
+          <input class="atlas-radio" type="radio" name="atlas-filter" id="atlas-high">
+          <div class="atlas-filters">
+            <label for="atlas-all">All <b>10</b></label>
+            <label for="atlas-night">Tint review <b>6</b></label>
+            <label for="atlas-tight">Tight budget <b>2</b></label>
+            <label for="atlas-high">High ground <b>4</b></label>
           </div>
-          <p class="court-caption">Counts are live court actor totals. They do not include the six extra hub cover pieces or the descoped 50 court cover pieces. The level spec uses the same totals.</p>
+          <div class="atlas-grid">
+          <article class="atlas-card" data-night="pass" data-tight="no" data-high="no">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">01</span>
+                <div>
+                  <h3>Rapid Classic</h3>
+                  <p class="atlas-theme">Classic arena</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--pass">Tint pass</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Rapid Classic: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Ramp Pinch</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>70 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>4 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>27</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--pass">Y 0.87 · tint pass</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Ramp Pinch.</strong> Two low ramps flank the centre box and the two arches close the far lane.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West wall lane, about 2.9k wide at the centre box · Centre box and ramp loop · East wall lane, about 2.9k wide at the centre box</p>
+                <p><strong>Sightline.</strong> The base centre box blocks the spawn line; one arch sits behind each spawn view.</p>
+                <p><strong>High ground.</strong> Two 200 uu ramps and the 320 uu centre box. No tall walkable top.</p>
+                <p><strong>Fall risk.</strong> Low. The ramps are 200 uu and no floor edge is open.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="review" data-tight="yes" data-high="no">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">02</span>
+                <div>
+                  <h3>Tilted Block</h3>
+                  <p class="atlas-theme">Tilted streets</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--review">Tint review</span>
+                <span class="atlas-badge atlas-badge--tight">Tight budget</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Tilted Block: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Street Crossfire</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>77 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>6 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>53</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--review">Y 0.66 · tint review</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Street Crossfire.</strong> Two three-storey street fronts and six windows frame a canyon around the centre box.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West street lane under the facade · Centre box between the two street fronts · East street lane under the facade</p>
+                <p><strong>Sightline.</strong> The base centre box blocks the spawn line; the facades cut both long wall lanes.</p>
+                <p><strong>High ground.</strong> The facades are thin 82 uu shells. Their tops are not walkable.</p>
+                <p><strong>Fall risk.</strong> Low. No walkable shell top and no floor edge.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="pass" data-tight="no" data-high="yes">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">03</span>
+                <div>
+                  <h3>Container Yard</h3>
+                  <p class="atlas-theme">Container yard</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--pass">Tint pass</span>
+                <span class="atlas-badge atlas-badge--high">High ground</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Container Yard: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Container S-Lane</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>44 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>6 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>20</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--pass">Y 0.77 · tint pass</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Container S-Lane.</strong> Stacked far containers and two inner open containers make an S around the centre.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West wall lane behind the open containers · Centre box and the inner container pair · East lane through the stacked yard</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the inner containers break both diagonals.</p>
+                <p><strong>High ground.</strong> One-high containers are about 295 uu. The stacked pair reaches about 1590 uu (5.9 m).</p>
+                <p><strong>Fall risk.</strong> Moderate at the two-high stack. The top has no rail and a 5.9 m drop.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="review" data-tight="no" data-high="no">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">04</span>
+                <div>
+                  <h3>Frozen Pond</h3>
+                  <p class="atlas-theme">Frozen pond</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--review">Tint review</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Frozen Pond: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Pond Ridge</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>42 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>5 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>19</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--review">Y 0.65 · tint review</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Pond Ridge.</strong> A flat snow pond, four low snow ridges and two pines make a wide slide with hard far edges.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West pond bank and pine · Open flat pond over the centre box · East pond bank and pine</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the flat pond leaves the longest open flank lanes.</p>
+                <p><strong>High ground.</strong> The pond is flat. The snow ridges are low. The pines are 60 percent scale and not walkable.</p>
+                <p><strong>Fall risk.</strong> Low. The pond is flat and has no hole or open edge. The 5 uu pond plane is not cover.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="review" data-tight="yes" data-high="no">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">05</span>
+                <div>
+                  <h3>Desert Ruins</h3>
+                  <p class="atlas-theme">Desert ruins</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--review">Tint review</span>
+                <span class="atlas-badge atlas-badge--tight">Tight budget</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Desert Ruins: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Colonnade Gate</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>48 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>8 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>22</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--review">Y 0.64 · tint review</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Colonnade Gate.</strong> Broken columns and half arches make a gate on the north and east; the south-west stays open.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> Open south-west sand lane · Centre box under the broken colonnade · Colonnade lane between the arches</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the colonnade breaks the east diagonal.</p>
+                <p><strong>High ground.</strong> Column and arch tops are thin and not walkable. The sand mounds are 64 uu.</p>
+                <p><strong>Fall risk.</strong> Low. No walkable high top and no floor edge.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="pass" data-tight="no" data-high="no">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">06</span>
+                <div>
+                  <h3>Jungle Temple</h3>
+                  <p class="atlas-theme">Jungle temple</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--pass">Tint pass</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Jungle Temple: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Temple Post</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>50 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>1 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>29</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--pass">Y 0.86 · tint pass</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Temple Post.</strong> A temple arch and two columns on the east make a hard post inside the green.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West tree and grass lane · Centre box and temple post · East column and plant lane</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the east columns break the long diagonal.</p>
+                <p><strong>High ground.</strong> Arch and column tops are thin and not walkable. The base trees are tall but not climbable.</p>
+                <p><strong>Fall risk.</strong> Low. The court floor is flat and enclosed.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="review" data-tight="no" data-high="yes">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">07</span>
+                <div>
+                  <h3>Bunker</h3>
+                  <p class="atlas-theme">Bunker</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--review">Tint review</span>
+                <span class="atlas-badge atlas-badge--high">High ground</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Bunker: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Bunker Door Chain</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>46 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>4 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>22</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--review">Y 0.58 · tint review</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Bunker Door Chain.</strong> Two cell-wall runs with doorways and two open containers make a chain of short rooms.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West cell-wall corridor · Centre box and the doorway chain · East container lane</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; each cell wall cuts the side lane again.</p>
+                <p><strong>High ground.</strong> Container tops are about 295 uu. The cell walls are chokepoints, not walkable towers.</p>
+                <p><strong>Fall risk.</strong> Moderate-low. The container top is about 3 m with no rail.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="review" data-tight="no" data-high="yes">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">08</span>
+                <div>
+                  <h3>Foundry</h3>
+                  <p class="atlas-theme">Foundry</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--review">Tint review</span>
+                <span class="atlas-badge atlas-badge--high">High ground</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Foundry: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Shelf Line</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>51 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>6 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>27</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--review">Y 0.64 · tint review</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Shelf Line.</strong> Warehouse shelves and a central container make a production line with hard stops.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West shelf lane · Centre container and crate line · East shelf and wall-pipe lane</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the shelf pair cuts the far lane and the wall pipe marks spawn B.</p>
+                <p><strong>High ground.</strong> The shelves are tall; the container top is about 295 uu. The two catwalk plates are at floor level.</p>
+                <p><strong>Fall risk.</strong> Moderate-low at the container and shelf edges. No open floor hole.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="pass" data-tight="no" data-high="no">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">09</span>
+                <div>
+                  <h3>Rooftops</h3>
+                  <p class="atlas-theme">Rooftops</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--pass">Tint pass</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="Rooftops: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Roof Shuffle</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>51 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>6 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>25</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--pass">Y 0.70 · tint pass</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Roof Shuffle.</strong> AC units, two masts and roof signs break the deck into short shuffles around the centre.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West roof-sign lane · Centre box between the AC units · East mast and AC lane</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the AC units and mast break the north-south lane.</p>
+                <p><strong>High ground.</strong> AC units are low. The masts are about 1424 uu and thin, not walkable.</p>
+                <p><strong>Fall risk.</strong> Low. The roof deck is flat and enclosed.</p>
+              </div>
+            </details>
+          </article>
+          <article class="atlas-card" data-night="review" data-tight="no" data-high="yes">
+            <div class="atlas-card-top">
+              <div class="atlas-title">
+                <span class="atlas-id">10</span>
+                <div>
+                  <h3>The Pit</h3>
+                  <p class="atlas-theme">The Pit</p>
+                </div>
+              </div>
+              <div class="atlas-badges">
+                <span class="atlas-badge atlas-badge--review">Tint review</span>
+                <span class="atlas-badge atlas-badge--high">High ground</span>
+              </div>
+            </div>
+            <div class="atlas-card-main">
+              <svg class="atlas-map" viewBox="0 0 220 150" role="img" aria-label="The Pit: schematic with spawn A at the lower left, spawn B at the upper right and the centre cover.">
+                <rect class="atlas-map-floor" x="8" y="8" width="204" height="134" rx="8"></rect>
+                <rect class="atlas-map-cover" x="98" y="61" width="24" height="24" rx="3"></rect>
+                <line class="atlas-map-line" x1="48" y1="120" x2="172" y2="30"></line>
+                <circle class="atlas-map-spawn" cx="48" cy="120" r="5"></circle>
+                <circle class="atlas-map-spawn" cx="172" cy="30" r="5"></circle>
+                <text class="atlas-map-tag" x="38" y="137">A</text>
+                <text class="atlas-map-tag" x="181" y="33">B</text>
+                <text class="atlas-map-feature" x="110" y="141" text-anchor="middle">Pit Ring</text>
+              </svg>
+              <dl class="atlas-stats">
+                <div><dt>Actors</dt><dd>51 <span>/ 80</span></dd></div>
+                <div><dt>Detail</dt><dd>7 <span>/ 8</span></dd></div>
+                <div><dt>Theme props</dt><dd>26</dd></div>
+                <div><dt>Night tint</dt><dd class="atlas-night atlas-night--review">Y 0.66 · tint review</dd></div>
+              </dl>
+            </div>
+            <p class="atlas-feature"><strong>Pit Ring.</strong> Arches, columns and containers ring the centre; two stone blocks tighten the inner ring.</p>
+            <details class="atlas-details">
+              <summary>Design notes</summary>
+              <div class="atlas-notes">
+                <p><strong>Lanes.</strong> West pit-column lane · Centre box inside the ring · East arch and container lane</p>
+                <p><strong>Sightline.</strong> The centre box blocks the spawn line; the north arches and columns break the far ring.</p>
+                <p><strong>High ground.</strong> The container tops are about 295 uu. The arch and column tops are thin.</p>
+                <p><strong>Fall risk.</strong> Moderate-low at the container top. The floor is flat; The Pit is a theme, not a hole.</p>
+              </div>
+            </details>
+          </article>
+          </div>
+        </div>
+        <p class="court-caption">The mini maps are schematics: floor, spawn line, centre cover and the fight feature, not measured plans. Counts are saved level totals. Theme props are the court theme set, not the 60-prop draw cap. <strong>Tight budget</strong> means 75 or more actors or 8 of 8 detail props. <strong>Tint review</strong> means the saved tint is below the model rule; it is not a dark-court finding. <strong>High ground</strong> marks a walkable top with moderate fall risk: court 03 is the 5.9 m container stack; 07, 08 and 10 are about 3 m. The live scorecard is blank.</p>
+<!-- level-atlas:end -->
         </section>
 
         <section class="next-layer" aria-labelledby="next-layer-title">
           <div class="board-subhead">
             <div>
               <p class="eyebrow">Design layer · Closed 13 December 2026</p>
-              <h2 id="next-layer-title">Ten ideas, delivered and closed.</h2>
+              <h2 id="next-layer-title">Design layer, delivered and closed.</h2>
             </div>
             <p>All ten are in the repo: court maps, cover budgets, a hub flow, a night scorecard, a court 01 cleanup plan and read-only probes. The static design is frozen; the four live-blocked ideas now sit in the release gate track. No live gate is claimed.</p>
           </div>
 
-          <div class="next-summary" aria-label="Design layer summary">
-            <span><b>10</b> ideas closed</span>
-            <span><b>6</b> final static</span>
-            <span><b>4</b> carried to gates</span>
-            <span><b>0</b> live claims</span>
-          </div>
-
-          <div class="next-table-wrap">
-            <table class="next-table">
-              <thead>
-                <tr>
-                  <th scope="col">#</th>
-                  <th scope="col">Idea</th>
-                  <th scope="col">What is in the repo</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">01</th>
-                  <td><a href="level-final.html#open">Two-human duel and route record</a></td>
-                  <td>Six-waypoint route sheet and heatmap schema</td>
-                  <td><span class="next-status next-status--live">Live blocked</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">02</th>
-                  <td><a href="level-final.html#subset">Free-space probe and 3-court subset</a></td>
-                  <td>Read-only probe, plan for courts 03, 08 and 10; no actor saved</td>
-                  <td><span class="next-status next-status--live">Live blocked</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">03</th>
-                  <td><a href="level-final.html#hub">Lane and sightline map</a></td>
-                  <td>Court atlas and per-court lane table</td>
-                  <td><span class="next-status next-status--done">Design done</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">04</th>
-                  <td><a href="level-final.html#caps">Cover budget</a></td>
-                  <td>60 prop / 8 detail / 80 actor caps; all 10 pass</td>
-                  <td><span class="next-status next-status--done">Design done</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">05</th>
-                  <td><a href="level-final.html#hub">One fight feature per court</a></td>
-                  <td>Ten features mapped to existing geometry</td>
-                  <td><span class="next-status next-status--done">Design done</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">06</th>
-                  <td><a href="level-final.html#hub">Hub first minute</a></td>
-                  <td>Five-beat flow and distance model</td>
-                  <td><span class="next-status next-status--done">Design done</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">07</th>
-                  <td><a href="level-final.html#night">Night cover readability</a></td>
-                  <td>Tint model 4 pass / 6 review; scorecard blank</td>
-                  <td><span class="next-status next-status--live">Live blocked</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">08</th>
-                  <td><a href="level-final.html#court01">Court 01 base clutter</a></td>
-                  <td>Four candidates reviewed; all kept</td>
-                  <td><span class="next-status next-status--done">Final static</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">09</th>
-                  <td><a href="level-final.html#open">Playtest heatmap</a></td>
-                  <td>CSV schema, SVG writer and summary metrics</td>
-                  <td><span class="next-status next-status--live">Live blocked</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">10</th>
-                  <td><a href="level-final.html#high">High ground and fall risk</a></td>
-                  <td>Static audit and live read-only check</td>
-                  <td><span class="next-status next-status--done">Design done</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="next-hint">On a small screen, scroll the table sideways to see the status.</p>
-          <p class="court-caption"><a href="level-final.html">Read the final record</a> for the decision, status and limits behind each row.</p>
+          <p class="court-caption"><a href="level-final.html">Read the final record</a> for the decisions, status and limits.</p>
 
           <div class="design-figures">
-            <figure class="design-figure">
-              <a href="assets/court-fight-map.svg" aria-label="Open the full court fight map">
-                <img src="assets/court-fight-map.svg" width="1600" height="1250" loading="lazy" alt="Top-down map of the ten Endless 1v1 ZB courts and the hub, with each court centre, spawn A and spawn B points, and one named fight feature per court.">
-              </a>
-              <figcaption class="design-caption">Saved court centres and spawns. Lane bands show design intent, not a measured trace. Open the map for the full size.</figcaption>
-            </figure>
             <figure class="design-figure design-figure--narrow">
               <a href="assets/hub-first-minute.svg" aria-label="Open the full hub first-minute map">
                 <img src="assets/hub-first-minute.svg" width="900" height="900" loading="lazy" alt="Top-down hub flow map with the central board, eight start pads, four crates, two benches and four target directions.">
@@ -450,7 +780,7 @@
             <li><strong>Read L-17.</strong> Run 32 clients and a full cook, or apply the 24/8 fallback.</li>
             <li><strong>Sign off L-18.</strong> Close after L-11, L-14/B-09 and L-17 pass. Freeze the evidence.</li>
           </ol>
-          <p class="court-caption"><strong>Design freeze:</strong> no static level change before a live gate fails or a human review asks for one. The final decisions are in <a href="level-final.html#freeze">the final record</a>. The 50-piece court cover pass stays descoped.</p>
+          <p class="court-caption"><strong>Design freeze:</strong> no static level change before a live gate fails or a human review asks for one. The six final decisions are in <a href="level-final.html#freeze">the final record</a>. The 50-piece court cover pass stays descoped.</p>
         </section>
 
         <p class="board-footnote">This board is a status view, not new test evidence. The required level-design build is 20/20 static and frozen. It does not claim a two-human duel, a 32-player run, a full cook, a human art review, a live sign view or a completed court-cover pass. Six hub cover pieces are saved and checked; the 50 court cover pieces are descoped. The design layer is closed and moves no actor. The release gates in the middle column are still separate and open. Source: the level spec, the final record and the spec task board.</p>

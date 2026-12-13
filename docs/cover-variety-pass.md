@@ -182,6 +182,7 @@ illustration, not a screenshot of the new cover.
 ## 7. Status and limits
 
 - **Split: 6 hub pieces applied; 50 court pieces descoped.** The live map has the base 270 court props and six new hub props; the court plan is kept for a future human pass.
+- **Separate skyline layer: 14 pieces saved.** Ten court landmarks and four hub landmarks sit outside every playable floor at 9000 uu draw. This is not the 50-piece court pass; that plan remains descoped.
 - Fourteen court applies were rolled back. The new court props overlap the base tree/rock bounds (the giant `O2_Tree_*` canopies are the main collision), and several `FindAssets` paths do not reload after a rollback. **6 of 56 actors are saved; 0 of 50 court actors are saved.**
 - The base ten courts, spawns, signs, lighting and bounds are unchanged and remain Done static. The hub has six extra cover pieces. The 34.3 MiB memory result is the base build and does not include them.
 - `--inventory` checks the manifest's unique paths; `--verify --court hub` checks the live hub bounds and draw distance. Neither is a substitute for a human court placement pass or a live playtest.

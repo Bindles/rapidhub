@@ -62,12 +62,12 @@ centre cover or the spawn-to-spawn line. A follow-up moves the court 01 open pot
 to -14950,12300 and the court 06 flowerbed to -14950,-1250, in clear grass on
 the right of each spawn-A view.
 
-A 10 December hub polish adds `RH_Hub_Detail_Bench_W` at `(-700, 500, 1000)`,
-104 × 300 × 117, yaw 90, and `RH_Hub_Detail_Pot_S` at `(-300, -1200, 999)`,
-116 × 88 × 142. The bench clears the nearest pad by 1119 uu and the pot by
-881 uu; their nearest scene props are 470 and 228 uu. Both are low, in open
-floor, and keep the same 9000 uu, no-shadow and no-dynamic-indirect flags. The
-hub therefore has 10 detail props and the total is 63.
+A 10 December hub polish adds `RH_Hub_Detail_Bench_W` and
+`RH_Hub_Detail_Pot_S`. The bench is at `(-804, 350, 1000)`, 104 × 300 × 117,
+yaw 90; it reads 18000 draw distance in the 13 December check, not 9000. The
+pot is at `(-300, -1200, 999)`, 116 × 88 × 142. The hub therefore has 10
+detail props and the total is 63; the bench is the one detail prop outside the
+9000 set.
 
 | Court | Detail props | Detail mix | Final actors |
 |---|---:|---|---:|
@@ -88,8 +88,9 @@ hub therefore has 10 detail props and the total is 63.
   270-prop theme and natural label sets, so `level-cull` and `level-shadows`
   still cover exactly the old 270 props. The detail props keep the performance
   flags set at placement: `lDMaxDrawDistance = 9000`, cast shadow off and
-  dynamic indirect light off. The final detail cull set and read back 63 of 63 at
-  9000 after the render-review removals, the polish pass and the additions.
+  dynamic indirect light off. The final detail cull set and read back 62 of 63 at
+  9000 after the render-review removals, the polish pass and the additions; the
+  existing `RH_Hub_Detail_Bench_W` reads 18000.
 - `bun run detail-bounds` checks every detail prop in all 10 courts in one
   read-only pass: **53 of 53 pass** (01 4, 02 6, 03 6, 04 5, 05 8, 06 1, 07 4,
   08 6, 09 6, 10 7). It also fails if a court no longer has its final count.
@@ -98,7 +99,7 @@ hub therefore has 10 detail props and the total is 63.
   the second stage of `bun run court-check-all`, so the normal live check runs
   it. Separate per-court `court-check.js` detail runs report 0 cover overlaps
   and 0 strays; `detail-bounds` does not check overlaps. The hub has no
-  automated court check; its ten props clear the nearest pad by 238–1119 uu.
+  automated court check.
 - Spawn-A renders for all 10 courts, spawn-B renders for 01, 05, 07 and 09,
   and one hub view were viewed from 960×540 editor captures on 10 December,
   mostly at 1280×720; the final 01 and 06 A views were rechecked at 800×450. The 05, 07 and 09 B views were taken before the final flag moves;
@@ -423,6 +424,7 @@ Court 04 uses snow pines instead of the green base pines.
 
 ## Still open
 
+- A second detail pass plan is in [`detail-pass-2.md`](detail-pass-2.md). It is a plan only; no actor is saved.
 - All 10 courts have a theme pass and spawn-A and spawn-B editor renders. The renders use
   editor daylight. Live lighting was viewed for all 10 on 10 December at 800×450;
   a live sign view and a human art review are still open. All 10 sign faces were

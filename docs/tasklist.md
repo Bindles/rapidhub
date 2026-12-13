@@ -1,11 +1,11 @@
 # Endless 1v1 ZB - shipping tasklist and spec
 
-Status: **gameplay code compiles on 10 December and a solo session booted the 10 December build on 10 December: P1 spawned and queued, 100% UPTIME at 59 s, the warmup HUD was viewed at 1280x720, and Verse reported no errors. The map has 10 wired courts, all 10 have a theme pass, spawn-A and spawn-B editor renders and an entrance sign, and 4 training targets. Live lighting was viewed for all 10 courts on 10 December (01/02 at 1920x1080, 03–10 at 800x450); a 1080p hub warmup HUD and all 10 sign faces in editor renders were viewed. A live sign view and a human art review are open. A two-human duel, season/career persistence and 32-player scale are not verified. The companion backend tests pass; it is not hosted. The static level design is final at 20/20; the live gates are open. Do not publish yet.**
+Status: **gameplay code compiles on 10 December and a solo session booted the 10 December build on 10 December: P1 spawned and queued, 100% UPTIME at 59 s, the warmup HUD was viewed at 1280x720, and Verse reported no errors. The map has 10 wired courts, all 10 have a theme pass, spawn-A and spawn-B editor renders and an entrance sign, and 4 training targets. Live lighting was viewed for all 10 courts on 10 December (01/02 at 1920x1080, 03–10 at 800x450); a 1080p hub warmup HUD and all 10 sign faces in editor renders were viewed. A live sign view and a human art review are open. A two-human duel, season/career persistence and 32-player scale are not verified. The companion backend tests pass and it runs on a temporary HTTPS tunnel from the dev PC. The static level design is final at 20/20; the live gates are open. Do not publish yet.**
 
 This document is the working plan. [`shipping-spec.md`](shipping-spec.md) is the product contract. This file turns that contract into tasks, owners, dependencies and pass conditions. If the two disagree, `shipping-spec.md` wins. The level-design contract and per-court tasks are in [`level-spec.md`](level-spec.md).
 
 Last evidence update: 10 December 2026, live UEFN project at `C:\Project\uefn\fortnite\RapidHub`.
-Last doc pass: 13 December 2026. The static level design is final and frozen at 20/20; the six decisions and change freeze are in [`level-final.md`](level-final.md). The store copy, Creator Portal field pack and rating path are done; the 24/8 fallback plan is documented. The optional 56-piece cover pass is split: six hub pieces are applied and checked; the 50 court pieces are descoped after 14 rolled-back applies. The base 270 court props are final. The GitHub push is done on `main`; the two-human test, 32-player run and backend host are still blocked.
+Last doc pass: 13 December 2026. The static level design is final and frozen at 20/20; the six decisions and change freeze are in [`level-final.md`](level-final.md). The store copy, Creator Portal field pack and rating path are done; the 24/8 fallback plan is documented. The optional 56-piece cover pass is split: six hub pieces are applied and checked; the 50 court pieces are descoped after 14 rolled-back applies. The base 270 court props are final. A separate 14-piece exterior skyline layer (10 court, 4 hub) is saved outside every playable floor; it is extra to the frozen 20/20 base, and the 50-piece court cover pass remains descoped. The GitHub push is done on `main`; the two-human test, 32-player run and backend host are still blocked.
 
 ## 0. Status words used here
 
@@ -118,8 +118,8 @@ Status is for the shipping build, not the original.
 | Uptime | Target at 16/32 | — | 90%+ | **LIVE-UNVERIFIED** | Model says 93.5% at 32/10; not measured. |
 | Scale | 32-player performance | 2-player sessions | 32 players, 10 courses | **NOT TESTED** | No 32-client run. |
 | Scale | Backfill | — | Two fresh clients share one session | **NOT TESTED** | Needs two accounts. |
-| Backend | Companion API and database | Discord submissions | Season, career, 8 boards, verified cards, web upload, match history | **LIVE-VERIFIED (tests)** | Bun + SQLite; 43 tests pass; season/lifetime boards; screenshot upload and staff review; SVG cards; per-IP write and upload limits (IPv6 /64, proxy opt-in); player removal; smoke API/page run passes. Not hosted; no Discord bot. UEFN cannot push automatically. |
-| Backend | Discord roles and `/stats` | Yes | Web board; optional Discord bot | **EXTERNAL** | Needs a bot, hosting and moderation. |
+| Backend | Companion API and database | Discord submissions | Season, career, 8 boards, verified cards, web upload, match history | **LIVE-VERIFIED (tests)** | Bun + SQLite; 71 tests pass; season/lifetime boards; daily verified backup; screenshot upload and staff review; SVG cards; per-IP write and upload limits (IPv6 /64, proxy opt-in); player removal; smoke API/page run passes. Temporary HTTPS tunnel from the dev PC; no durable host. Optional Discord bot (payload tests). UEFN cannot push automatically. |
+| Backend | Discord roles and `/stats` | Yes | Optional Discord bot: `/stats`, `/leaderboard`, `/claim`, role on verify | **BUILT (payload tests)** | Off without a token. Needs a bot token, guild, role, hosting and moderation. No live run here. |
 | Content | 100 courses | Yes | 10 at launch | **NOT BUILT** | Roadmap after the ten are distinct. |
 | Content | Seasonal loot and LTMs | Yes | Fixed loadout | **NOT BUILT** | Later content layer. |
 | Content | Cosmetics | None | None | **NOT BUILT** | No in-game cosmetics in the original. |
@@ -160,7 +160,7 @@ Status is for the shipping build, not the original.
 | A-21 | Abort spawn recovery (review F4) | A-03 | `bind_timeout` and `entry_lost` verify the player is bound and queued | **LIVE-UNVERIFIED** |
 | A-22 | Result text timing (review F5) | A-04 | Win/lose text clears at the 0.2 s beat, not 0.5 s later | **LIVE-UNVERIFIED** |
 
-**A-11 evidence:** the live 1920x1080 hub warmup and court captures show the HUD in the top-left with the title, score, record, season, career, board and rank lines. It does not cover the crosshair. The warmup HUD has no course line; a course-line, duel-state and result-text review is still open.
+**A-11 evidence:** the live 1920x1080 hub warmup and court captures show the HUD in the top-left with the title, score, record, season, career, board and rank lines. It does not cover the crosshair. The warmup HUD has no course line; a course-line, duel-state and result-text review is still open. The course line has a two-human check in [`two-human-test.md` §3.1](two-human-test.md#31-hud-course-line-at-both-spawns); it is **not viewed**.
 
 **A-18 to A-22 evidence:** all five fixes are in `verse/RapidHub.verse`. The static check passes with 38 player-state fields, and `BuildAll` returns no diagnostics. F3 also removed the unused season-profile guard, so all eight boards need only the session state. F2 waits on either `Active` or `ResultClaimed`; a finish delayed past 5 s can still reach the reset, so that narrow case remains a risk. The 10 December rebuild booted at 14:57 UTC with P1 queued and no Verse errors. The leaver, fast-rejoin, abort and result-text behavior is not observed yet; these rows stay live-unverified until a two-human run.
 
@@ -212,7 +212,7 @@ Current map evidence:
 
 ### D. Companion backend
 
-This is the "database and backend" layer. It is outside the island. It cannot receive live results from Verse automatically. The build, tests, match-entry page, web upload, review queue and smoke run are complete; hosting and the Discord bot are open.
+This is the "database and backend" layer. It is outside the island. It cannot receive live results from Verse automatically. The build, tests, match-entry page, web upload, review queue, smoke run and optional bot payloads are complete; hosting is open and the bot needs a live token.
 
 | ID | Task | Depends | Acceptance | Status |
 |---|---|---|---|---|
@@ -220,7 +220,7 @@ This is the "database and backend" layer. It is outside the island. It cannot re
 | D-02 | Schema | D-01 | `seasons`, `players`, `matches`, `season_stats`, `career_stats`, `submissions`, `submission_images`; no display name required | **DONE** |
 | D-03 | Read API | D-02 | `GET /api/health`, `/api/seasons`, `/api/leaderboard`, `/api/players/:key`, `/api/players/:key/card.svg`, `/api/submissions/:id` | **DONE** |
 | D-04 | Result submission | D-02 | Public `POST /api/submissions` with screenshot; staff verify/reject; `POST /api/matches` with API key still validates 0-5, duplicate id, winner and draw | **DONE** |
-| D-05 | Eight boards | D-03 | Season and lifetime score, wins, eliminations, K/D, best streak, MVP, time played, fastest win | **DONE** |
+| D-05 | Eight boards | D-03 | Four stat families (score, wins, eliminations, win streak) in season and lifetime scopes; six names sourced, two follow the pattern; formula is ours | **DONE** |
 | D-06 | Web leaderboard | D-03 | Season / Lifetime switch, 8 tabs, responsive dark table, no login for viewing | **DONE** |
 | D-07 | Tests | D-03, D-04 | `bun test server` passes auth, validation, duplicate, leaderboard, card, upload and review cases | **DONE** |
 | D-08 | Hosting | D-07 | One cheap host, HTTPS, SQLite volume, health check, backups | **PARTIAL** | Dockerfile and the [`hosting.md`](hosting.md) runbook are ready; the image is not built here (no Docker) and there is no host or HTTPS yet. |
@@ -358,7 +358,7 @@ and 32-player runs, with settings, logs and pass criteria.
 5. **Spawn safety is not fully reviewed.** All 10 entrance signs exist and match the court names. Spawn-A and spawn-B editor renders were viewed, but no live sightline, spawn-pad or sign-face check was done by eye.
 6. **Party API is unproven in a live session.** The open fallback must be verified too.
 7. **The ten course names need a live visual confirmation.** All 10 have theme props and signs; the bounds checks pass and spawn-A and spawn-B editor renders were viewed. All 10 courts were viewed live; a live sign view and a human art review are not signed off by eye. All 10 sign faces were viewed in editor renders.
-8. **Companion backend is not hosted.** The tests, smoke run, `/submit` upload, `/admin` review queue and `/admin` match-entry page pass, but there is no public URL or HTTPS volume, and no Discord bot. The island alone cannot serve global named boards.
+8. **Companion backend has no durable host.** The tests pass, and the public URL serves `/api/health`, `/submit` and a verified SVG card with a daily database copy. It runs from the dev PC behind a Cloudflare tunnel, so there is no uptime promise; a Fly account is still needed. The `/admin` review queue and match entry pass. The optional bot is built and payload-tested; it is off without a token. The island alone cannot serve global named boards.
 9. **Global named board is blocked in Verse.** Decide: ship personal record + live rank, or add an external submission path. Do not fake a global board.
 10. **Screenshots and trailer are not produced.** Three live court/hub captures exist; the six-shot set and trailer need the remaining courts and a two-human session.
 11. **Creator Portal is not submitted.** Name, copy, tags, rating, code and media remain.
@@ -389,7 +389,7 @@ The build is done when all of these are true:
 3. Review the duel/result HUD and a course line at 1080p; check the eight boards. The warmup HUD was viewed at 1920x1080.
 4. Review all signs in a live session. All 10 courts were viewed; a live sign view and spawn release are open.
 5. Test the fast-rejoin, forfeit, abort and result-text fixes with two humans.
-6. Host the tested Bun + SQLite backend (the Dockerfile is ready) and add a Discord bot.
+6. Host the tested Bun + SQLite backend (the Dockerfile is ready), then set the bot variables and invite the optional Discord bot.
 7. Profile 32 players and prepare the 24/8 fallback.
 8. Test season and career persistence across a rejoin.
 9. Test the party notice in a live/private session, including the open fallback.
@@ -409,6 +409,7 @@ The build is done when all of these are true:
 | Static closure | `court-check-all`: 9/9 courts 02-10, including the six court 02 windows; `court-check-all` also runs `detail-bounds`: 53/53 in all 10 courts, with a count guard; per-court detail checks also pass in 01-10; `sign-check`: 10 signs, correct text/settings; `level-cull --verify`: 270/270 at 9000 for `lDMaxDrawDistance` and `cachedMaxDrawDistance`, with 223/223 theme propagation flags off; separate `detail-cull`: 61/61 at 9000 in the final state |
 | Live court check | `bun run court-check-all`: 9 of 9 courts (02-10) pass; court 04 reports 5 ground-plane overlaps (pond plane) |
 | HUD 1080p view | 1920x1080 hub warmup capture: title, score, record, season, career, board and rank render top-left; no crosshair overlap; no course line and no duel/result state |
+| HUD course line | **Not viewed.** See [`two-human-test.md` §3.1](two-human-test.md#31-hud-course-line-at-both-spawns) for the spawn A/B check. |
 | Live court captures | 1920x1080 court 01 and court 02 spawn-A views, plus 800x450 views for courts 03–10 (both request points; both 07 requests resolved to the centre with no separate B court view): readable cover and HUD; no dark spawn seen. |
 | Live hub HUD | 1920x1080 hub north-pad view with the warmup HUD; the board and training range are not reviewed in this frame. |
 | Training range | 4 target dummies: East, West, North and South |
@@ -420,7 +421,7 @@ The build is done when all of these are true:
 | Training targets | 4 actors: East, West, North and South |
 | Court point lights | 10 placed and saved: one per court centre, Z 2800, distinct theme tints, shadows off |
 | Static images | All five viewed on white and black; all five ready; logo has a dark outline |
-| Backend | `bun test server` 43 pass; smoke API, upload, review, card and page 200; not hosted |
+| Backend | `bun test server` 71 pass; smoke API, upload, review, card and page 200; optional bot payload tests; live on a temporary HTTPS tunnel |
 | Verse validation + cook | PASS after fixing the board read effect; session reached Running |
 | Two-human duel | **Not observed** |
 | Season persistence | **Not observed** |
