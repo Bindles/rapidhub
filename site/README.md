@@ -30,11 +30,14 @@ social card are PNGs. The original PNGs are in `../assets/` and `../captures/`.
 
 ## Deploy
 
-The workflow is [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It deploys `site/`
-to GitHub Pages on a push to `main`.
+The workflow is [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It is **manual**
+until GitHub Pages is enabled for this private repository. Run it from **Actions → Deploy site →
+Run workflow**.
 
 In the GitHub repository, open **Settings → Pages**, then set **Build and deployment → Source** to
 **GitHub Actions**. The workflow needs the `pages` and `id-token` permissions it already declares.
+A private repository needs a plan that includes Pages. Do not re-add the push trigger until the
+Pages source is set; otherwise every push records a failed deployment.
 
 The workflow rewrites the generic `https://github.com/` links in the HTML to the repository URL and
 the relative `og:image` paths to the Pages base URL before upload, so the deployed nav, footer and
