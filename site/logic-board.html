@@ -122,7 +122,7 @@
                     <span class="kstatus kstatus--ready">Ready</span>
                   </div>
                   <h3>Host the tested backend</h3>
-                  <p>The Bun + SQLite service passes <strong>43 tests, 308 expectations</strong>. It has 8 season/lifetime boards, verified cards, a public <code>/submit</code> upload and a staff review queue. The Dockerfile and hosting runbook are ready. There is no host, HTTPS URL, persistent volume or production API key.</p>
+                  <p>The Bun + SQLite service passes <strong>71 tests, 451 expectations</strong>. It has 8 season/lifetime boards, verified cards, a public <code>/submit</code> upload, a staff review queue and an optional Discord bot (<code>/stats</code>, <code>/leaderboard</code>, <code>/claim</code>, role grant). It runs now from the development PC behind a Cloudflare HTTPS tunnel, with a local SQLite file and a daily verified backup. A durable host (Fly config and volume) still needs an account.</p>
                   <p class="knext"><strong>Next:</strong> Pick one host, set <code>API_KEY</code>, mount a volume for <code>DATABASE_PATH</code>, and run the health check.</p>
                   <span class="klane">Backend lane</span>
                 </article>
@@ -266,7 +266,7 @@
                 <article class="kcard">
                   <div class="kcard-top"><span class="kid">Backend</span><span class="kstatus">Done</span></div>
                   <h3>Backend tests</h3>
-                  <p><code>bun test server</code>: 43 pass, 308 expectations. 8 season/lifetime boards, verified cards, upload and review. Not hosted.</p>
+                  <p><code>bun test server</code>: 71 pass, 451 expectations. 8 season/lifetime boards, verified cards, upload and review. Optional bot payload tests. Daily verified backup. Live on a temporary HTTPS tunnel from the dev PC.</p>
                 </article>
                 <article class="kcard">
                   <div class="kcard-top"><span class="kid">D-09</span><span class="kstatus">Done</span></div>
@@ -285,7 +285,7 @@
           <div class="board-subhead">
             <div>
               <p class="eyebrow">Not planned</p>
-              <h2 id="not-planned-title">Three items are outside this release.</h2>
+              <h2 id="not-planned-title">Two items are outside this release.</h2>
             </div>
             <p>These are product limits or later content, not forgotten cards.</p>
           </div>
@@ -304,11 +304,6 @@
                   <th scope="row">Global named leaderboard</th>
                   <td>Not planned</td>
                   <td>Verse cannot read display names, enumerate <code>weak_map</code> or make a supported public HTTP call. The honest product is a personal record, a live lobby rank and an external submission.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Discord bot</th>
-                  <td>Not planned</td>
-                  <td>It needs a bot, a host and moderation. The admin form is the current submission path.</td>
                 </tr>
                 <tr>
                   <th scope="row">100 courses</th>
