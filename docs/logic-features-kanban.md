@@ -7,7 +7,7 @@ It maps the gameplay-logic and companion-feature work in
 [`../site/logic-board.html`](../site/logic-board.html).
 
 The board has **17 cards**: 1 in progress, 1 ready, 2 in review, 5 blocked and
-8 done. Three items are **not planned** for this release.
+8 done. Two items are **not planned** for this release.
 
 ## 1. How to read this
 
@@ -32,7 +32,7 @@ player behaviour is not observed. Do not move it to Done on a build alone.
 
 | ID | Card | Evidence | Next |
 |---|---|---|---|
-| D-08 | **Host the tested backend** | The Bun + SQLite service passes **43 tests, 308 expectations**. It has 8 season/lifetime boards, verified web cards, a public `/submit` upload and a staff review queue. The Dockerfile and [`hosting.md`](hosting.md) runbook are ready. There is no host, HTTPS URL, persistent volume or production API key. | Pick one host, set `API_KEY`, mount a volume for `DATABASE_PATH`, and run the health check. See [`hosting.md`](hosting.md). |
+| D-08 | **Host the tested backend** | The Bun + SQLite service passes **71 tests, 451 expectations**. It has 8 season/lifetime boards, verified web cards, a public `/submit` upload, a staff review queue and an optional Discord bot. It runs on a temporary HTTPS tunnel from the dev PC with a local database and a daily backup. `server/fly.toml`, the deploy workflow and [`hosting.md`](hosting.md) are ready for a durable host, which still needs a Fly account. | Create the Fly app and volume, set `API_KEY`, `FLY_API_TOKEN` and the optional `DISCORD_*` variables, then run the deploy workflow. See [`hosting.md`](hosting.md). |
 
 ## 4. Review (2)
 
@@ -61,15 +61,14 @@ player behaviour is not observed. Do not move it to Done on a build alone.
 | — | **Season and career code** | The season profile, career profile, points, rank and last-season summary are coded. **Coded, not live-verified.** |
 | — | **Eight session boards code** | POINTS, WINS, ELIMS, DEATHS, ELIM RUN, FASTEST, MATCHES and DRAWS rotate with P1/P2 labels. **Coded, not live-verified.** |
 | — | **Warmup HUD** | 1920×1080 warmup view; readable with no crosshair overlap. The duel/result states remain in Review. |
-| — | **Backend tests** | `bun test server`: 43 pass, 308 expectations; validation, duplicate matches, season/career totals, 8 boards, cards, uploads, review and the per-IP/upload limits pass. Not hosted. |
+| — | **Backend tests** | `bun test server`: 71 pass, 451 expectations; validation, duplicate matches, season/career totals, 8 boards, cards, uploads, review, the per-IP/upload limits, the backup loop and the bot payloads pass. The optional Discord bot (`/stats`, `/leaderboard`, `/claim`, role grant) is payload-tested and off without a token. Runs on a temporary HTTPS tunnel from the dev PC. |
 | D-09 | **Result submission** | `/submit` takes both handles, score, course, duration and a private screenshot. `/admin` reviews the queue and records or rejects the result. Direct admin match entry remains. The island cannot push. |
 
-## 7. Not planned (3)
+## 7. Not planned (2)
 
 | Item | Why not now |
 |---|---|
 | **Global named leaderboard inside Verse** | Verse cannot read display names, enumerate `weak_map` or make a supported public HTTP call. The honest product is a personal record, a live lobby rank and an external submission. |
-| **Discord bot** | It needs a bot, a host and moderation. The web form and staff review are the current submission path; an optional webhook posts verified cards. |
 | **100 courses** | Ten courses ship at launch. More courses are a content roadmap, not a logic feature. |
 
 ## 8. Start here

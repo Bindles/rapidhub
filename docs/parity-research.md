@@ -93,10 +93,10 @@ Status key:
 | Season leaderboard | Yes | Personal season record + live lobby rank + backend season board | **Partial / backend** | in-session top-10 remains open; global names need the backend |
 | Lifetime leaderboard | Yes | Career record in HUD + backend lifetime board | **Backend done** | keep the two records in sync; host the service |
 | 8 in-game boards | Yes | 8 session boards + 8 backend boards | **Backend done / in-game partial** | global named board inside Verse is still impossible |
-| Leaderboard submission | "Easier submissions", card verification, Discord roles | Web screenshot upload, pending review, verified SVG card | **Backend done** | Discord roles still need a bot; exact original flow unconfirmed |
+| Leaderboard submission | "Easier submissions", card verification, Discord roles | Web screenshot upload, pending review, verified SVG card, optional `/claim` link and role grant | **Backend done** | Role grant needs a live token; exact original flow unconfirmed |
 | Named global top 10 | Yes, in Fortnite | Backend top 50; no in-game named top 10 | **Impossible live in Verse** | the site is the global board |
-| Discord `/stats` and `/leaderboard` | Yes | Web player page and board; no bot commands | **Backend partial** | Discord bot against the same database |
-| Automatic Discord roles | Yes | Optional webhook post only; no role grant | **Backend partial** | role grant on verified submission needs a bot |
+| Discord `/stats` and `/leaderboard` | Yes | Optional bot reads the same database; web pages stay the main path | **Backend done** | payload tests pass; run with a live token |
+| Automatic Discord roles | Yes | `/claim` links a user, verification grants the role; webhook stays optional | **Backend done** | needs guild, role and Manage Roles |
 | Seasons | Season boards; seasonal items | `Season = 1`, manual reset; backend season scope | **Partial** | season reset flow, season label, archive |
 | Lifetime stats | Yes | Career record in HUD + backend lifetime board | **Backend done** | persistence on the island still needs a human run |
 | Weekly LTM loadouts | Yes, many | One fixed loadout | **Verse-buildable + map/art** | item wall, loadout presets, weekly rotation |
@@ -174,8 +174,11 @@ and a **Bullseye Leaderboard Bot** card with:
 - win assists;
 - total time played.
 
-The exact names of all eight boards are **not published**. The image implies they are drawn from
-those stats. Do not claim a specific eight-board list without an in-game check.
+Only **Season Score** is printed on a current in-game board. The announcement image also shows an
+older "Lifetime Eliminations" board, and Bullseye's walkthrough clip on Piece Control names Season
+Eliminations, Lifetime Wins and Lifetime Win Streak. Season Wins and Season Win Streak follow the
+two-scope pattern but are printed nowhere found. The score formula is not published. See
+[`ranking.md`](ranking.md).
 
 How entries are submitted: the public wording is **card-based and verified**. The image says
 "Card verified - stats updated" and "Recorded as [name] (kept from your earlier card)". A separate
@@ -185,14 +188,16 @@ submission flow (Discord command, website, screenshot, or in-game card) is **unc
 is external to the island.
 
 The clone's companion service now has a **verified web card**, **season and lifetime stats**, and
-**eight boards** (score, wins, eliminations, K/D, best streak, MVP, time played, fastest win). A
+**eight boards** (score, wins, eliminations and win streak, each in a season and a lifetime scope). A
 submission starts pending, staff review the screenshot at `/admin`, and only a verified result
 updates the boards. The service also returns a shareable SVG card and has an optional Discord
-webhook. It is tested locally, not hosted.
+webhook. It runs on a temporary HTTPS tunnel from the dev PC, with a daily
+backup.
 
 The island still has only a **personal season record and live lobby rank**. A global named board
-inside Verse remains impossible, and the Discord bot (`/stats`, `/leaderboard`, role grants) is not
-built. Season persistence across a rejoin has not been observed.
+inside Verse remains impossible. The optional Discord bot (`/stats`, `/leaderboard`, role grants) is
+built and payload-tested, but no live token ran here. Season persistence across a rejoin has not
+been observed.
 
 ### 4.5 Seasons and lifetime
 
@@ -297,8 +302,9 @@ Do not put these in store copy or a parity claim without an in-game check:
    a public changelog. Owner: content ops.
 7. **In-game leaderboard display.** A session top-10 board is Verse-buildable. A global named board
    needs a backend or a manually updated display. Do not fake a live global feed.
-8. **Leaderboard submission and Discord roles.** The web card upload and staff verification are
-   built. Discord role grants, `/stats` and `/leaderboard` still need a bot. Owner: backend.
+8. **Leaderboard submission and Discord roles.** The web card upload, staff verification and the
+   bot (`/stats`, `/leaderboard`, `/claim`, role grant) are built; the bot needs a live token, guild
+   and role to run. Owner: backend.
 
 ### Strong differentiators (keep, do not trade away)
 
@@ -345,9 +351,9 @@ tasklist itself.
 | P1 | In-session 8-board view | Not started | Verse |
 | P1 | Item wall + 4 weekly loadout presets | Not started | Map/art + Verse |
 | P1 | Season reset + archive | Partially coded | Verse |
-| P1 | Backend: players, matches, season/lifetime stats, 8 boards, submission API | **Done 13 Dec; 43 tests** | Backend |
-| P1 | Discord bot: `/stats`, `/leaderboard`, role grant | Not started; webhook only | Backend |
-| P2 | Public site: season/lifetime boards, player pages | **Done in the companion service; not hosted** | Backend/frontend |
+| P1 | Backend: players, matches, season/lifetime stats, 8 boards, submission API | **Done 13 Dec; 71 tests** | Backend |
+| P1 | Discord bot: `/stats`, `/leaderboard`, role grant | **Done; payload tests, no live token** | Backend |
+| P2 | Public site: season/lifetime boards, player pages | **Done in the companion service; temporary HTTPS tunnel** | Backend/frontend |
 | P2 | Seasonal map/biome update and changelog | Not started | Content ops |
 | P2 | Course variants toward 100 | Not started | Map/art |
 | P2 | In-game session top-10 board | Not started | Verse |

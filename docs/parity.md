@@ -42,9 +42,9 @@ The original's exact win condition, time limit, course selection, respawn delay 
 | Distinct course art | 100 themed courses | 10 named layouts | **Partial**; 10 theme passes placed and bounds-checked (court 04's pond plane is a ground exception), not viewed |
 | Weekly LTMs and item wall | Yes | Fixed loadout | **Not built**; later content layer |
 | Global named top 10 | Yes, submitted | Personal record + live lobby rank; backend top 50 | **Blocked in Verse**; the companion site is the global board |
-| Season/lifetime site | Discord bot and cards | Bun + SQLite service with 8 boards, verified cards and a web upload | **Built and tested; not hosted** |
+| Season/lifetime site | Discord bot and cards | Bun + SQLite service with 8 boards, verified cards, a web upload and an optional bot | **Built, tested; temporary HTTPS tunnel** |
 | Card upload | Submitted card, verified | Web screenshot at `/submit`, pending, staff review, verified SVG card | **Built**; no Discord screenshot needed |
-| Discord `/stats`, `/leaderboard`, role grant | Yes | Optional webhook post only | **External**; needs a bot for commands and roles |
+| Discord `/stats`, `/leaderboard`, role grant | Yes | Optional bot: `/stats`, `/leaderboard`, `/claim`, role on verify | **Built, payload-tested**; no live token |
 | Skill matching / MMR | None | None | Parity; no queue inflation |
 | Teams, spectator, cosmetics | Separate 2v2; no public spectator | Not built | Out of scope for this 1v1 product |
 
@@ -65,8 +65,7 @@ The original's exact win condition, time limit, course selection, respawn delay 
 1. **Course volume and quality.** 100 courses is the original's moat. Ten courses is a launch floor; all 10 have theme passes, but the art is not visually reviewed.
 2. **Weekly LTMs, item wall and seasonal loot.** The live loadout is fixed.
 3. **Global named boards, Discord roles and `/stats`.** The backend has the data model, the web
-   upload and the player cards; the public site is built but not hosted, and the Discord bot is not
-   built. The exact Bullseye board names and score formula remain unconfirmed.
+   upload, the player cards and the optional bot; the public site runs on a temporary HTTPS tunnel from the dev PC, and the bot payloads are tested without a live token. Only Season Score is confirmed on the current 1v1 board; the other names and the score formula remain unconfirmed.
 4. **Match-rule check against the original.** The win condition, time limit, course flow, respawn and
    rematch are unconfirmed.
 5. **Two-human, 32-player and season-persistence tests.** These are release blockers, not code gaps.

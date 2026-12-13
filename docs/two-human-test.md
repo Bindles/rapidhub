@@ -59,6 +59,24 @@ pair. With the value at 2, `Warmup < 3 + 2` is true and pairing stops. Keep 8.
 
 ## 3. Duel A — first to 5
 
+### 3.1 HUD course line at both spawns
+
+Do this before the play step. It is a visual check; the log checker cannot
+prove it. The code sets `COURSE · {Name}` on `CourseLabel` from
+`ArenaNames[arena]` when the duel starts and keeps it through `UpdateHud`. The
+line is hidden in the warmup.
+
+| Spawn | Step | Pass rule | Status |
+|---|---|---|---|
+| A | The player at spawn A reads the HUD line during the countdown and the first seconds of the duel. | The line is readable and names the court that the log's `arena=` index selects. Compare it with the court entrance sign or the `ArenaNames` order; see [`court-signs.md`](court-signs.md). | **Not viewed** |
+| B | The player at spawn B reads the same line at the same time. | The same court name; the line is readable at this spawn. | **Not viewed** |
+
+Record the exact text, the spawn and the `arena=` index with the saved log. If
+either spawn has no line, or the names differ, the HUD course-line check fails.
+A pass needs a real duel; an editor render is not evidence.
+
+Then run the duel:
+
 1. Wait for `RapidHub: DUEL event=start id=1 arena=... p1=... p2=...`.
 2. Play until one player reaches 5 eliminations.
 3. Watch the result beat and the return to the warmup.
@@ -188,7 +206,7 @@ must have an `event=end` line.
 
 ## 11. What this does not cover
 
-- HUD readability or layout.
+- HUD layout and readability beyond the course line in §3.1.
 - Loadout completeness.
 - Season and career persistence across a rejoin (SP-08, SP-13).
 - The eight session boards on screen (SP-14).

@@ -12,7 +12,9 @@ light per court is placed and saved; the island Time of Day is fixed to
 at 1920x1080, 03–10 at 800x450), and courts 03 and 10 were checked again under
 the fixed night sky. Spawn-A and spawn-B editor renders were viewed for
 all 10; a live sign view and a human art review are still open; all 10 sign faces
-were viewed in editor renders. The Verse build and solo
+were viewed in editor renders. A 14-piece exterior skyline layer (10 court
+landmarks, 4 hub landmarks) is saved outside every playable floor; its bases are
+hidden by the walls. The Verse build and solo
 session were verified separately; this handoff did not change gameplay.
 
 ## 1. The job
@@ -108,6 +110,32 @@ offset was (-11, -51); do not copy that number to other assets. Measure.
 
 The editor can block calls with "running a slow task". Retry the same call every
 6 seconds; a retry after the task finishes succeeds.
+
+### Exterior skyline layer
+
+[`../tools/skyline-plan.json`](../tools/skyline-plan.json) holds 14 large props
+outside the court and hub floors: one per court plus four hub corners. They are
+extra to the 270/53/530 base counts and do not change spawns, pads, lanes or
+sight lines. The bases sit behind the walls; only the upper silhouettes read.
+
+| Command | Use |
+|---|---|
+| `bun tools/skyline-pass.js` | Print the plan and checks; no editor needed |
+| `bun tools/skyline-pass.js --apply` | Add missing pieces; stop if any skyline label exists |
+| `bun tools/skyline-pass.js --apply --adopt` | Add missing pieces and normalize existing labels |
+| `bun tools/skyline-pass.js --finish` | Place the 14 existing labels, check, set 9000 uu draw, save |
+| `bun tools/skyline-pass.js --verify` | Read-only check of the saved layer |
+| `bun tools/skyline-pass.js --remove` | Remove the layer; save the level afterwards |
+
+Every piece must be at least 1800 uu tall with a top at 2500+, sit outside all
+ten court rectangles and the hub ±2920 rectangle, and not overlap another
+skyline piece. Use single-actor `PPID_` props, not `PID_` prefabs. A PPID that
+will not reload after a rollback is consumed for that editor session; use the
+same prop from another playset (`Squibbly_Comp`, `CCamp_Comp`, `Synapse_Comp`)
+instead of retrying the path. `--apply` and `--finish` share one place, check and
+save path. A failed check removes new actors and restores moved ones; nothing is
+saved. `--finish` saves all 14 only after every check passes. Floor geometry and
+plan checks live in one shared file, [`../tools/skyline-rules.js`](../tools/skyline-rules.js).
 
 ### Entrance signs
 

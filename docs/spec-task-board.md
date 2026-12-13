@@ -25,7 +25,7 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 | SP-12 | Uptime | A-15, E-13 | **BLOCKED** | Model predicts 93.5% at 32/10; no measured 5/16/32 samples. | Human sessions at 5, 16 and 32; read `UPTIME` lines. |
 | SP-13 | Career | A-13, E-08 | **BLOCKED** | Career profile coded; no win, elim, fastest-win or rejoin observation. | Second client; win, rejoin, compare career fields. |
 | SP-14 | Boards | A-14, C-04 | **BLOCKED** | BOARD line renders; 8-board rotation and P1/P2 ranking not viewed. | Multi-player session; check all eight boards. |
-| SP-15 | Backend | D-01–D-10, E-15 | **DONE (tests)** | 43 tests pass, 308 expectations; 8 season/lifetime boards, verified cards, web upload and review queue; smoke API and page 200. | Not hosted. No public URL or HTTPS; no Discord bot. |
+| SP-15 | Backend | D-01–D-10, E-15 | **DONE (tests)** | 71 tests pass, 451 expectations; 8 season/lifetime boards, verified cards, web upload and review queue; optional Discord bot (`/stats`, `/leaderboard`, `/claim`, role grant); smoke API and page 200; daily verified backup. | Temporary HTTPS tunnel from the dev PC; daily backup; no durable host. Bot payload-tested; no live token. |
 
 ## 2. Unblocked polish tasks
 
@@ -34,7 +34,7 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 | B-07 Lighting and ambience | **PARTIAL** | 10 theme-tinted point lights placed and saved at each court centre (Z 2800, 100% intensity/size, shadows off; tints in [`court-dressing.md`](court-dressing.md)). The island **Time of Day** is fixed to **10:00 PM** (`Hour22`), saved and read back. Court 01 and court 02 spawn A were viewed live at 1920x1080 in blue night light with no dark spawn; courts 03–10 were viewed live at 800x450 on 10 Dec. All 10 are readable with no dark spawn under the original variable skies; the fixed-night recheck covers 03/10. Both 07 requests resolved to the centre with no separate B court view. The follow-up (court 03 A and 10 A) shows the same 10:00 PM sky; both are readable. The point tint is not isolated from the night ambient. | The time is fixed. Keep B-07 partial until the point tint is isolated or accepted. |
 | B-09 Spawn safety | **PARTIAL** | Spawn-A and spawn-B editor renders viewed for all 10; the contact sheets show centre cover. No live countdown release check. | Run a live session; check both spawns at countdown release. |
 | B-10 Screenshot spots | **DONE (plan)** | [`screenshot-spots.md`](screenshot-spots.md) has 10 court A/B spots, four hub shots and a 20 s trailer plan. Court 01 A, court 02 A and the hub warmup HUD are captured at 1920x1080; the other spots are unshot. | Use the spots in a live session; portal shots 3–5 need two humans. |
-| A-11 / C-01 1080p HUD | **PARTIAL** | 1920x1080 hub warmup HUD and court views; title, score, record, season, career, board and rank readable, no crosshair overlap. Course and duel/result states not viewed. | Review a course line, duel and result with a second client. |
+| A-11 / C-01 1080p HUD | **PARTIAL** | 1920x1080 hub warmup HUD and court views; title, score, record, season, career, board and rank readable, no crosshair overlap. Course and duel/result states not viewed. | Review the course line at both spawns with [`two-human-test.md` §3.1](two-human-test.md#31-hud-course-line-at-both-spawns); then the duel and result with a second client. |
 | B-03a Court 01 review | **DONE** | Spawn-A and spawn-B editor renders reviewed with both diagonal arches; cover and spawn line read. Live release remains B-09. | None. |
 | B-04a Court cover pass (50 pieces) | **DESCOPED** | Six hub pieces applied and checked separately. 50 court pieces: 14 court applies rolled back; 0 of 50 court pieces saved; the base 270 court props are unchanged. | The base level is final. The court plan is kept for a future human placement or reduced court pass; it is not a release gate. |
 | B-04b Hub cover mini-pass | **DONE** | Six pieces saved 11 December 2026; hub check 6/6, 0 overlaps; all 12 mesh components at 9000; renders viewed. | Extra level design; not a release gate. |
@@ -63,7 +63,7 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 - No season or career persistence is verified.
 - No 32-player scale or uptime is measured.
 - No **32 PLAYERS** claim is cleared; the badge was removed from the five images on 11 Dec 2026 and remains gated by SP-11.
-- No backend is hosted; there is no public URL.
+- No durable backend host; the service runs on a temporary HTTPS tunnel from the dev PC.
 - No six-shot set or trailer exists; three live 1920x1080 captures are available (court 01, court 02, hub HUD).
 - No live sign review is complete. Court 01 and court 02 and courts 03–10 live lighting views exist; a live sign view and spawn release are open; all 10 sign faces were viewed in editor renders. Spawn-A and spawn-B editor renders are not a live review.
 - No human art review or full live lighting sign-off exists; court 01 and court 02 lighting were viewed.

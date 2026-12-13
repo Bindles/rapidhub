@@ -171,26 +171,33 @@ So the read differs by spawn:
 | B | About 4.4k uu south and 4.4k–5.5k uu west | A far-corner marker; the centre cover may block it |
 
 The HUD course line (`COURSE · {Name}`) is the only entrance read that works at
-both spawns. The label is in the Verse HUD code; a live course line was not
-viewed, so this plan does not claim it.
+both spawns. The code sets the line when the duel is created, before the arena
+spawn, and keeps it through the duel (`UpdateHud`). A live course line was not
+viewed, so this plan does not claim a view.
 
 The hand-off needs no new geometry. It is the existing teleport. A player on the
 cover ring leaves from a good frame. A player at the range edge leaves from a
 side wall.
 
-### 4.5 Live checks
+### 4.5 Live walk-through sheet
 
-1. Walk the spine from pads 01 and 05. Time it. The model says 4.5–6.3 s.
-2. Look at the board from all eight pads at eye height. Does the top sign read
-   over the cover?
-3. Press the board from the south face. Note the prompt radius. Then try the
-   back. This decides the north-side path time.
-4. Walk the south line past the statue. Is the offset needed, or is the line
-   clear?
-5. Start a duel from the shoulder. At spawn A, turn to the sign. At spawn B,
-   look south-west. Note what reads during the 1 s countdown.
+Run this in a live or private session on the current build, not in the editor.
+Walk, do not sprint, and keep the HUD on. Check 5 needs a second player. Record
+the build date with every result.
 
-None of these ran.
+| # | Check | Steps | Record | Pass rule |
+|---:|---|---|---|---|
+| 1 | Spine time | Start at pad 01. Start the timer when you gain control. Walk the section 4.2 cover-ring line to the south panel. Stop the timer when the press prompt shows. Repeat from pad 05. Do not cross the centre. | Time for each pad; any detour, blocked step or statue contact. Compare each time with the model: 6.0 s north and 4.5 s south. | Both runs reach the panel with no blocked step and no centre crossing. A time outside the model is a model gap, not a route fail. |
+| 2 | Board sign from the ring | From each of the eight pads, stand at eye height and look at the board. Do not move closer. | Yes or no per pad; the cover piece that blocks, if any. | 8 of 8 pads read the top sign text, not only the glow. |
+| 3 | Press side and radius | From the south, walk to the panel until the prompt shows. Note the farthest point that works. Then try the north/back face. | Farthest south press point, in paces or uu; whether the back face also works. | The south face works. Keep the radius and the back result for the north-path time; the back is not a pass condition. |
+| 4 | Statue line | Walk the south centre line from the pad to the panel. Repeat with a 300–400 uu east or west offset. | Does the direct line hit the statue? Which offset keeps the panel in view? | The direct line is clear, or the offset line reaches the panel with no statue contact and no detour. |
+| 5 | Course line at the spawns | Start a duel from the board shoulder. At spawn A, turn to the sign. At spawn B, look south-west. Watch the HUD through the 1 s countdown. | `COURSE · {Name}` text at each spawn; whether it shows during the countdown; what the physical sign shows. | The course line is visible at both spawns during the countdown and names the correct court. |
+
+None of these ran. Check 5 confirms the code behavior in section 4.4; a pass
+still needs the HUD line seen on screen.
+
+UEFN has no live ruler. For any uu figure, measure the spot in the UEFN viewport
+after the run, or record it in paces and mark the uu value as an estimate.
 
 ## 5. Static checks
 
