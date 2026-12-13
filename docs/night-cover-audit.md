@@ -1,8 +1,9 @@
 # Night cover audit — tints and live scorecard
 
-Status: **palette model ready, 12 December 2026. No live scorecard entry
-exists.** The visual check is open. This page does not claim that any court
-reads at night.
+Status: **PALETTE FROZEN, 13 December 2026. No live scorecard entry exists.**
+The ten saved tints are the final palette for the live check. The visual check
+is open. This page does not claim that any court reads at night. See
+[`level-final.md`](level-final.md).
 
 The island Time of Day is fixed to **10:00 PM**. Each court has one point light
 at its centre, Z 2800. The light tints are saved settings, not a visual review.
@@ -54,6 +55,10 @@ is not bright on its own. The night ambient, the floor material and the cover
 material also set the read. The live scorecard is the authority. Put courts 07,
 05, 08, 04, 02 and 10 first in the live check.
 
+**Final decision (13 December):** keep the ten saved tints. Do not change a tint
+before the live scorecard. If a court fails, change one thing on that court
+only, as in section 4. Do not raise the global brightness.
+
 ## 3. Live scorecard
 
 Score each item from 1 to 5. Leave a row blank until a person has seen the live
@@ -97,6 +102,11 @@ view.
    Do not raise the global brightness. That washes out the night read and can
    hide a dark spawn instead of fixing it.
 
+Two shots per court, one from each spawn, feed one scorecard row: **20 shots
+for 10 rows**. The current `tools/capture-game.js` captures the UMG/HUD. A
+HUD-off frame needs the in-game screenshot control or a HUD toggle; that path
+is **not tested**. Do not label a HUD-on capture as a HUD-off shot.
+
 ## 5. Tool
 
 ```bash
@@ -112,6 +122,7 @@ missing row, a missing reviewer or date, a score outside 1–5, a score below 3,
 or a court average below 3.5.
 
 The tool and the template are ready. The scorecard has **0 of 10 rows filled**.
+Each row needs both spawn shots: **20 shots for 10 rows**.
 
 ## 6. Limits
 

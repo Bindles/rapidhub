@@ -7,8 +7,9 @@ island puts you into a private course for a first-to-5 duel, then puts you strai
 duel. Waiting is fighting.
 
 **Status: in development.** The Verse device compiles. A solo session on the shipping 5/180 build
-runs. All 10 courts are dressed and signed. The two-human duel test is not run, the 5/16/32-player
-runs are not run, and there is no public island code.
+runs. All 10 courts are dressed and signed, and the level design is **final static (20/20)**. The
+two-human duel test is not run, the 5/16/32-player runs are not run, and there is no public island
+code.
 
 The UEFN project source is in [`map/`](map/README.md). The static site is in
 [`site/`](site/index.html).
@@ -17,14 +18,16 @@ The UEFN project source is in [`map/`](map/README.md). The static site is in
 
 - [`site/index.html`](site/index.html) — landing page: the loop, live solo captures, the ten-court atlas and current status.
 - [`site/how-it-was-made.html`](site/how-it-was-made.html) — long build write-up: design, map, Verse and the open tests.
-- [`site/blog/index.html`](site/blog/index.html) — three devlog posts: the warmup queue, the ten-court pass and the two-human gate.
+- [`site/blog/index.html`](site/blog/index.html) — four devlog posts: the design freeze, the warmup queue, the ten-court pass and the two-human gate.
+- [`docs/level-final.md`](docs/level-final.md) — the final static level record: six decisions, the final counts and the change freeze. The site copy is [`site/level-final.html`](site/level-final.html).
 - [`map/README.md`](map/README.md) — the UEFN project source and how to open it.
 - [`site/README.md`](site/README.md) — local preview and GitHub Pages deployment.
 - [`docs/cover-variety-pass.md`](docs/cover-variety-pass.md) — the split cover pass: six hub pieces applied and checked; 50 court pieces descoped.
 
-A ten-idea level-design layer is documented in
-[`docs/level-next-layer.md`](docs/level-next-layer.md). It adds no actor and
-passes no gate; the live tests are still open.
+The ten-idea design layer is closed in
+[`docs/level-next-layer.md`](docs/level-next-layer.md); the final static record
+and change freeze are in [`docs/level-final.md`](docs/level-final.md). The layer
+adds no actor and passes no gate; the live tests are still open.
 
 The GitHub Pages workflow is [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
@@ -129,7 +132,8 @@ rank submitted results, but the island cannot push to it automatically today. De
 | `docs/logic-features-kanban.md` | **Logic and features kanban: code done, live gates and backend work** |
 | `docs/level-optimization.md` | **Draw-distance pass, evidence and unmeasured limits** |
 | `docs/cover-variety-pass.md` | **Cover pass: 6 hub pieces applied; 50 court pieces descoped after 14 rolled-back applies** |
-| `docs/level-next-layer.md` | **Ten-idea level-design layer: lanes, budget, features, hub flow, night, cleanup, heatmap and high ground** |
+| `docs/level-final.md` | **Final static level record: 20/20, six decisions, final counts and change freeze** |
+| `docs/level-next-layer.md` | **Ten-idea level-design layer, closed: lanes, budget, features, hub flow, night, cleanup, heatmap and high ground** |
 | `docs/parallel-plan.md` | **Spec review, parallel task board and lane ownership** |
 | `docs/two-human-test.md` | Two-human run sheet and `duel-log-check` usage |
 | `docs/publish-unlisted.md` | Unlisted test release: private version, Creator Portal fields and join steps |

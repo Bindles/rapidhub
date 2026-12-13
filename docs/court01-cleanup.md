@@ -1,13 +1,13 @@
 # Court 01 base-clutter cleanup — plan only
 
-Status: **PLAN ONLY, 12 December 2026. 0 actors changed.** No actor was moved,
-hidden or removed. The live apply is blocked because the UEFN editor is on the
-**Lowwater** project, not RapidHub. The saved read in
-`.review/court-01-bounds.txt` is the only source used here.
+Status: **CLOSED — KEEP ALL FOUR, 13 December 2026. 0 actors changed.** No
+actor was moved, hidden or removed. The final decision is to keep the court 01
+base clutter: the two tree bounds are canopy, not trunk or collision, and the
+two grass tufts are low near-field decoration. The base court is the shipping
+level. See [`level-final.md`](level-final.md).
 
-This page lists four candidates. Two are giant tree canopies that need a human
-visual review. Two are low grass tufts near a spawn. It is a cleanup case, not a
-cleanup result.
+This page keeps the candidate list and the future apply gate. It is not an
+order to change the base court.
 
 ## 1. Method
 
@@ -29,10 +29,10 @@ They are rounded to the nearest 10 uu.
 
 | Actor | Saved bounds (min x,y; size) | Computed issue | Candidate action | Risk |
 |---|---|---|---|---|
-| `RH_Court_01_O2_Tree_1m` | `-12345,11076`; `4136×3065×4456` | Spans x `-12345..-8209` and y `11076..14141`. It covers the east half of the court interior and extends about **1271 uu past the east interior edge**. | **Human visual review first.** Move east, away from the east wall, only if the canopy fills the spawn-A or spawn-B view. Delete only if a render proves it is a duplicate of `O2_Tree_1`. | High. The bounds are canopy, not trunk or collision. A move can open a bare wall or change the shade over half the court. |
-| `RH_Court_01_O2_Tree_1` | `-17199,12876`; `4136×3065×4456` | Spans x `-17199..-13063` and y `12876..15941`. Its east edge reaches about **2957 uu inside the west wall**. | **Human visual review first.** Move west 1200–1600 uu only if the canopy blocks the west lane read. Keep it as the outside landmark if it frames the court. | High. It may be the west tree line that frames the court. A move can leave a visible gap at the wall. |
-| `RH_Court_01_O2_Grass_2` | `-15805,11948`; `614×471×207` | Centre `-15498,12184`; about **620 uu from spawn A centre**. It sits in the near-left of the spawn-A view. | Remove the low grass tuft. | Low. A 207 uu decoration; no cover, no collision role. It may thin the near-field green. |
-| `RH_Court_01_O2_Grass_2m` | `-10385,14548`; `614×471×207` | Centre `-10078,14784`; about **640 uu from spawn B centre**. It sits in the near-right of the spawn-B view. | Remove the low grass tuft. | Low. Same as `O2_Grass_2`. It is the B-side pair of the same clutter. |
+| `RH_Court_01_O2_Tree_1m` | `-12345,11076`; `4136×3065×4456` | Spans x `-12345..-8209` and y `11076..14141`. It covers the east half of the court interior and extends about **1271 uu past the east interior edge**. | **Keep — final.** No change. | High. The bounds are canopy, not trunk or collision. A move can open a bare wall or change the shade over half the court. |
+| `RH_Court_01_O2_Tree_1` | `-17199,12876`; `4136×3065×4456` | Spans x `-17199..-13063` and y `12876..15941`. Its east edge reaches about **2957 uu inside the west wall**. | **Keep — final.** No change. | High. It may be the west tree line that frames the court. A move can leave a visible gap at the wall. |
+| `RH_Court_01_O2_Grass_2` | `-15805,11948`; `614×471×207` | Centre `-15498,12184`; about **620 uu from spawn A centre**. It sits in the near-left of the spawn-A view. | **Keep — final.** No change. | Low. A 207 uu decoration; no cover, no collision role. It adds near-field green. |
+| `RH_Court_01_O2_Grass_2m` | `-10385,14548`; `614×471×207` | Centre `-10078,14784`; about **640 uu from spawn B centre**. It sits in the near-right of the spawn-B view. | **Keep — final.** No change. | Low. Same as `O2_Grass_2`. It is the B-side pair of the same clutter. |
 
 ### Reviewed and not selected
 
@@ -42,10 +42,11 @@ They are rounded to the nearest 10 uu.
 | `RH_Court_01_O2_Ground_1` | about 1690 uu from A | Low ground texture, not a near-spawn object. Keep it. |
 | `RH_Court_01_O2_Ground_4` | about 2990 uu from A | Too far; it is mid-court ground detail. Keep it. |
 
-The two tree candidates are not an order to delete. Their bounds cover a large
-area because a tree canopy is wide; the trunk and collision may sit outside the
-wall. Only a render and a live spawn view can show whether the canopy actually
-fills the play view.
+The final decision is to **keep all four**. The tree bounds cover a large area
+because a tree canopy is wide; the trunk and collision may sit outside the
+wall. The west tree may be the tree line that frames the court. No A/B render
+exists, and the base court is the approved shipping level. A change without a
+render would be an unverified visual regression.
 
 ## 3. Do not touch
 
@@ -75,7 +76,8 @@ a changed court does not pass the old plan.
 bun tools/court01-cleanup.js
 ```
 
-A future apply needs all of these before any save:
+No apply is planned for launch. A future human pass needs all of these before
+any save:
 
 1. A spawn-A and spawn-B editor render before the change.
 2. A render after each single actor change, not one bulk change.

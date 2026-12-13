@@ -1,9 +1,10 @@
 # Level design spec — Endless 1v1 ZB
 
-Date: 12 December 2026. Scope: the hub and courts 01–10 in the live UEFN
-project. This is a level-design status map, not new test evidence. A ten-idea
-design layer was added on 12 December; it adds no actor and passes no gate. See
-[`level-next-layer.md`](level-next-layer.md).
+Date: 13 December 2026. Scope: the hub and courts 01–10 in the live UEFN
+project. This is a level-design status map, not new test evidence. The static
+design is **final and frozen 20/20**; the decisions are in
+[`level-final.md`](level-final.md). The ten-idea layer adds no actor and passes
+no gate. See [`level-next-layer.md`](level-next-layer.md).
 [`shipping-spec.md`](shipping-spec.md) is the contract; the 12-arena layouts in
 [`design.md`](design.md) are historical, not the shipping layout.
 
@@ -53,10 +54,10 @@ at Z 2800. `Sign` means the entrance text matches `ArenaNames`.
 | 04 | **Frozen Pond**: flat snow-covered pond, snow ridges, pines; no ice mesh in the project | Far snow ridge and pines | `FROZEN POND` / yes | 42 | **DONE static**; 5 ground-plane overlaps are the pond plane |
 | 05 | **Desert Ruins**: sandstone walls, broken columns | Far colonnade of arches and columns | `DESERT RUINS` / yes | 48 | **DONE static** |
 | 06 | **Jungle Temple**: stone, vines, plants; no water plane | Far temple arch and columns | `JUNGLE TEMPLE` / yes | 50 | **DONE static** |
-| 07 | **Bunker**: cell-wall corridors and containers; single level | Far bunker wall, doorway and container | `BUNKER` / yes | 45 | **DONE static** |
-| 08 | **Foundry**: shelves, floor-level catwalk plates, containers; no hazard strips | Central shelf, container and crates; wall pipe above spawn-B cover | `FOUNDRY` / yes | 50 | **DONE static**; spawn-B wall pipe added |
-| 09 | **Rooftops**: roof deck and roof edge; antenna, AC units and signs; no second building | Antenna masts, AC units and roof signs | `ROOFTOPS` / yes | 50 | **DONE static** |
-| 10 | **The Pit**: Pit-themed standard shell with arches, columns and containers | Pit arches and columns | `THE PIT` / yes | 50 | **DONE static** |
+| 07 | **Bunker**: cell-wall corridors and containers; single level | Far bunker wall, doorway and container | `BUNKER` / yes | 46 | **DONE static** |
+| 08 | **Foundry**: shelves, floor-level catwalk plates, containers; no hazard strips | Central shelf, container and crates; wall pipe above spawn-B cover | `FOUNDRY` / yes | 51 | **DONE static**; spawn-B wall pipe added |
+| 09 | **Rooftops**: roof deck and roof edge; antenna, AC units and signs; no second building | Antenna masts, AC units and roof signs | `ROOFTOPS` / yes | 51 | **DONE static** |
+| 10 | **The Pit**: Pit-themed standard shell with arches, columns and containers | Pit arches and columns | `THE PIT` / yes | 51 | **DONE static** |
 
 The live build uses the standard 10-court shell. The older 12-arena brief's
 enterable 3-storey shells, a 30 m Pit box, a second rooftop building, hazard
@@ -169,10 +170,13 @@ pad.
   `NumFailedDownloads: 0` and the new log has no `localhost:35783` errors.
   Courts 03–10 live views now exist (800x450, 10 Dec); a live sign view and the spawn release are unviewed. See [`live-lighting-review.md`](live-lighting-review.md).
 
-## 8. Next design layer
+## 8. Design layer, closed 13 December
 
 The 12 December layer is outside the 20/20 build and the nine gates. It adds
-no actor and makes no live claim.
+no actor and makes no live claim. **The static design is frozen.** The six
+final decisions cover court 01 clutter, the 3 × 2 subset, the night palette,
+high ground, the hub path and lanes, and the cover caps. See
+[`level-final.md`](level-final.md).
 
 | Idea | Result | Status |
 |---|---|---|
@@ -183,7 +187,7 @@ no actor and makes no live claim.
 | Fight feature per court | Ten features on existing props | Design done |
 | Hub first minute | Five beats and a distance model | Design done; live walk open |
 | Night cover | Tint model 4 pass / 6 review; scorecard blank | Live blocked |
-| Court 01 cleanup | Four candidates; 0 actors changed | Design done; apply open |
+| Court 01 cleanup | Four candidates reviewed; all kept; 0 actors changed | Final static; closed |
 | Playtest heatmap | CSV writer and summary; 0 samples | Live blocked |
 | High ground and fall risk | Static table; live top check open | Design done |
 

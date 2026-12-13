@@ -32,7 +32,7 @@ jobs:
         run: |
           repo_url="${{ github.server_url }}/${{ github.repository }}"
           pages_url="${{ steps.pages.outputs.base_url }}"
-          find site -name '*.html' -print0 | xargs -0 sed -i "s|https://github.com/|${repo_url}|g"
+          find site -name '*.html' -print0 | xargs -0 sed -i "s|href=\"https://github.com/\"|href=\"${repo_url}\"|g"
           find site -name '*.html' -print0 | xargs -0 sed -i "s|content=\"assets/social.png\"|content=\"${pages_url}/assets/social.png\"|g"
           find site -name '*.html' -print0 | xargs -0 sed -i "s|content=\"../assets/social.png\"|content=\"${pages_url}/assets/social.png\"|g"
 

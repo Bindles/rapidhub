@@ -1,7 +1,7 @@
 # Hub first minute — flow plan
 
-Status: **path plan v2, 13 December 2026. Five hub renders reviewed; the live
-walkthrough is not run.** This page plans the first minute in the hub. It adds
+Status: **FINAL PATH PLAN (static), 13 December 2026. Five hub renders
+reviewed; the live walkthrough is not run.** This page plans the first minute in the hub. It adds
 no actor and moves no actor. It is a coordinate check and a walking model, not a
 playtest.
 
@@ -72,6 +72,10 @@ speed. The east pad is **1346 uu** from the north-east crate, about 2.2 s.
 
 No new geometry is needed. The board, six cover pieces and four target
 directions already make the three routes.
+
+**Final decision (13 December):** the path, the five beats and the 600 uu/s
+model are frozen as design intent. No new geometry. The five live checks in
+section 4.5 measure them. See [`level-final.md`](level-final.md).
 
 ## 4. First-minute path, render pass
 

@@ -1,18 +1,20 @@
 # Level design kanban — Endless 1v1 ZB
 
-Status: **BUILD COMPLETE, 11 December 2026.** The 20 required level-design
-cards are **Done static**. **0 required cards are open.** The 9 release gates
-are a separate track and are not claimed. The optional 56-piece cover pass is
-split: **6 hub pieces are applied and checked**; the **50 court pieces are
-Descoped**.
+Status: **DESIGN FINAL (static), 13 December 2026.** The 20 required
+level-design cards are **Done static** and frozen. **0 required cards are
+open.** The 9 release gates are a separate track and are **0/9**. The optional
+56-piece cover pass is split: **6 hub pieces are applied and checked**; the
+**50 court pieces are Descoped**. The final decisions are in
+[`level-final.md`](level-final.md).
 
 The board has **30 cards**: **20 Done**, **9 Release gates** and **1 Descoped**.
 Level-design build completion: **20/20 (100%)**. Extra: **six hub cover pieces
 are saved and checked**; they are outside the 20 required cards.
 
-A separate **ten-idea design layer** was delivered on 12 December 2026. It is
-docs, maps and read-only tools, not level work. It adds no actor and passes no
-gate. See [`level-next-layer.md`](level-next-layer.md).
+The **ten-idea design layer** is **closed for design** (12 December 2026). It
+is docs, maps and read-only tools, not level work. It adds no actor and passes
+no gate. Its four live-blocked items now sit in the release gate track. See
+[`level-next-layer.md`](level-next-layer.md).
 
 The visual copy is [`../site/level-board.html`](../site/level-board.html).
 
@@ -123,7 +125,8 @@ gate, not a build card.
 
 ## 7. Evidence and limits
 
-- `bun run check`: **35 tests pass, 219 expectations, 365 Markdown links**.
+- `bun run check`: **35 tests pass, 219 expectations**; every local Markdown
+  link resolves.
 - `court-check-all`: **9/9 courts 02–10 pass**; court 04 reports five 5 uu
   ground-plane overlaps from the pond plane.
 - `detail-bounds`: **53/53 detail props** pass in all 10 courts.
@@ -136,7 +139,7 @@ human art review, a live sign view or a court-cover pass. Six hub cover pieces
 are in the map; the 50 court cover pieces are descoped. The release gates in section 3 are
 the remaining live checks.
 
-## 8. Next actions
+## 8. Next actions (live only)
 
 1. **Run the two-human release check.** Use the Unlisted test release or the
    playtest code for L-14 and B-09. Keep `WarmupReserveFrom = 8`.
@@ -145,14 +148,16 @@ the remaining live checks.
 3. **Read L-17.** Run 32 clients and a full cook, or apply the 24/8 fallback.
 4. **Sign off L-18.** Close after L-11, L-14/B-09 and L-17 pass. Freeze the
    evidence.
-5. **Optional court cover pass (50 pieces).** Only after a human placement pass
-   or a reduced plan. The base level is complete without it; the six hub pieces
-   are already in.
+5. **Do not reopen the design for launch.** The base level is final static;
+   the 50 court pieces stay descoped. A future pass waits for the two-human and
+   32-player results. See [`level-final.md`](level-final.md).
 
-## 9. Next design layer (12 December 2026)
+## 9. Design layer (closed 13 December 2026)
 
 This layer is outside the 30 cards. It does not change the 20/20 build, the
-six hub pieces or the 0/9 release gates.
+six hub pieces or the 0/9 release gates. **The static design is closed.** The
+four live-blocked rows are carried into section 3; no further design work is
+planned. Final decisions: [`level-final.md`](level-final.md).
 
 | # | Idea | Delivered | Status |
 |---:|---|---|---|
@@ -174,6 +179,7 @@ record: [`level-next-layer.md`](level-next-layer.md).
 
 ## 10. Sources
 
+- [`level-final.md`](level-final.md) is the final static record and change freeze.
 - [`level-spec.md`](level-spec.md) is the level-design contract.
 - [`spec-task-board.md`](spec-task-board.md) maps the release criteria.
 - [`court-dressing.md`](court-dressing.md) has the live actor counts and detail

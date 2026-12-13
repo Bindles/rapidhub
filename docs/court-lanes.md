@@ -1,10 +1,10 @@
 # Court lanes, sightlines and fight features
 
-Status: **DESIGN LAYER, 12 December 2026.** This page adds a per-court lane
-and sightline map, a cover budget and one fight feature per court. The lane
-words come from saved court coordinates and the existing art tables. **No live
-trace, no measured lane width for courts 02–10 and no human art review is
-claimed.** The measured path is the read-only `tools/court-audit.js` in the live
+Status: **FINAL STATIC DESIGN, 13 December 2026.** This page has the frozen
+per-court lane and sightline map, the cover budget and one fight feature per
+court. The lane words come from saved court coordinates and the existing art
+tables. **No live trace, no measured lane width for courts 02–10 and no human
+art review is claimed.** The measured path is the read-only `tools/court-audit.js` in the live
 RapidHub project.
 
 The base build is unchanged. No actor was added, moved or removed for this page.
@@ -176,6 +176,11 @@ hole.** The floor is flat and enclosed.
 | 09 | Mast | about 1426 uu (14.3 m); top at Z about 2426 | **No** | Thin antenna, not a platform. |
 | 10 | Container | about 295 uu (3.0 m); top at Z about 1295 | Yes | No rail. |
 | 05, 06, 10 | Arch and column tops | 768–1200 uu above floor | **No** | Thin stone tops, not walkable. |
+
+**Final decision (13 December):** keep the court 03 two-high top at about
+5.9 m with no rail; it is the one deliberate risk/reward top. Keep the 3 m
+container tops as mantle height. Thin arch, column and facade tops stay
+non-walkable. See [`level-final.md`](level-final.md).
 
 The highest walkable top is the **court 03 two-high container at about 5.9 m**.
 The courts 07, 08 and 10 container tops are about 295 uu above the floor. The

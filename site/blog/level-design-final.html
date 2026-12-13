@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The level design is final — Endless 1v1 ZB</title>
+  <meta name="description" content="The ten-court level design is frozen at 20/20 static. Six decisions, the change freeze, and the live tests that are still open.">
+  <meta name="theme-color" content="#0a1019">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The level design is final. The tests are not.">
+  <meta property="og:description" content="What is frozen at 20/20 static, and what still needs a live client or two humans.">
+  <meta property="og:image" content="../assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Endless 1v1 ZB home">
+        <span class="brand-text">Endless <b>1v1 ZB</b></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-was-made.html">How it was made</a>
+        <a href="index.html" aria-current="page">Devlog</a>
+        <a href="../level-board.html">Board</a>
+        <a href="../logic-board.html">Logic</a>
+        <a href="../index.html#courses">Courses</a>
+        <a class="nav-cta" href="https://github.com/Bindles/rapidhub" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Devlog · Level design</p>
+        <h1>The level design is final. The tests are not.</h1>
+        <p class="lede">The ten courts, the hub and the 270 base props are frozen at 20/20 static. That closes the design work. It does not close the live release gates.</p>
+        <div class="page-meta">
+          <span>13 December 2026</span>
+          <span>5 min read</span>
+          <span>Design freeze</span>
+        </div>
+      </div>
+    </header>
+
+    <article class="article">
+      <a class="back-link" href="index.html">← All posts</a>
+
+      <p class="intro">The static level design is done. Ten courts, one hub, 32 lobby spawns, ten signs, ten point lights and 270 base court props. All 20 required level cards are complete and checked. I have frozen the design so the release evidence stops moving.</p>
+      <p>This is not a release announcement. The island still has no two-human duel, no 32-player run and no live night score. The nine release gates are separate, and all nine are open.</p>
+
+      <h2 id="final">What is final</h2>
+      <ul>
+        <li><strong>20/20 static level cards.</strong> Courts, hub, spawns, bounds, signs, lights, spawn views and enclosure are checked.</li>
+        <li><strong>270 base court props.</strong> 223 theme props and 47 base natural props. The six extra hub cover pieces are outside that set.</li>
+        <li><strong>53 court detail props and 530 court actors.</strong> Every detail prop is inside the walls, clear of both pads and clear of the spawn line.</li>
+        <li><strong>A 6000 × 6000 uu hub.</strong> One central board, 8 start pads, 24 overflow pads, four training targets, four crates and two benches.</li>
+        <li><strong>Ten signs and ten point lights.</strong> The signs match <code>ArenaNames</code>; the lights sit at the court centres at Z 2800 under a fixed 10:00 PM sky.</li>
+        <li><strong>34.3 MiB of 300 MiB.</strong> Result 44, 11.4% of the memory budget. That is static memory, not a full cook.</li>
+      </ul>
+
+      <h2 id="decisions">Six decisions that close the design</h2>
+      <p>Four design questions were still open after the ten-idea layer. I closed them with decisions, not with new actors.</p>
+      <ol>
+        <li><strong>Keep the court 01 clutter.</strong> The two tree bounds are canopy, not trunk or collision, and the west tree may frame the court. The two grass tufts are 207 uu decoration, 620 and 640 uu from the spawns. A move without an A/B render would be an unverified change to an approved court.</li>
+        <li><strong>Do not apply the 3 × 2 court cover subset.</strong> The free-cell probe has not run in RapidHub. The base 270 props ship. A future human pass can revisit it.</li>
+        <li><strong>Freeze the night palette.</strong> The tint model says 4 pass and 6 review, but there are 0 of 10 live scores. I will not tune a tint before a person scores the court. After a score, one change on a failing court only.</li>
+        <li><strong>Keep one high top.</strong> The court 03 two-high container is about 5.9 m with no rail. It is the one deliberate risk/reward top. The 3 m container tops are mantle height. Thin arch, column and facade tops stay out of play.</li>
+        <li><strong>Freeze the hub path and the lane table.</strong> The five-beat hub path and the 600 uu/s times are a plan. The lanes are design intent. The live walk and the read-only audit measure them.</li>
+        <li><strong>Freeze the cover caps.</strong> 60 culled props, 8 detail props and 80 actors per court. Court 02 is tightest; court 05 is at the detail cap.</li>
+      </ol>
+
+      <h2 id="freeze">Why freeze the design</h2>
+      <p>A release gate is only useful if the thing under test stops changing. Every actor move needs a new render, a new bounds check and a new evidence line. The base court is already the shipping level. A small cleanup is not worth an unverified visual regression.</p>
+      <p>From now on, a static change needs a reason: a named gate failure, a human art review finding, or a platform limit. The change then runs one actor at a time, with a before and after render and the old transform in a revert list. A design page cannot pass a gate.</p>
+
+      <h2 id="open">What is still open</h2>
+      <p>The live list is short and specific:</p>
+      <ul>
+        <li>Two human clients at the countdown release, then a full first-to-5 duel and a re-pair within 2 s.</li>
+        <li>A live 1080p sign view, plus the remaining court captures.</li>
+        <li>Board use and all four training targets in a live session.</li>
+        <li>Twenty night screenshots, one from each spawn, scored by a named reviewer. HUD off where the client allows; the current capture helper includes the HUD.</li>
+        <li>A 32-client run, a full cook, or the 24/8 fallback.</li>
+        <li>A human art review of courts 02–10, and the final sign-off.</li>
+      </ul>
+      <p>None of these has run. The site, the README and the level board say so because the difference between a finished static map and a verified live island is the whole point of the gate.</p>
+
+      <h2 id="next">What comes next</h2>
+      <p>The first test is still the two-human duel. A finished level makes that test easier to read: the map will not move under the evidence. If the duel passes, the next steps are the live captures and the scale ladder.</p>
+      <p>The full decision record is on <a href="../level-final.html">the final level page</a>. The gate table is on the <a href="../level-board.html">level board</a>.</p>
+
+      <div class="next">
+        <span>Read next</span>
+        <a href="two-human-gate.html">
+          <span>Devlog · Testing</span>
+          <strong>The two-human gate: why a solo boot is not enough →</strong>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="../assets/logo.png" alt="" width="82" height="34">
+            <div>
+              <strong>Endless 1v1 ZB</strong>
+              <span>An independent UEFN project</span>
+            </div>
+          </div>
+          <p>Built in UEFN and Verse. The level design is final static; the two-human duel, live captures and 32-player run are not done.</p>
+          <p>Not affiliated with or endorsed by Epic Games. Fortnite, Unreal Editor for Fortnite and UEFN are trademarks of Epic Games.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-was-made.html">How it was made</a>
+          <a href="index.html">Devlog</a>
+          <a href="../level-board.html">Board</a>
+          <a href="../logic-board.html">Logic</a>
+          <a href="../index.html#courses">Courses</a>
+          <a href="https://github.com/Bindles/rapidhub" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Endless 1v1 ZB contributors. Original code and text under the MIT license; Epic assets remain subject to Epic's terms.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

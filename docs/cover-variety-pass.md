@@ -1,8 +1,8 @@
 # Cover & variety pass — 6 hub pieces, 50 court pieces descoped
 
-Status: **PARTIAL, 11 December 2026.** Six hub pieces are saved and checked. The
-50 court pieces are descoped after fourteen full and per-court applies rolled
-back: the new court props overlap the base tree/rock bounds, and some
+Status: **CLOSED FOR LAUNCH, 13 December 2026.** Six hub pieces are saved and
+checked and are final. The 50 court pieces are descoped after fourteen full and
+per-court applies rolled back: the new court props overlap the base tree/rock bounds, and some
 `FindAssets` variants do not reload after a rollback. **6 of 56 actors are
 saved; 0 of 50 court pieces are saved; the base 270 court props are final.** The
 live actor counts and the 34.3 MiB publish memory do **not** include the six hub

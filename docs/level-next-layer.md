@@ -1,8 +1,10 @@
 # Level design layer 2 — ten ideas, one record
 
-Status: **DESIGN LAYER DELIVERED, 12 December 2026.** Ten level-design ideas
-are implemented as design pages, checked maps and read-only tools. **Six are
-design complete** and **four need live data**. **0 live gates are claimed.**
+Status: **DESIGN CLOSED, 13 December 2026.** Ten level-design ideas are
+implemented as design pages, checked maps and read-only tools. **Six are design
+complete** and **four need live data**; the four now sit in the release gate
+track. **0 live gates are claimed.** The design is frozen; the final decisions
+are in [`level-final.md`](level-final.md).
 
 The base level is unchanged: **20/20 static**, nine release gates, one descoped
 court-cover pass. No actor was added, moved or removed for this layer. The six
@@ -22,7 +24,7 @@ before you use a design word as a test result.
 | 05 | **One fight feature per court** | Ten features mapped to props that are already in the level | **Design done** | No human art review. |
 | 06 | **Hub first minute** | Five-beat flow, distance model and a hub map | **Design done** | No live board use, range practice or walk-through. |
 | 07 | **Night cover readability** | Tint model and a 10-court live scorecard | **Live blocked** | No live score. The tint model is 4 pass / 6 review. |
-| 08 | **Court 01 base clutter** | Four exact candidates and a read-only checker; 0 actors changed | **Design done** | No apply, no A/B render, no art review. |
+| 08 | **Court 01 base clutter** | Four candidates reviewed; all kept; 0 actors changed | **Final static** | No apply; the base court is final. |
 | 09 | **Playtest heatmap** | CSV schema, SVG writer and summary metrics | **Live blocked** | 0 samples. No duel run. |
 | 10 | **High ground and fall risk** | Static audit and a read-only live check | **Design done** | Every walkable top still needs a live read. |
 
@@ -181,12 +183,11 @@ bun tools/night-cover-check.js --template
 - `RH_Court_01_O2_Grass_2m` is the B-side pair (centre 640 uu, nearest edge
   390 uu).
 
-The two trees need a **human visual review** first. A canopy bound is not a
-trunk or a collision shape. The two grass tufts are low-risk candidates, but
-even they need an A/B render before a save.
-
-**0 actors changed.** The checker is `tools/court01-cleanup.js`; it never
-writes.
+The two trees are **kept**: the wide bounds are canopy, not trunk or collision,
+and the west tree may frame the court. The two grass tufts are **kept** as low
+near-field decoration. **0 actors changed.** The checker is
+`tools/court01-cleanup.js`; it never writes. The design is closed; see
+[`level-final.md`](level-final.md).
 
 ## 9. Playtest heatmap
 
@@ -302,7 +303,7 @@ writes to the level.
 4. Run the two-human duel from [`two-human-test.md`](two-human-test.md) and
    record the six waypoints per player.
 5. Take the 10 night screenshots at 1080p and fill the scorecard.
-6. Review the court 01 A/B renders before any cleanup.
+6. Keep the court 01 base clutter; no cleanup is planned.
 7. Do not mark a release gate passed from a design page.
 
 Sources: [`level-spec.md`](level-spec.md), [`level-kanban.md`](level-kanban.md),

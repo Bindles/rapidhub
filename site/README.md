@@ -8,10 +8,12 @@ framework, external fonts or client-side JavaScript.
 - [`index.html`](index.html) — landing page: the loop, live solo captures and current status.
 - [`how-it-was-made.html`](how-it-was-made.html) — long build write-up: design, map, Verse and open tests.
 - [`blog/index.html`](blog/index.html) — devlog index.
+- [`blog/level-design-final.html`](blog/level-design-final.html) — the design freeze: what is final and what still needs a live test.
 - [`blog/warmup-is-the-queue.html`](blog/warmup-is-the-queue.html) — the queue model and the reserve.
 - [`blog/ten-courts.html`](blog/ten-courts.html) — the hub, the ten courts and the memory budget.
 - [`blog/two-human-gate.html`](blog/two-human-gate.html) — the PC2 limitation and the next test.
-- [`level-board.html`](level-board.html) — level-design kanban: 20/20 required build done, 9 separate release gates and 1 descoped pass.
+- [`level-final.html`](level-final.html) — final static level record: counts, six decisions, change freeze and the open gates.
+- [`level-board.html`](level-board.html) — level-design kanban: 20/20 required build done and frozen, 9 open release gates and 1 descoped pass.
 - [`logic-board.html`](logic-board.html) — logic and features kanban: gameplay loop, records, HUD, backend and the live gates.
 
 ## Preview
@@ -42,6 +44,7 @@ social cards point at this repository. The local preview keeps the generic link.
 
 - The build is in development. Do not claim a two-human duel, season persistence or a 32-player
   scale run has passed.
+- The static level design is frozen at 20/20. Do not describe a live release gate as passed.
 - Do not add an island code, a hosted backend URL or a public release date until it is real.
 - The screenshots are solo captures from the 10 December 2026 build. Keep that label.
 - Original code and text are MIT-licensed. Epic assets and trademarks are covered by
