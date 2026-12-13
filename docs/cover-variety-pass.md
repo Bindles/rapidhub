@@ -3,8 +3,10 @@
 Status: **CLOSED FOR LAUNCH, 13 December 2026.** Six hub pieces are saved and
 checked and are final. The 50 court pieces are descoped after fourteen full and
 per-court applies rolled back: the new court props overlap the base tree/rock bounds, and some
-`FindAssets` variants do not reload after a rollback. **6 of 56 actors are
-saved; 0 of 50 court pieces are saved; the base 270 court props are final.** The
+`FindAssets` variants do not reload after a rollback. The plan also cannot run
+as written: court 02 would go from 79 to 84 actors, over the 80 cap. **6 of 56
+actors are saved; 0 of 50 court pieces are saved; the base 270 court props are
+final.** The
 live actor counts and the 34.3 MiB publish memory do **not** include the six hub
 pieces. The court plan is kept for a future human placement pass or reduced
 pass. Do not use this document as a court-cover, playtest, performance or
@@ -181,7 +183,7 @@ illustration, not a screenshot of the new cover.
 
 ## 7. Status and limits
 
-- **Split: 6 hub pieces applied; 50 court pieces descoped.** The live map has the base 270 court props and six new hub props; the court plan is kept for a future human pass.
+- **Split: 6 hub pieces applied; 50 court pieces descoped.** The live map has the base 270 court props and six new hub props; the court plan is kept for a future reduced pass. Court 02 would reach 84 actors with the 5-piece plan, over the 80 cap.
 - **Separate skyline layer: 14 pieces saved.** Ten court landmarks and four hub landmarks sit outside every playable floor at 9000 uu draw. This is not the 50-piece court pass; that plan remains descoped.
 - Fourteen court applies were rolled back. The new court props overlap the base tree/rock bounds (the giant `O2_Tree_*` canopies are the main collision), and several `FindAssets` paths do not reload after a rollback. **6 of 56 actors are saved; 0 of 50 court actors are saved.**
 - The base ten courts, spawns, signs, lighting and bounds are unchanged and remain Done static. The hub has six extra cover pieces. The 34.3 MiB memory result is the base build and does not include them.

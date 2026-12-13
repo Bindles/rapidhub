@@ -111,11 +111,12 @@ const FINAL_ROWS = [
   ['Courts', '10'],
   ['Court floor', '6700 × 5500 uu'],
   ['Base court props', '270'],
-  ['Court detail props', '53'],
-  ['Court actors', '530'],
+  ['Court detail props', '70'],
+  ['Court actors', '547'],
   ['Hub', '6000 × 6000 uu', true],
   ['Lobby spawns', '32'],
   ['Hub cover', '6 extra pieces'],
+  ['Hub detail props', '14 extra pieces'],
   ['Skyline layer', '14 extra pieces'],
   ['Entrance signs', '10 of 10'],
   ['Court lights', '10'],
@@ -147,8 +148,8 @@ check(siteMemory?.startsWith(MEMORY) === true, `site/level-final.html Publish me
 // The evidence cells must add up to the totals in the same rows.
 const EVIDENCE_SUMS = [
   ['Base court props', (values) => values.length === 2 && values[0] + values[1] === 270, '223 + 47 must equal 270'],
-  ['Court detail props', (values) => values.length === 2 && values[0] === 53 && values[1] === 53, 'must read 53/53'],
-  ['Court actors', (values) => values.length === 10 && values.reduce((sum, value) => sum + value, 0) === 530, 'the ten actor counts must sum to 530'],
+  ['Court detail props', (values) => values.length === 2 && values[0] === 70 && values[1] === 70, 'must read 70/70'],
+  ['Court actors', (values) => values.length === 10 && values.reduce((sum, value) => sum + value, 0) === 547, 'the ten actor counts must sum to 547'],
   ['Lobby spawns', (values) => values.length >= 2 && values[0] + values[1] === 32, '8 start pads + 24 overflow pads must equal 32'],
 ];
 
@@ -192,6 +193,7 @@ const PHRASES = {
     '4 pass / 6 review',
     '0 of 10',
     '0 of 6',
+    '6 hub cover, 21 detail and 14 skyline',
     '60 culled props / 8 detail props / 80 actors per court',
     'five-beat hub path',
   ],
@@ -201,6 +203,7 @@ const PHRASES = {
     '4 pass and 6 review',
     '0 of 10 rows',
     '0 of 6 subset props',
+    '6 hub cover, 21 detail and 14 skyline',
     '60 culled props, 8 detail props and 80 actors per court',
     '5.9 m',
   ],
@@ -265,7 +268,32 @@ for (const [file, phrases] of Object.entries(PHRASES)) {
   }
 }
 
-// 5. No page claims a different decision count.
+// 5. The canonical level pages must not show the pre-pass totals.
+const STALE_PAGES = [
+  'docs/level-final.md',
+  'docs/level-spec.md',
+  'docs/level-kanban.md',
+  'docs/level-optimization.md',
+  'docs/tasklist.md',
+  'docs/court-dressing.md',
+  'site/level-final.html',
+  'site/level-board.html',
+];
+const STALE_COUNTS = [
+  [/53 court detail/i, '53 court detail'],
+  [/530 court/i, '530 court'],
+  [/77 actors/i, '77 actors'],
+  [/9\/9 courts/i, '9/9 courts'],
+  [/53\/53/, '53/53'],
+];
+for (const file of STALE_PAGES) {
+  const body = normalize(read(file));
+  for (const [pattern, label] of STALE_COUNTS) {
+    check(!pattern.test(body), `${file}: stale pre-pass count "${label}"`);
+  }
+}
+
+// 6. No page claims a different decision count.
 const SCANNED = [
   'docs/level-final.md',
   'docs/level-spec.md',

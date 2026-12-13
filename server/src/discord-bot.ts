@@ -1,6 +1,7 @@
 import type { Database } from "bun:sqlite";
 import { boardTitle } from "../public/board-names.js";
 import { nowIso } from "./db";
+import { escapeDiscordText, plainDiscordText } from "./discord-text";
 import { findPlayer, getLeaderboard } from "./stats";
 import type { Board, Leaderboard, LeaderboardRow, PlayerResponse, Scope } from "./types";
 import { ApiError } from "./validation";
@@ -240,9 +241,10 @@ export interface DiscordLinkRow {
 }
 
 export function getDiscordLink(db: Database, userId: string): DiscordLinkRow | undefined {
-  return db
+  const row = db
     .query("SELECT * FROM discord_links WHERE discord_user_id = ?")
-    .get(userId) as DiscordLinkRow | undefined;
+    .get(userId) as DiscordLinkRow | null;
+  return row ?? undefined;
 }
 
 export function discordUserForPlayer(db: Database, playerKey: string): string | null {
@@ -279,11 +281,6 @@ export function linkDiscordUser(db: Database, userId: string, playerKey: string)
   ).run(userId, playerKey, nowIso());
 }
 
-function escapeMarkdown(value: string): string {
-  // Brackets would let a handle render as a masked link in a trusted embed.
-  return value.replace(/([*_~`|\\>\[\]])/g, "\\$1");
-}
-
 function formatDuration(seconds: number): string {
   const value = Math.max(0, Math.round(seconds));
   const hours = Math.floor(value / 3600);
@@ -311,8 +308,8 @@ export function statsEmbed(player: PlayerResponse): DiscordEmbed {
   const seasonPoints = seasonRow?.points ?? 0;
 
   return {
-    title: escapeMarkdown(handle.slice(0, 200)).slice(0, 256),
-    description: `${player.season?.name ?? "No active season"} · ${
+    title: plainDiscordText(handle).slice(0, 256),
+    description: `${escapeDiscordText(player.season?.name ?? "No active season")} · ${
       player.placement ? `#${player.placement}` : "unranked"
     }`,
     color: 0x58d6c7,
@@ -350,7 +347,7 @@ export function leaderboardEmbed(data: Leaderboard, board: Board): DiscordEmbed 
   const boardLabel = BOT_BOARDS.find((entry) => entry.id === board)?.label ?? "Score";
   const scopeLabel = data.scope === "career" ? "Lifetime" : "Season";
   const lines = data.rows.map((row, index) => {
-    const name = escapeMarkdown(row.handle ?? row.playerKey);
+    const name = escapeDiscordText(row.handle ?? row.playerKey);
     return `**${index + 1}.** ${name} · ${boardValue(row, board)}`;
   });
 
@@ -392,7 +389,9 @@ export async function handleInteraction(
     if (name === "stats") {
       const query = optionValue(interaction, "player") ?? "";
       const player = findPlayer(context.db, query);
-      if (!player) return ephemeral(`No card for "${query}". Check the handle.`);
+      if (!player) {
+        return ephemeral(`No card for "${escapeDiscordText(query)}". Check the handle.`);
+      }
       return {
         type: 4,
         data: { embeds: [statsEmbed(player)], allowed_mentions: { parse: [] } },
@@ -432,6 +431,12 @@ async function claim(
 ): Promise<InteractionResponse> {
   const userId = userIdOf(interaction);
   if (!userId) return ephemeral("Use /claim inside the server, not in a DM.");
+
+  // A global command can arrive from any guild. Only the configured guild may
+  // link a card or receive its role.
+  if (context.guildId && interaction.guild_id !== context.guildId) {
+    return ephemeral("Use /claim in the RapidHub server.");
+  }
 
   const submissionId = (optionValue(interaction, "submission") ?? "").trim();
   const row = context.db
@@ -665,7 +670,13 @@ export function createDiscordBot(options: DiscordBotOptions): DiscordBot {
     }
 
     socket.addEventListener("message", (event) => {
-      void onMessage(String(event.data));
+      void onMessage(String(event.data)).catch((error) => {
+        log(
+          `[discord] message failed: ${
+            error instanceof Error ? error.message : String(error)
+          }`,
+        );
+      });
     });
     socket.addEventListener("close", (event) => {
       connected = false;

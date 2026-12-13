@@ -61,8 +61,8 @@ for (const court of courts) {
   check(d > 1000, `court-map ${court.id}: spawns are too close`);
 }
 check(propTotal === 270, `court-map: props total ${propTotal}, expected 270`);
-check(detailTotal === 53, `court-map: detail total ${detailTotal}, expected 53`);
-check(actorTotal === 530, `court-map: actor total ${actorTotal}, expected 530`);
+check(detailTotal === 70, `court-map: detail total ${detailTotal}, expected 70`);
+check(actorTotal === 547, `court-map: actor total ${actorTotal}, expected 547`);
 
 // Hub flow: saved landmarks and an 8-pad ring.
 const hub = read('hub-flow.json');

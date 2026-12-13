@@ -99,11 +99,11 @@ for (const court of courts) {
   if (/^Moderate/.test(court.fallRisk)) highCount += 1;
 }
 
-if (actorTotal !== 530) fail(`actor total ${actorTotal}, expected 530`);
-if (detailTotal !== 53) fail(`detail total ${detailTotal}, expected 53`);
+if (actorTotal !== 547) fail(`actor total ${actorTotal}, expected 547`);
+if (detailTotal !== 70) fail(`detail total ${detailTotal}, expected 70`);
 if (propTotal !== 270) fail(`theme prop total ${propTotal}, expected 270`);
 if (nightPass !== 4) fail(`night pass count ${nightPass}, expected 4`);
-if (tightCount !== 2) fail(`tight budget count ${tightCount}, expected 2`);
+if (tightCount !== 6) fail(`tight budget count ${tightCount}, expected 6`);
 if (highCount !== 4) fail(`high ground count ${highCount}, expected 4`);
 
 function minimap(court) {
@@ -191,7 +191,8 @@ if (start === -1 || end === -1 || end < start) {
 }
 
 const expected = `${START}\n${html}\n${END}`;
-const current = page.slice(start, end + END.length);
+// A Windows checkout can turn the block into CRLF. The content is what matters.
+const current = page.slice(start, end + END.length).replace(/\r\n/g, '\n');
 
 if (mode === 'check') {
   if (current !== expected) {
@@ -204,7 +205,10 @@ if (mode === 'check') {
   if (current === expected) {
     console.log('level-atlas: already current');
   } else {
-    const next = page.slice(0, start) + expected + page.slice(end + END.length);
+    // Keep the page's own line endings so the block does not mix them.
+    const eol = page.includes('\r\n') ? '\r\n' : '\n';
+    const block = expected.replace(/\n/g, eol);
+    const next = page.slice(0, start) + block + page.slice(end + END.length);
     writeFileSync(PAGE_PATH, next);
     console.log(
       `WROTE site/level-board.html atlas: 10 courts, ${actorTotal} actors, ${detailTotal} detail, ${nightPass} tint pass`,

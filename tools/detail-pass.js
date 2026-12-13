@@ -157,11 +157,17 @@ function validatePiece(piece, prefix, fails) {
 
 function validateCourt(court, fails) {
   const map = courtMap(court.court);
-  if (court.currentDetail !== map.detail) fails.push(`court ${court.court}: currentDetail ${court.currentDetail} != court-map ${map.detail}`);
-  if (court.currentActors !== map.actors) fails.push(`court ${court.court}: currentActors ${court.currentActors} != court-map ${map.actors}`);
   const pieces = court.pieces ?? [];
   const targetDetail = court.currentDetail + pieces.length;
   const targetActors = court.currentActors + pieces.length;
+  // The map is the live record. It may show the baseline (before apply) or the
+  // applied totals; any other value is drift.
+  if (map.detail !== court.currentDetail && map.detail !== targetDetail) {
+    fails.push(`court ${court.court}: court-map detail ${map.detail} is neither the baseline ${court.currentDetail} nor the applied ${targetDetail}`);
+  }
+  if (map.actors !== court.currentActors && map.actors !== targetActors) {
+    fails.push(`court ${court.court}: court-map actors ${map.actors} is neither the baseline ${court.currentActors} nor the applied ${targetActors}`);
+  }
   if (targetDetail > CAPS.detail) fails.push(`court ${court.court}: target detail ${targetDetail} > ${CAPS.detail}`);
   if (targetActors > CAPS.actors) fails.push(`court ${court.court}: target actors ${targetActors} > ${CAPS.actors}`);
   if (court.court === '05' && pieces.length !== 0) fails.push('court 05: must hold at the 8-detail cap with no new actor');
@@ -412,7 +418,7 @@ function probeGroup({ group, actors, interior, pads, line, chosen = [] }) {
   const search = Math.max(...group.map((p) => p.search));
   const existing = actors.filter((a) => {
     if (!a?.bounds) return false;
-    try { return size(a.bounds).z > 50; } catch { return false; }
+    try { return !isWalkSurface(a.label, a.bounds); } catch { return false; }
   });
   let best = null;
 
@@ -600,8 +606,11 @@ function rect(a) {
   return boxOf(a.bounds);
 }
 
-function isGroundPlane(box) {
-  return size(box).z <= 10;
+// A court or warmup floor is a walk surface, not cover. So is a very thin
+// floor-level plane such as the 5 uu pond. A low prop, such as a 40 uu snow
+// pile, is still cover: never hide it from the probe or the overlap check.
+function isWalkSurface(label, box) {
+  return /(^|_)Floor$/.test(String(label ?? '')) || size(box).z <= 10;
 }
 
 function checkCourtLive(court, all, fails) {
@@ -638,7 +647,7 @@ function checkCourtLive(court, all, fails) {
     for (const other of all) {
       if (other.label === piece.label) continue;
       const ob = rect(other);
-      if (overlaps(box, ob) && !isGroundPlane(box) && !isGroundPlane(ob)) {
+      if (overlaps(box, ob) && !isWalkSurface(other.label, ob)) {
         fails.push(`${piece.label}: overlaps ${other.label}`);
       }
     }
@@ -685,7 +694,7 @@ function checkHubLive(all, fails) {
     for (const other of all) {
       if (other.label === piece.label) continue;
       const ob = rect(other);
-      if (overlaps(box, ob) && !isGroundPlane(box) && !isGroundPlane(ob)) {
+      if (overlaps(box, ob) && !isWalkSurface(other.label, ob)) {
         fails.push(`${piece.label}: overlaps ${other.label}`);
       }
     }

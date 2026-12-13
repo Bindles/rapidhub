@@ -16,12 +16,12 @@ Each arch is 1064 x 160 x 768 uu. They are diagonal mirrors. The east arch is
 
 `bun tools/court-check.js 01 'RH_Court_01_Landmark'`: **PASS, 2 of 2 inside,
 pad >= 150, line >= 250, 0 cover overlaps, 0 ground-plane overlaps, 0 strays**.
-The court total is now **70 actors**. A 10 December detail layer adds three potted
-flowers and one flowerbed; `bun tools/court-check.js 01
-'RH_Court_01_Detail_'` passes 4 of 4. A 10 December follow-up moves
+The court total is now **72 actors**. A 10 December detail layer adds three potted
+flowers and one flowerbed; the 13 December second pass adds two crates.
+`bun tools/court-check.js 01 'RH_Court_01_Detail_'` passes 6 of 6. A 10 December follow-up moves
 `RH_Court_01_Detail_Pot_Open` out of the base plants into clear near-field
 grass on the right of the spawn-A view (position in `court-dressing.md`); the
-same 4 of 4 check passes. The
+same 6 of 6 check passes. The
 focused landmark check covers the two new landmarks; the point light is not a
 cover prop and is not part of the 02–10 cover set.
 

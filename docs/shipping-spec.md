@@ -203,9 +203,9 @@ not enter the Verse player list. Do not design a test plan around them.
 | Lifetime and 8 boards | Career and BOARD lines render in the warmup HUD; persistence and 8-board rotation not viewed |
 | Court art | 10 passes (court 01 own pass; 219 new theme props in 02–10, 221 labels); bounds checks pass; court 04's 5 uu pond plane is a ground-plane exception; spawn-A and spawn-B editor renders viewed; 10 point lights placed; all 10 courts live views captured (01/02 at 1920x1080, 03–10 at 800x450); human review open |
 | Court signs | 10 of 10 texts match the names; all 10 faces and both gold shades viewed in 1920x1080 editor renders; live view open |
-| Publish memory | **34.3 MiB of 300 MiB (11.4%)**, result 44, 2026-12-10T20:39:52Z; within budget. The current level has the 63 detail props, the hub polish and the 10:00 PM time setting |
+| Publish memory | **34.3 MiB of 300 MiB (11.4%)**, result 44, 2026-12-10T20:39:52Z; within budget. The result predates the 6 hub cover, 21 detail and 14 skyline actors. The current level has the 84 detail props, the hub polish and the 10:00 PM time setting |
 | Training targets | **4** actors: East, West, North and South |
-| Companion backend | **71 tests pass** (incl. per-IP `429` burst, upload limit, player removal, season/lifetime boards, SVG cards, verified web submissions, review queue, backups and the optional Discord bot payloads); smoke API, `/submit` and a verified card 200 on the public URL; temporary HTTPS tunnel from the dev PC |
+| Companion backend | **78 tests pass** (incl. per-IP `429` burst, upload limit, player removal, season/lifetime boards, SVG cards, verified web submissions, review queue, backups and the optional Discord bot payloads); smoke API, `/submit` and a verified card 200 on the public URL; temporary HTTPS tunnel from the dev PC |
 | Language | Site and store copy: English + Polish. In-game HUD: English until the localization table is loaded |
 | Test Players in Verse | **No** (participants 4, players 1) |
 | Two-human duel | **Not run** |

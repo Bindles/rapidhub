@@ -1,8 +1,9 @@
 # Second detail pass — hub and ten courts
 
-Status: **plan only, not applied.** The live probe ran on 13 December 2026 in
-RapidHub. Every planned piece found a free cell at its exact plan position
-(offset `0, 0`). No actor was added or saved.
+Status: **applied and saved on 13 December 2026.** The live probe found a free
+cell at every plan position (offset `0, 0`). The first apply rolled all 21
+actors back on a floor-overlap rule; after the rule fix, the second apply saved
+**21 of 21** actors. See [Live result](#live-result).
 
 The pass adds **21 pieces**: 17 in the courts and 4 in the hub. It respects the
 8-detail and 80-actor court caps. Court 05 stays at 8 detail props; court 10
@@ -12,6 +13,35 @@ Court 01's west and east wall centres are occupied by trees and ground props.
 Its pair therefore sits in the north and south wall lanes, at the nearest free
 cells. The other pairs sit at the west and east wall centres, moved only where
 the live probe found a clear cell.
+
+## Live result
+
+`--check` and `--self-test` passed before the live run. `--probe` returned
+offset `0, 0` for all 21 pieces, so every plan x/y is the live free cell.
+
+The first `--apply` added all 21 actors, then failed the live check on six
+floor lines: the two court 06 plants, the two court 09 AC units and the two hub
+benches overlapped `RH_Court_06_Floor`, `RH_Court_09_Floor` and
+`RH_Warmup_Floor`. Nothing was saved. The tool removed all 21 new actors.
+
+Cause: the court and warmup floors are 50 uu thick with their top at z 1000.
+The saved check skipped only boxes 10 uu or thinner as ground, so the floors
+counted as cover. The check now skips a floor by label, and skips a floor-level
+plane only when it is 10 uu or thinner. A low prop, such as the 40 uu snow pile,
+is still checked for overlap. The probe uses the same rule, so a low prop at a
+cell is no longer invisible.
+
+The second `--apply` saved 21 of 21 actors. Each actor has two mesh components
+at draw distance 9000. `--flags` changed 21 of 21 actors: cast shadow off and
+dynamic indirect lighting off, saved. `--verify` passed: inside the floors, pad
+gap >= 150 uu, tall line gap >= 250 uu, no cover overlap, caps respected, draw
+9000. `bun tools/detail-bounds.js` passed 70 of 70 court detail props. Some
+saved pieces used an alternate PPID from the plan list; the label and cell are
+unchanged, and the live checks read the saved meshes.
+
+Live totals after the pass: **70 court detail props** (from 53), **14 hub
+detail props** (from 10), **84 detail props** (from 63) and **547 court actors**
+(from 530).
 
 ## Cap math
 
@@ -36,6 +66,9 @@ goes from 10 to 14 detail props. Total detail goes from 63 to 84 (70 court +
 14 hub).
 
 ## Court pieces
+
+Sizes are the nominal footprint used for spacing, not the measured live bounds.
+`--verify` and `detail-bounds` measured the saved meshes.
 
 | Court | Label | Asset | Position (x, y, z) | Yaw | Size (w × d × h) |
 |---:|---|---|---|---:|---|
@@ -192,16 +225,19 @@ afterwards. `--remove` removes only the 21 planned labels; it does not save.
 
 ## Limits
 
-- The pass is **not applied**. No actor was added or saved.
-- The probe is a free-space check, not a visual review. No human art review or
-  spawn-view render exists for these 21 pieces.
+- The pass is **applied and saved**. The checks are geometric; the probe is a
+  free-space check, not a visual review. No human art review or spawn-view
+  render exists for these 21 pieces.
 - Court 05 stays at 8/8 detail. Court 01 has 2 detail slots left, court 04 has
   1, court 06 has 5 and court 07 has 2. The headroom is not a request to fill it.
 - The hub has no automated court check. `--verify` covers its floor, pad gaps,
   overlaps and detail count.
-- The existing `RH_Hub_Detail_Bench_W` at (-804, 350, 1000) reads 18000 draw
-  distance, not 9000. It is outside this pass; the new west bench is
-  `RH_Hub_Detail_Bench_W2`. This pass does not repair the old bench.
-- The `--flags` Python step has not run, because the pass is not applied. It
-  follows the same `cast_shadow` and `affect_dynamic_indirect_lighting` calls as
-  the existing detail layer.
+- The whole detail layer read back on 13 December: 84 of 84 at 9000 draw
+  distance, all 84 with shadows off and dynamic indirect off. This includes the
+  old `RH_Hub_Detail_Bench_W` and the 21 new pieces.
+- The `--flags` step ran after the save: 21 of 21 actors read back with
+  `cast_shadow` off and `affect_dynamic_indirect_lighting` off. It follows the
+  same calls as the existing detail layer.
+- `tools/court-map.json`, the atlas and the `level-final` rows now use the live
+  totals: 70 detail props and 547 court actors. The 10 December baseline is kept
+  only in this page's before/after table.

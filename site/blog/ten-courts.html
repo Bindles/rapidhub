@@ -74,14 +74,14 @@
       <p>The final art pass added <strong>219 new theme props</strong> across courts 02–10, with <strong>221 labels</strong> including the two existing Pit arches. Court 01 has its own pass. Bounds checks pass for courts 02–10; court 04 reports five 5 uu ground-plane overlaps from the pond plane, not cover. Spawn clearance is at least 150 uu from both pads; the smallest reported gap is 186 uu. Props taller than 150 uu stay at least 250 uu off the spawn-to-spawn line.</p>
 
       <h2 id="cover">The cover pass, partly applied</h2>
-      <p>The optional <strong>56-piece</strong> cover and variety layer is split. Six hub pieces are applied and checked; the 50 court pieces are descoped. The live map has the base 270 court props, so none of the 50 court pieces is in the current captures.</p>
+      <p>The optional <strong>56-piece</strong> cover and variety layer is split. Six hub pieces are applied and checked; the 50 court pieces are descoped. The live map has the base 270 court props plus 70 court detail props (84 with the hub), so none of the 50 court cover pieces is in the current captures.</p>
       <ul>
         <li><strong>20 new cover pieces</strong> — a mirrored pair in every court, offset from the centre so neither spawn gets the short side.</li>
         <li><strong>10 signatures</strong> — one per court on the spawn bisector, equally far from both pads: a pine, a mast, a broken arch, a blast door, a shelf stack.</li>
         <li><strong>20 side accents</strong> — a mirrored pair per court for theme and edge reading, not extra sightline blocks.</li>
         <li><strong>6 hub pieces</strong> — four warmup crates and two benches, clear of every pad and the board.</li>
       </ul>
-      <p>The fairness rules are the same as the base pass: inside the floor, at least 150 uu from both pads, at least 250 uu off the spawn-to-spawn line for tall props, and no overlap. Each signature sits on the spawn bisector, and the check rejects more than 100 uu of bias between the two pads. A court with one failed placement is removed whole; nothing is saved if a check fails. The court plan was attempted 14 times and rolled back; 0 of 50 court pieces are in the map. The base level is final; a future human court placement pass or reduced pass can revisit it.</p>
+      <p>The fairness rules are the same as the base pass: inside the floor, at least 150 uu from both pads, at least 250 uu off the spawn-to-spawn line for tall props, and no overlap. Each signature sits on the spawn bisector, and the check rejects more than 100 uu of bias between the two pads. A court with one failed placement is removed whole; nothing is saved if a check fails. The court plan was attempted 14 times and rolled back; 0 of 50 court pieces are in the map. A separate 3-court, 6-piece subset probe found six free cells on 13 December; none are saved. The base level is final; a future human court placement pass or reduced pass can revisit it.</p>
       <p><a href="../index.html#courses">Open the course atlas →</a></p>
 
       <h2 id="night">One night, ten lights</h2>
@@ -89,8 +89,8 @@
       <p>Court 01 and court 02 were viewed live at 1920×1080. Courts 03–10 were viewed live at 800×450 on 10 December. A fixed-night recheck covers courts 03 and 10. All ten are readable with no dark spawn. The point tint is not isolated from the night ambient, and both court 07 requests resolved to the centre with no separate B view. A live sign view and a human art review are still open.</p>
 
       <h2 id="budget">The budget</h2>
-      <p>The latest publish memory is <strong>34.3 MiB of 300 MiB (11.4%)</strong>, result 44, from 10 December 2026. The level includes the detail and polish layers and the 10:00 PM time. That is a memory result, not a frame-time result.</p>
-      <p>The static cull is the reason the number stays low. <strong>270 court props</strong> (223 theme, 47 base natural) cull at <strong>9000 uu</strong>. <strong>87 small props</strong> at or below 200 uu drop dynamic indirect lighting; <strong>86 of them</strong> also drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 63 detail-layer props (53 in courts, 10 in the hub) cull at 9000 with shadows and dynamic indirect off.</p>
+      <p>The latest publish memory is <strong>34.3 MiB of 300 MiB (11.4%)</strong>, result 44, from 10 December 2026. The level includes the 10:00 PM time and the details that came before it. The 6 hub cover, 21 detail and 14 skyline pieces added after 10 December are not in that result. That is a memory result, not a frame-time result.</p>
+      <p>The static cull is the reason the number stays low. <strong>270 court props</strong> (223 theme, 47 base natural) cull at <strong>9000 uu</strong>. <strong>87 small props</strong> at or below 200 uu drop dynamic indirect lighting; <strong>86 of them</strong> also drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 84 detail-layer props (70 in courts, 14 in the hub) cull at 9000 with shadows and dynamic indirect off.</p>
       <p>The stored probes are not a post-cut result. Five 100 uu probes exist; the four island spots have at most 18 of 30,074 frames over 16.67 ms. The 26.4% sample is a lobby probe at Z 50–150, not island play. There is no fight or 32-player frame run.</p>
 
       <h2 id="shots">What the captures show</h2>

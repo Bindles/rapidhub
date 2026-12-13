@@ -9,7 +9,9 @@ open.** The 9 release gates are a separate track and are **0/9**. The optional
 
 The board has **30 cards**: **20 Done**, **9 Release gates** and **1 Descoped**.
 Level-design build completion: **20/20 (100%)**. Extra: **six hub cover pieces
-are saved and checked**; they are outside the 20 required cards.
+and 21 detail pieces are saved and checked**; they are outside the 20 required
+cards. The live detail layer is 84 props (70 court, 14 hub) and the court actor
+total is 547.
 
 The **ten-idea design layer** is **closed for design** (12 December 2026). It
 is docs, maps and read-only tools, not level work. It adds no actor and passes
@@ -44,9 +46,10 @@ The required level-design build is complete:
   courts at 1080p/800x450.
 - Memory read: **34.3 MiB of 300 MiB (11.4%)**.
 
-The base **270 court props** are final. Six extra hub cover pieces and 14
-exterior skyline landmarks (10 court, 4 hub) are saved; the 50 court pieces are
-descoped.
+The base **270 court props** are final. Six extra hub cover pieces, 21 detail
+pieces and 14 exterior skyline landmarks (10 court, 4 hub) are saved; the 50
+court pieces are descoped. The live detail layer is **84 props** (70 court, 14
+hub) and the court actor total is **547**.
 
 ## 3. Release gates (9)
 
@@ -62,14 +65,14 @@ as passed here.
 | L-14 / B-09 | **Spawn safety at countdown release** | A/B editor renders show centre cover. No live release check. | Two human clients at the countdown release. |
 | L-15 | **Hub live visual, board use and training range** | Hub HUD viewed at 1080p. Editor renders show the board and one target. | Board use and all four targets in a live session. |
 | L-16 | **1080p captures for portal and trailer** | Three 1920×1080 captures: court 01, court 02 and the hub warmup HUD. | Capture the remaining base courts and the hub range at 1080p; check the live signs in the same session. |
-| L-17 | **Cooked size and 32-player performance** | Memory is 34.3 MiB of 300 MiB, within budget. 32-player frame time is not measured. | A 32-client run and a full cook, or the 24/8 fallback. |
+| L-17 | **Cooked size and 32-player performance** | Memory is 34.3 MiB of 300 MiB, within budget; the result predates 6 hub cover, 21 detail and 14 skyline actors. 32-player frame time is not measured. | A 32-client run and a full cook, or the 24/8 fallback. |
 | L-18 | **Final level sign-off and evidence freeze** | Needs L-11, L-14/B-09 and L-17. | Close after those gates pass. Freeze the evidence. |
 
 ## 4. Descoped (1)
 
 | ID | Card | Reason |
 |---|---|---|
-| L-17a / B-04a | **Court cover pass (50 pieces)** | 6 hub pieces were applied and checked separately. The 50 court pieces were not: 14 court applies rolled back, the new props overlap the base tree/rock bounds or hit unloadable asset paths, and **0 of 50 court pieces saved**; the base 270 court props are unchanged. The base courts are the shipping level. A future human placement or reduced court pass can revisit the plan. |
+| L-17a / B-04a | **Court cover pass (50 pieces)** | 6 hub pieces were applied and checked separately. The 50 court pieces were not: 14 court applies rolled back, the new props overlap the base tree/rock bounds or hit unloadable asset paths, and **0 of 50 court pieces saved**; the base 270 court props are unchanged. The plan also cannot run as written: court 02 would go from 79 to 84 actors, over the 80 cap. The base courts are the shipping level. A future reduced pass can revisit the plan. |
 
 ## 4b. Extra applied
 
@@ -85,12 +88,12 @@ This work is not one of the 30 cards and is not part of the 20/20 required build
 |---|---|---|
 | L-01 | 10 court shells, 10 A/B spawner pairs and 32 lobby spawns | 8 start pads + 24 overflow pads. |
 | L-02 | Hub static layout: central board, 4 targets, warmup pads | Board, 4 target actors, 32 pads. |
-| L-03 | Court 01 classic layout: 6 cover boxes, 2 ramps, rocks and pines | 70 actors; A/B spawn renders viewed. |
+| L-03 | Court 01 classic layout: 6 cover boxes, 2 ramps, rocks and pines | 72 actors; A/B spawn renders viewed. |
 | L-04 | Court 01 diagonal landmark arches | Two arches; one in each spawn view; 2/2 focused check. |
 | L-04a | Court 01 cover review | A/B editor renders; cover and spawn line read. |
-| L-05 | Courts 02–05 theme passes | 42–77 actors per court; bounds pass. |
-| L-06 | Courts 06–10 theme passes | 46–51 actors per court; bounds pass. |
-| L-07 | Bounds, spawn clearance and spawn-line audit for 02–10 | 9/9 courts; court 04 pond plane is the ground exception. |
+| L-05 | Courts 02–05 theme passes | 44–79 actors per court; bounds pass. |
+| L-06 | Courts 06–10 theme passes | 48–53 actors per court; bounds pass. |
+| L-07 | Bounds, spawn clearance and spawn-line audit for 01–10 | 10/10 courts; court 04 pond plane is the ground exception. |
 | L-08 | Entrance sign text and device values | 10/10 texts and settings match. |
 | L-09 | Sign faces and both gold shades | All 10 faces and both shades viewed in editor renders. |
 | L-10 | One point light per court | 10 lights, distinct tints, saved. |
@@ -98,7 +101,7 @@ This work is not one of the 30 cards and is not part of the 20/20 required build
 | L-13 | Court enclosure and cross-court sightlines | 900 uu walls; traces block every court pair and court-to-hub line. |
 | B-01 | Ten courts and 32 lobby spawns | 10 courts; 8 start + 24 overflow pads. |
 | B-02 | Enclosed courts | 900 uu walls; collision trace blocks every pair at eye height. |
-| B-03 | Court 01 art pass | 70 actors; two arches and four detail props. |
+| B-03 | Court 01 art pass | 72 actors; two arches and six detail props. |
 | B-03a | Court 01 visual review | A/B renders; cover and spawn line read. |
 | B-05 | Four training targets | East, West, North and South. |
 | B-06 | Course entrance signs | 10 signs match `ArenaNames`. |
@@ -113,25 +116,27 @@ gate, not a build card.
 
 | Court | Theme | Actors | Static | Note |
 |---:|---|---:|---|---|
-| 01 | Rapid Classic | 70 | Done | Two matching arches; A/B renders viewed. |
-| 02 | Tilted Block | 77 | Done | Street façades and six windows; 51-of-51 check. |
-| 03 | Container Yard | 44 | Done | Stacked containers; bounds pass. |
-| 04 | Frozen Pond | 42 | Done | 5 uu pond plane is a ground-plane exception, not cover. |
+| 01 | Rapid Classic | 72 | Done | Two matching arches; A/B renders viewed. |
+| 02 | Tilted Block | 79 | Done | Street façades and six windows; 51-of-51 check. |
+| 03 | Container Yard | 46 | Done | Stacked containers; bounds pass. |
+| 04 | Frozen Pond | 44 | Done | 5 uu pond plane is a ground-plane exception, not cover. |
 | 05 | Desert Ruins | 48 | Done | Broken colonnade; bounds pass. |
-| 06 | Jungle Temple | 50 | Done | Temple arch and columns; one flowerbed. |
-| 07 | Bunker | 46 | Done | Cell-wall corridors; 46 live actors. |
-| 08 | Foundry | 51 | Done | Shelves and wall pipe; 25-of-25 focused check. |
-| 09 | Rooftops | 51 | Done | AC units and masts; 51 actors. |
-| 10 | The Pit | 51 | Done | Arches and columns; 51 actors. |
+| 06 | Jungle Temple | 52 | Done | Temple arch and columns; three detail props. |
+| 07 | Bunker | 48 | Done | Cell-wall corridors; 48 live actors. |
+| 08 | Foundry | 53 | Done | Shelves and wall pipe; 25-of-25 focused check. |
+| 09 | Rooftops | 53 | Done | AC units and masts; 53 actors. |
+| 10 | The Pit | 52 | Done | Arches and columns; 52 actors. |
 
 ## 7. Evidence and limits
 
-- `bun run check`: **71 tests pass, 451 expectations**; every local Markdown
+- `bun run check`: **78 tests pass, 480 expectations**; every local Markdown
   link resolves.
-- `court-check-all`: **9/9 courts 02–10 pass**; court 04 reports five 5 uu
+- `court-check-all`: **10/10 courts 01–10 pass**; court 04 reports five 5 uu
   ground-plane overlaps from the pond plane.
-- `detail-bounds`: **53/53 detail props** pass in all 10 courts.
+- `detail-bounds`: **70/70 detail props** pass in all 10 courts.
+- Detail read-back: **84 of 84** at 9000, shadows off and dynamic indirect off.
 - Publish memory: **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget.
+  The 6 hub cover, 21 detail and 14 skyline actors are after that result.
 - The 10 point lights are saved; all 10 sign texts match `ArenaNames`.
 - The base 270 props are unchanged.
 
@@ -163,9 +168,9 @@ planned. Final decisions: [`level-final.md`](level-final.md).
 | # | Idea | Delivered | Status |
 |---:|---|---|---|
 | 1 | Two-human duel and route record | Six-waypoint sheet and heatmap schema | Live blocked |
-| 2 | Free-space probe and 3-court subset | Read-only probe; courts 03, 08, 10; 0 saved | Live blocked |
+| 2 | Free-space probe and 3-court subset | Probe read RapidHub: 6 of 6 cells free; 0 saved | Probe done |
 | 3 | Lane and sightline map | Court atlas and lane table | Design done |
-| 4 | Cover budget | 60 / 8 / 80 caps; all 10 pass | Design done |
+| 4 | Cover budget | 60 / 8 / 80 caps; all 10 pass, live audit 0 drift | Design done |
 | 5 | One fight feature per court | Ten features on existing props | Design done |
 | 6 | Hub first minute | Five beats and a distance model | Design done |
 | 7 | Night cover readability | Tint model and 10-court scorecard | Live blocked |
@@ -173,8 +178,8 @@ planned. Final decisions: [`level-final.md`](level-final.md).
 | 9 | Playtest heatmap | CSV writer and summary | Live blocked |
 | 10 | High ground and fall risk | Static table and live check | Design done |
 
-Status split: **6 design done**, **4 live blocked** and **0 live claims**. The
-tint model is **4 pass / 6 review**; the scorecard is blank. The two-human
+Status split: **7 design/probe done**, **3 live blocked** and **0 live claims**.
+The tint model is **4 pass / 6 review**; the scorecard is blank. The two-human
 duel, live lane trace, night scores and playtest data are still open. Full
 record: [`level-next-layer.md`](level-next-layer.md).
 

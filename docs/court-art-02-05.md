@@ -11,7 +11,7 @@ Each table lists only the pieces added in this pass; the check line covers all
 theme props in the court. `minimum line gap` is the all-prop minimum unless it
 is marked `tall`.
 
-## Court 02 — Tilted Block (12 second-pass + 6 windows; 77 actors total)
+## Court 02 — Tilted Block (12 second-pass + 6 windows; 79 actors total)
 
 A far-wall street front behind the centre cover, with two building signs and six front panels. A large sign that floated above the wall was removed after the render review. A 10 December pass adds six Agency façade windows to the two three-storey street façades.
 
@@ -49,13 +49,13 @@ signs.
 `bun tools/court-check.js 02 'RH_Court_02_(Block|Dumpster|Trash|Bench|AC|Antenna|Sign_|Window)'`:
 **PASS, 51 of 51 inside, minimum pad 1023, minimum line 1223, 0 cover
 overlaps, 0 ground-plane overlaps, 0 strays**. The check includes the six
-window labels; 77 actors are in the court. Six detail-layer props (one flag,
-two flowerbeds, one potted flower and two benches) are outside this theme check and pass
-their own `RH_Court_02_Detail_` check.
+window labels; 79 actors are in the court. Eight detail-layer props (one flag,
+two flowerbeds, one potted flower, two benches and two second-pass crates) are
+outside this theme check and pass their own `RH_Court_02_Detail_` check.
 
 Render: `bun tools/court-shots.js 02 960 540 a` and `b` were viewed at 960×540, plus close-ups of both window façades; none are committed.
 
-## Court 03 — Container Yard (6 new; 44 actors total)
+## Court 03 — Container Yard (6 new; 46 actors total)
 
 A stacked far-wall yard. One extra container was placed at the west side to
 break the centre silhouette.
@@ -75,7 +75,7 @@ ground-plane overlaps, 0 strays**.
 
 Render: `bun tools/court-shots.js 03` (720×405; viewed, not committed).
 
-## Court 04 — Frozen Pond (6 new net; 42 actors total)
+## Court 04 — Frozen Pond (6 new net; 44 actors total)
 
 Tall pines and snow shapes at the far wall and both sides. The first snow bank
 (`..._Bank_1`) was removed because it overlapped Rock_2 and Wing-1. A third

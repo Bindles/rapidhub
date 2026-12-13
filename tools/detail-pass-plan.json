@@ -1,5 +1,5 @@
 {
-  "status": "Plan only. No actor is saved. The live probe ran on 2026-12-13 in RapidHub; every x/y below is the best free cell from --probe. Run --check, then --apply when RapidHub is open.",
+  "status": "Applied and saved on 2026-12-13: 21/21 actors, draw 9000, shadows off, dynamic indirect off; --verify passes. The live probe found offset 0,0 for every piece. Run --check and --probe before a re-apply.",
   "caps": {
     "detail": 8,
     "actors": 80

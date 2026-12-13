@@ -210,12 +210,17 @@ export function startBackupSchedule(options: BackupScheduleOptions): BackupRunne
   const newest = listBackups(options.dir).at(-1);
   let newestAge = Infinity;
   if (newest) {
-    // Adopt the copy that is already there, so a restart does not report a
-    // false alarm before the next scheduled run.
-    const info = statSync(newest);
-    newestAge = Date.now() - info.mtimeMs;
-    state.lastBackupAt = info.mtime.toISOString();
-    state.lastBackupBytes = info.size;
+    // Adopt the copy that is already there, but only after it reads back.
+    // A corrupt file must not hide behind a fresh timestamp.
+    try {
+      verifyBackup(newest);
+      const info = statSync(newest);
+      newestAge = Date.now() - info.mtimeMs;
+      state.lastBackupAt = info.mtime.toISOString();
+      state.lastBackupBytes = info.size;
+    } catch (error) {
+      errorLog("[backup] newest copy is not usable; writing a new one", error);
+    }
   }
   if (newestAge >= intervalMs) {
     run();

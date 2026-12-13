@@ -155,6 +155,41 @@ describe("database backups", () => {
     }
   });
 
+  test("a corrupt newest copy is not adopted and is replaced", () => {
+    const { db, dir } = seededDb();
+    const backupDir = join(dir, "backups");
+    const started = Date.now();
+    const old = createBackup(db, {
+      dir: backupDir,
+      keep: 3,
+      now: new Date(started - 10_000),
+    });
+    writeFileSync(old.path, "not a database");
+
+    const errors: string[] = [];
+    const runner = startBackupSchedule({
+      db,
+      dir: backupDir,
+      keep: 3,
+      intervalMs: 60_000,
+      now: () => new Date(started + 1000),
+      log: () => {},
+      errorLog: (message) => errors.push(message),
+    });
+
+    try {
+      const status = runner.status();
+      expect(errors.some((line) => line.includes("not usable"))).toBe(true);
+      expect(status.ok).toBe(true);
+      expect(status.lastBackupAt).toBe(new Date(started + 1000).toISOString());
+      expect(listBackups(backupDir)).toHaveLength(2);
+      const newest = listBackups(backupDir).at(-1) as string;
+      expect(verifyBackup(newest)).toEqual({ matches: 1, players: 2 });
+    } finally {
+      runner.stop();
+    }
+  });
+
   test("a failed backup reports a code and keeps no copy", () => {
     const { db, dir } = seededDb();
     const blocker = join(dir, "not-a-folder");

@@ -7,6 +7,14 @@ added, moved or removed for this record.** A separate 14-piece exterior skyline
 layer (10 court, 4 hub) is saved outside every playable floor; it is extra to the
 frozen base. The nine release gates are separate and **0/9**. Live checks remain open; this page does not claim one.
 
+**Second detail pass, 13 December 2026.** The table includes the 17 court
+props and 4 hub props saved by the second detail pass. The live level has **70
+court detail props**, **547 court actors** and **84 detail props** in total (70
+court + 14 hub). The pass check passes 21/21 and the court detail bounds check
+passes 70/70. See [`detail-pass-2.md`](detail-pass-2.md). This adds
+detail-layer props only; the 270 base court props, the caps and the six
+decisions do not change.
+
 This page closes the static design. It records the decisions for the open
 questions in [`level-next-layer.md`](level-next-layer.md) and sets the change
 freeze. The gate list is in
@@ -20,15 +28,16 @@ freeze. The gate list is in
 | Courts | **10** | 10 shells and 10 A/B spawner pairs |
 | Court floor | **6700 × 5500 uu** | Walls 900 uu, Z 1000–1900 |
 | Base court props | **270** | 223 theme, 47 base natural |
-| Court detail props | **53** | `detail-bounds` 53/53 |
-| Court actors | **530** | 70 / 77 / 44 / 42 / 48 / 50 / 46 / 51 / 51 / 51 |
+| Court detail props | **70** | `detail-bounds` 70/70 |
+| Court actors | **547** | 72 / 79 / 46 / 44 / 48 / 52 / 48 / 53 / 53 / 52 |
 | Hub | **6000 × 6000 uu**, top Z 1000 | Floor and 500 uu boundary walls |
 | Lobby spawns | **32** | 8 start pads + 24 overflow pads |
 | Hub cover | **6 extra pieces** | Four crates and two benches; outside the 270 |
+| Hub detail props | **14 extra pieces** | 10 prior + 4 from the 13 December pass |
 | Skyline layer | **14 extra pieces** | 10 court + 4 hub; outside every floor; 620 RH actors |
 | Entrance signs | **10 of 10** | Text matches `ArenaNames`; editor faces viewed |
 | Court lights | **10** | One per court, Z 2800; Time of Day 10:00 PM |
-| Publish memory | **34.3 MiB of 300 MiB (11.4%)** | Result 44; static memory, not a cook |
+| Publish memory | **34.3 MiB of 300 MiB (11.4%)** | Result 44; predates the 6 hub cover, 21 detail and 14 skyline pieces; static memory, not a cook |
 | Release gates | **0 of 9** | Live or human checks; not design work |
 
 The six hub cover pieces are extra. They are outside the 20/20 build and the
@@ -59,12 +68,13 @@ court check.
 ### 2. Three-court cover subset: not applied
 
 **Decision: close the 3 × 2 subset for launch.** The base courts ship with the
-270 props. The free-space probe has not read RapidHub, and **0 of 6** subset
-props are saved. The 50-piece court cover pass is descoped.
+270 props. The free-space probe read RapidHub on 13 December: 6 of 6 cells are
+free, and **0 of 6 subset props** are saved.
+The 50-piece court cover pass is descoped. The free cells do not change the
+decision.
 
 Reopen only as a future human placement pass after the two-human duel and the
 32-player run, or if a human art review finds a court with no mid-map cover.
-The probe must find a free cell for every prop first.
 
 ### 3. Night palette: frozen for the live scorecard
 
@@ -103,10 +113,12 @@ The path is in [`hub-first-minute.md`](hub-first-minute.md). The lanes are in
 ### 6. Cover budget: freeze the caps
 
 **Decision: keep 60 culled props / 8 detail props / 80 actors per court.** All
-ten courts pass the saved record. Court 02 is tightest at 53 culled props and 77
-actors. Court 05 is at the detail cap with 0 headroom. The caps are a freeze
+ten courts pass the saved record. Court 02 is tightest at 53 culled props and 79
+actors. Courts 02, 03, 05, 08, 09 and 10 are at the detail cap with 0 headroom.
+The caps are a freeze
 rule; the headroom is not a request to fill it. No court prop is added for
-launch. The six hub pieces are outside these caps.
+launch except the 13 December second detail pass (17 court props). The six hub
+pieces are outside these caps.
 
 ## 3. Change freeze
 

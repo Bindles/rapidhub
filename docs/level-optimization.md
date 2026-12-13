@@ -1,13 +1,14 @@
 # Level performance
 
-Date: 10 December 2026. Live UEFN project at
+Date: 10 December 2026; detail update 13 December 2026. Live UEFN project at
 `C:\Project\uefn\fortnite\RapidHub`.
 
 This page has two passes: a static 9000 uu draw-distance cull on the 270 court
 props, and a shadow and indirect-lighting cut on the 87 small props. The newest
 publish memory result is result 44 (35,918,334 B = 34.3 MiB, 11.4%). The current
-level has the 10 December detail and polish layers and the 10:00 PM Time of Day
-setting. The five stored frame samples in the table below are from earlier
+level has the 10 December layers, the 11 December hub cover, the 13 December
+detail and skyline passes and the 10:00 PM Time of Day setting. The result
+predates the 41 actors added after 10 December. The five stored frame samples in the table below are from earlier
 sessions; the 10 December live session added samples, but none is a fight or a
 32-player run.
 
@@ -25,7 +26,10 @@ sessions; the 10 December live session added samples, but none is a fight or a
 
 Result 44 is the newest completed calculation. Result 43 matches at
 35,918,334 B; result 42 is 1 B higher at 35,918,335 B. The current level has the
-63-prop detail layer, the hub polish and the 10:00 PM Time of Day setting.
+84-prop detail layer, the hub polish and the 10:00 PM Time of Day setting. The
+6 hub cover actors (11 December), the 21 detail props and the 14 skyline actors
+(13 December) are after result 44, so the 34.3 MiB result does not include any
+of the 41.
 Result 22 was 34,130,034 B (32.55 MiB, 10.8%) before the layer; the new result
 is 1,788,300 B (1.71 MiB, 5.2%) higher. The calculation is static memory; a full
 cook is still not measured.
@@ -64,7 +68,7 @@ max are not an island court result. None of the five sources is a fight.
 | Item | Value |
 |---|---:|
 | Court props | **270** (223 theme, 47 base natural) |
-| Detail props (10 Dec) | **63** (53 court, 10 hub), 9000 uu, no shadows, no dynamic indirect |
+| Detail props (13 Dec) | **84** (70 court, 14 hub), 9000 uu, no shadows, no dynamic indirect |
 | Unique meshes | 50 |
 | LOD0 triangles | **277,724** |
 | Nanite meshes | 39 |
@@ -160,15 +164,16 @@ The selection also matched three tall pines outside the court prop set:
 | Read-back, theme flags | **223 of 223** `bPropagateDrawDistanceOnAdditionalComponent = false` |
 | Read-back after a level reload, draw distance | `LoadLevel` reopened `RapidHub`; **270 of 270** still at 9000, theme flags still off. A sentinel set to 0 without saving read back as 9000 after the reload, so the values come from disk |
 | `bun tools/level-shadows.js` | **270 props, 87 short, 86 shadows off, 1 known Blueprint exception, 0 unexpected**; read-only verify |
+| Detail read-back, 13 Dec | **84 of 84** at 9000, shadows off and dynamic indirect off; 0 mismatches |
 | Python shadow/indirect pass | 273 actors selected (270 court props plus 3 pines), **87 short**, **87 shadow off**, 273 indirect off, **273 packages saved**, 0 failures |
 | Tall-prop revert | **186 tall** restored to indirect on (183 court props plus 3 pines), **87 short** kept off, **186 packages saved** |
 | Read-back after a level reload, shadow/indirect | 273 selected, 87 short, **1 short prop still casts** (`RH_Court_02_Trash_Pile`), **186 tall props have indirect on**, **87 short props have indirect off**; no other mismatch |
 | Review renders | Court 01 spawn A and the hub north pad at 960x540 after the cut: spawn line, cover and materials render; the tall cover faces are sun-dark with or without the indirect cut |
-| `bun run court-check-all` | **9 of 9** theme courts 02-10 pass, then **53 of 53** detail props in courts 01-10 |
-| `bun run check` | **71 tests**, 451 expectations pass |
+| `bun run court-check-all` | **10 of 10** theme/cover sets 01-10 pass, then **70 of 70** detail props |
+| `bun run check` | **78 tests**, 480 expectations pass |
 | `bun tools/court-check.js 08 'RH_Court_08_Foundry'` | **25 of 25** pass, 0 overlaps |
 | `bun tools/court-check.js 01 'RH_Court_01_Landmark'` | **2 of 2** pass |
-| Actor counts after the detail layer | 70 / 77 / 44 / 42 / 48 / 50 / 46 / 51 / 51 / 51 |
+| Actor counts after the detail pass | 72 / 79 / 46 / 44 / 48 / 52 / 48 / 53 / 53 / 52 |
 
 `tools/level-cull.js` is a dry run by default. `--apply` sets the distance and
 saves each actor. The pass is idempotent, so it is safe to run again.
@@ -196,18 +201,21 @@ The kept detail is `RH_Court_08_Foundry_WallPipe`, an industrial pipe assembly a
 the spawn-B render. Court 08 is now **51 actors**, and its focused check passes
 **25 of 25**. The court 01 arch pair remains the other recent visual addition.
 
-The 10 December detail and polish layers add **63 props** (53 in the ten courts, 10 in the hub) with `lDMaxDrawDistance = 9000`, cast shadow off and dynamic
-indirect off. Its labels are outside this document's 270-prop set, so the
-`level-cull` and `level-shadows` counts above are unchanged. The final detail
-cull set and read back 63 of 63 at 9000 after the render-review removals, the
-polish pass and additions. The newest completed publish memory result is
-result 44, 35,918,334 B = 34.3 MiB (11.4% of 300 MiB).
+The 10 December layers added **63 props** (53 in the ten courts, 10 in the hub);
+the 13 December second pass adds **21** (17 court, 4 hub). The live detail layer
+is **84 props** (70 court, 14 hub) with `lDMaxDrawDistance = 9000`, cast shadow
+off and dynamic indirect off. Its labels are outside this document's 270-prop
+set, so the `level-cull` and `level-shadows` counts above are unchanged. The
+detail cull set read back **84 of 84** at 9000 on 13 December, and all 84 have
+shadows off and dynamic indirect off. The newest
+completed publish memory result is result 44, 35,918,334 B = 34.3 MiB (11.4% of
+300 MiB); it predates the 6 hub cover, 21 detail and 14 skyline actors.
 
 The 11 December hub extra adds **6 hub cover actors** (four crates and two
 benches). All 12 mesh components read 9000 draw distance after
 `cover-pass --fix-draw --court hub`; their shadow and dynamic-indirect flags are
-unchanged. They are outside the 270-court and 63-detail counts and are not in
-the 34.3 MiB result. No frame-time or memory result exists for them.
+unchanged. They are outside the 270-court and 84-detail counts and are not in the
+  34.3 MiB result. No frame-time or memory result exists for them.
 
 ## 7. Still open
 
@@ -220,7 +228,8 @@ the 34.3 MiB result. No frame-time or memory result exists for them.
   cover shadows dominate, the next cut needs its own visual check.
 - Cooked island size is not measured. The latest publish memory result (34.3 MiB
   of 300 MiB, result 44) is the measured budget check, not a full cook; it
-  includes the detail and polish layers.
+  includes the 63 detail props that existed on 10 December. The 41 actors added
+  later are not in it.
 - Courts 03-10 live lighting views now exist (800×450, 10 Dec); a live sign view
   and a human art review remain open. The local install service is fixed and the
   client connects. See [`live-lighting-review.md`](live-lighting-review.md).

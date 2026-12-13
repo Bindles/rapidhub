@@ -174,7 +174,7 @@ Do not put a fake island code in the trailer. Add the real code only after publi
 - [x] The live `RapidHub.verse` is in the project; **Verse > Build Verse Code** returned SUCCESS with no diagnostics (SP-01).
 - [x] The hub and 10 courses are built; all 10 have a theme pass and an entrance sign (bounds-checked).
 - [ ] Review all signs in a live session; spawn-A and spawn-B editor renders were viewed and 10 point lights are placed. All 10 courts are captured live; a live sign view is open. See [`live-lighting-review.md`](live-lighting-review.md).
-- [x] With the editor open, run `bun run court-check-all`; courts 02–10 all returned 0 (9/9).
+- [x] With the editor open, run `bun run court-check-all`; courts 01–10 all returned 0 (10/10).
 - [ ] Confirm 32 lobby spawners, 10 A/B course spawner pairs and 4 training targets are wired in arena order (AC-02).
 - [ ] Apply every Island Setting in [`../verse/README.md`](../verse/README.md) section 3 (AC-03).
 - [ ] Run the test ladder at 1, 2, 4, 12 and 32 players, with two human clients for the duel rows.

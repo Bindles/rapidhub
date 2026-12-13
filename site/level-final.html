@@ -53,6 +53,8 @@
 
       <p class="intro">The required static level work is complete and frozen. No base actor was added, moved or removed for this record. A separate 14-piece exterior skyline layer is saved outside every playable floor; it is extra to the frozen base. The six decisions below close the design questions that were still open. The live checks remain open; this page does not claim one.</p>
 
+      <p><strong>Second detail pass, 13 December 2026.</strong> The table includes the 17 court props and 4 hub props saved by the second detail pass. The live level has 70 court detail props, 547 court actors and 84 detail props in total (70 court + 14 hub). The pass check passes 21/21 and the court detail bounds check passes 70/70. See <code>docs/detail-pass-2.md</code>.</p>
+
       <h2 id="final">What is final</h2>
       <div class="court-table-wrap">
         <table class="court-table">
@@ -64,15 +66,16 @@
             <tr><th scope="row">Courts</th><td>10</td><td>10 shells and 10 A/B spawner pairs</td></tr>
             <tr><th scope="row">Court floor</th><td>6700 × 5500 uu</td><td>900 uu walls, Z 1000–1900</td></tr>
             <tr><th scope="row">Base court props</th><td>270</td><td>223 theme, 47 base natural</td></tr>
-            <tr><th scope="row">Court detail props</th><td>53</td><td>Detail bounds 53/53</td></tr>
-            <tr><th scope="row">Court actors</th><td>530</td><td>70 / 77 / 44 / 42 / 48 / 50 / 46 / 51 / 51 / 51</td></tr>
+            <tr><th scope="row">Court detail props</th><td>70</td><td>Detail bounds 70/70</td></tr>
+            <tr><th scope="row">Court actors</th><td>547</td><td>72 / 79 / 46 / 44 / 48 / 52 / 48 / 53 / 53 / 52</td></tr>
             <tr><th scope="row">Hub</th><td>6000 × 6000 uu</td><td>Floor top Z 1000; 500 uu boundary walls</td></tr>
             <tr><th scope="row">Lobby spawns</th><td>32</td><td>8 start pads + 24 overflow pads</td></tr>
             <tr><th scope="row">Hub cover</th><td>6 extra pieces</td><td>Four crates and two benches; outside the 270</td></tr>
+            <tr><th scope="row">Hub detail props</th><td>14 extra pieces</td><td>10 prior + 4 from the 13 December pass</td></tr>
             <tr><th scope="row">Skyline layer</th><td>14 extra pieces</td><td>10 court + 4 hub; outside every floor; 620 RH actors</td></tr>
             <tr><th scope="row">Entrance signs</th><td>10 of 10</td><td>Text matches <code>ArenaNames</code>; editor faces viewed</td></tr>
             <tr><th scope="row">Court lights</th><td>10</td><td>One per court, Z 2800; Time of Day 10:00 PM</td></tr>
-            <tr><th scope="row">Publish memory</th><td>34.3 MiB of 300 MiB</td><td>Result 44; static memory, not a cook</td></tr>
+            <tr><th scope="row">Publish memory</th><td>34.3 MiB of 300 MiB</td><td>Result 44; predates the 6 hub cover, 21 detail and 14 skyline pieces; static memory, not a cook</td></tr>
             <tr><th scope="row">Release gates</th><td>0 of 9</td><td>Live or human checks; not design work</td></tr>
           </tbody>
         </table>
@@ -86,7 +89,7 @@
       <p>Reopen only for a live spawn view that shows a tree filling a lane or a tuft reading as cover. The apply gate still needs one actor, before and after renders, a revert transform and a court check.</p>
 
       <h3 id="subset">2. Three-court cover subset: not applied</h3>
-      <p>The base courts ship with the 270 props. The free-space probe has not read RapidHub, and 0 of 6 subset props are saved. The 50-piece court cover pass is descoped. Reopen only as a future human placement pass after the two-human duel and the 32-player run, or if a human art review finds a court with no mid-map cover.</p>
+      <p>The base courts ship with the 270 props. The free-space probe read RapidHub on 13 December: 6 of 6 cells are free, and 0 of 6 subset props are saved. The 50-piece court cover pass is descoped; the free cells do not change the decision. Reopen only as a future human placement pass after the two-human duel and the 32-player run, or if a human art review finds a court with no mid-map cover.</p>
 
       <h3 id="night">3. Night palette: frozen for the live scorecard</h3>
       <p>Keep the ten saved tints. The tint model is 4 pass and 6 review: courts 02, 04, 05, 07, 08 and 10 are below Y 0.70; court 08 is also above chroma 0.45. That is a model result, not a dark-court finding. The live scorecard is blank, 0 of 10 rows.</p>
@@ -99,7 +102,7 @@
       <p>Keep the five-beat hub path, the 600 uu/s model and the per-court lane table. No new geometry. The hub path is a coordinate plan; the lanes are design intent. The live walk and the read-only court audit measure them and win if they disagree.</p>
 
       <h3 id="caps">6. Cover budget: freeze the caps</h3>
-      <p>Keep 60 culled props, 8 detail props and 80 actors per court. All ten courts pass the saved record. Court 02 is tightest at 53 culled props and 77 actors. Court 05 is at the detail cap with 0 headroom. The caps are a freeze rule; the headroom is not a request to fill it. The six hub pieces are outside these caps.</p>
+      <p>Keep 60 culled props, 8 detail props and 80 actors per court. All ten courts pass the saved record. Court 02 is tightest at 53 culled props and 79 actors. Courts 02, 03, 05, 08, 09 and 10 are at the detail cap with 0 headroom. The caps are a freeze rule; the headroom is not a request to fill it. No court prop is added for launch except the 13 December second detail pass (17 court props). The six hub pieces are outside these caps.</p>
 
       <h2 id="freeze">Change freeze</h2>
       <p>No static level change until a named release gate fails, a human art review asks for a change, or a platform limit forces one. A change then needs one actor at a time, a before and after render from the same camera, the exact old transform in a revert list, the court or hub check with the detail bounds check, and a doc update.</p>

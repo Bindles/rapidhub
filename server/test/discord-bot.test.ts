@@ -69,6 +69,35 @@ function fakeFetch(calls: Array<{ url: string; init: RequestInit }>) {
   }) as unknown as typeof fetch;
 }
 
+class FakeSocket {
+  readyState = 1;
+  sent: string[] = [];
+  private listeners = new Map<string, Array<(event: any) => void>>();
+
+  addEventListener(type: string, listener: (event: any) => void): void {
+    const list = this.listeners.get(type) ?? [];
+    list.push(listener);
+    this.listeners.set(type, list);
+  }
+
+  send(data: string): void {
+    this.sent.push(String(data));
+  }
+
+  close(code = 1000): void {
+    this.readyState = 3;
+    this.emit("close", { code, reason: "" });
+  }
+
+  emit(type: string, event: unknown): void {
+    for (const listener of this.listeners.get(type) ?? []) listener(event);
+  }
+
+  serverSend(payload: unknown): void {
+    this.emit("message", { data: JSON.stringify(payload) });
+  }
+}
+
 afterEach(() => {
   for (const handle of dbHandles.splice(0)) handle.close();
 });
@@ -211,15 +240,38 @@ describe("/stats", () => {
       { db: handle },
       interaction("stats", [{ name: "player", value: "**Rook**" }]),
     );
-    expect(found.data.embeds?.[0].title).toBe("\\*\\*Rook\\*\\*");
+    // A title is plain text, so the handle stays as written.
+    expect(found.data.embeds?.[0].title).toBe("**Rook**");
 
     const missing = await handleInteraction(
       { db: handle },
-      interaction("stats", [{ name: "player", value: "nobody" }]),
+      interaction("stats", [{ name: "player", value: "no\nbody" }]),
     );
     expect(missing.data.flags).toBe(64);
     expect(missing.data.content).toContain("No card");
+    expect(missing.data.content).not.toContain("\n");
     expect(missing.data.embeds).toBeUndefined();
+  });
+
+  test("folds a newline in a handle into one line", async () => {
+    const handle = db();
+    recordMatch(handle, {
+      matchId: "m1",
+      season: 1,
+      playerA: { key: "a", handle: "Line\nBreak", score: 5 },
+      playerB: { key: "b", handle: "Owl", score: 1 },
+      durationSeconds: 60,
+      course: "Rapid Classic",
+      endedAt: "2026-12-13T12:00:00.000Z",
+      result: "a",
+      winnerKey: "a",
+    });
+
+    const response = await handleInteraction(
+      { db: handle },
+      interaction("stats", [{ name: "player", value: "Line\nBreak" }]),
+    );
+    expect(response.data.embeds?.[0].title).toBe("Line Break");
   });
 });
 
@@ -270,7 +322,7 @@ describe("/leaderboard", () => {
     expect(embed?.fields?.find((field) => field.name === "Lifetime score")?.value).toBe("3");
   });
 
-  test("escapes brackets so a handle cannot become a masked link", async () => {
+  test("escapes brackets in a leaderboard handle", async () => {
     const handle = db();
     recordMatch(handle, {
       matchId: "m1",
@@ -366,6 +418,34 @@ describe("/claim and the role grant", () => {
       interaction("claim", [{ name: "submission", value: card.id }], "user-2"),
     );
     expect(secondUser.data.content).toContain("already linked to another Discord account");
+  });
+
+  test("rejects a claim from another guild or a DM before linking", async () => {
+    const handle = db();
+    const card = submission(handle);
+
+    const otherGuild = await handleInteraction(
+      { db: handle, guildId: "guild-1" },
+      {
+        ...interaction("claim", [{ name: "submission", value: card.id }]),
+        guild_id: "guild-2",
+      },
+    );
+    expect(otherGuild.data.content).toContain("Use /claim in the RapidHub server");
+    expect(getDiscordLink(handle, "user-1")).toBeUndefined();
+
+    const dm = await handleInteraction(
+      { db: handle, guildId: "guild-1" },
+      {
+        id: "interaction-1",
+        token: "interaction-token",
+        type: 2,
+        user: { id: "user-1" },
+        data: { name: "claim", options: [{ name: "submission", value: card.id }] },
+      },
+    );
+    expect(dm.data.content).toContain("Use /claim in the RapidHub server");
+    expect(getDiscordLink(handle, "user-1")).toBeUndefined();
   });
 
   test("a verified card grants the role through the bot", async () => {
@@ -478,5 +558,75 @@ describe("/claim and the role grant", () => {
 
     await failing.onVerified(card.player.key);
     expect(logs.some((line) => line.includes("role grant failed"))).toBe(true);
+  });
+});
+
+describe("gateway loop", () => {
+  test("identifies, registers commands and answers an interaction", async () => {
+    const socket = new FakeSocket();
+    const calls: string[] = [];
+
+    // Resolve on the REST call itself, so the test waits for real work and not
+    // for a guessed delay.
+    let markRegistered!: () => void;
+    const registered = new Promise<void>((resolve) => (markRegistered = resolve));
+    let markAnswered!: () => void;
+    const answered = new Promise<void>((resolve) => (markAnswered = resolve));
+
+    const bot = createDiscordBot({
+      db: db(),
+      config: { token: "bot-token", applicationId: "app-1" },
+      rest: {
+        registerCommands: async () => {
+          calls.push("register");
+          markRegistered();
+          return new Response(null, { status: 204 });
+        },
+        interactionCallback: async (interaction) => {
+          calls.push(`callback:${interaction.id}`);
+          markAnswered();
+          return new Response(null, { status: 204 });
+        },
+        grantRole: async () => new Response(null, { status: 204 }),
+      },
+      webSocketFactory: () => socket as unknown as WebSocket,
+      log: () => {},
+    });
+
+    try {
+      bot.start();
+      socket.serverSend({ op: 10, d: { heartbeat_interval: 60_000 } });
+      const identify = socket.sent
+        .map(
+          (raw) =>
+            JSON.parse(raw) as { op?: number; d?: { token?: string; intents?: number } },
+        )
+        .find((payload) => payload.op === 2);
+      expect(identify?.d?.token).toBe("bot-token");
+      expect(identify?.d?.intents).toBe(0);
+
+      socket.serverSend({ op: 0, t: "READY", s: 1, d: {} });
+      await registered;
+      expect(calls).toContain("register");
+
+      socket.serverSend({
+        op: 0,
+        t: "INTERACTION_CREATE",
+        s: 2,
+        d: {
+          id: "i-1",
+          token: "tok",
+          type: 2,
+          guild_id: "g-1",
+          member: { user: { id: "u-1" } },
+          data: { name: "stats", options: [{ name: "player", value: "nobody" }] },
+        },
+      });
+      await answered;
+      expect(calls).toContain("callback:i-1");
+      expect(bot.status()).toEqual({ connected: true, roleGrant: false, commands: 3 });
+    } finally {
+      bot.stop();
+    }
   });
 });

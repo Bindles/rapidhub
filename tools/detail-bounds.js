@@ -6,10 +6,17 @@
 // Usage: bun tools/detail-bounds.js
 // The UEFN editor must be open with MCP at 127.0.0.1:8000. Exits 1 on failure.
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 const BASE = process.env.UEFN_MCP || 'http://127.0.0.1:8000/mcp';
 const DETAIL = /^RH_Court_(\d{2})_Detail_/;
-// Final detail-layer counts from docs/court-dressing.md.
-const EXPECTED = { '01': 4, '02': 6, '03': 6, '04': 5, '05': 8, '06': 1, '07': 4, '08': 6, '09': 6, '10': 7 };
+// Counts come from the detail-pass plan: the baseline plus its pieces. The plan
+// is the saved record, so a later pass only changes tools/detail-pass-plan.json.
+const PLAN = JSON.parse(readFileSync(join(import.meta.dir, '..', 'tools', 'detail-pass-plan.json'), 'utf8'));
+const EXPECTED = Object.fromEntries(
+  PLAN.courts.map((court) => [court.court, court.currentDetail + (court.pieces ?? []).length]),
+);
 
 let session = null;
 async function post(body) {

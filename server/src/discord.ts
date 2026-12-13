@@ -1,30 +1,27 @@
 import type { PlayerResponse, SubmissionView } from "./types";
+import { escapeDiscordText, plainDiscordText } from "./discord-text";
 
 /**
- * Optional webhook notice. It sends the verified card to a Discord channel.
- * Commands and the role grant live in discord-bot.ts and need a bot token;
- * see server/README.md.
+ * The webhook payload for one verified card. It is separate from the send so a
+ * test can check the text without a live webhook.
  */
-export async function notifyVerifiedCard(
-  webhookUrl: string | undefined,
+export function buildVerifiedCardPayload(
   player: PlayerResponse,
   submission: SubmissionView,
   origin: string,
-): Promise<boolean> {
-  if (!webhookUrl) return false;
-
+) {
   const seasonRow = player.seasons.find((row) => row.season === submission.season.id);
   const handle = player.player.handle ?? submission.player.handle;
   const cardUrl = `${origin}/player?key=${encodeURIComponent(submission.player.key)}`;
-  const payload = {
-    content: `Card verified — ${handle}`,
+  return {
+    content: `Card verified — ${escapeDiscordText(handle)}`,
     allowed_mentions: { parse: [] },
     embeds: [
       {
-        title: `${handle} · ${submission.season.name} card`,
+        title: `${plainDiscordText(handle)} · ${plainDiscordText(submission.season.name)} card`,
         url: cardUrl,
         color: 0x58d6c7,
-        description: `Result: ${submission.player.handle} ${submission.playerScore}–${submission.opponentScore} ${submission.opponent.handle}`,
+        description: `Result: ${escapeDiscordText(submission.player.handle)} ${submission.playerScore}–${submission.opponentScore} ${escapeDiscordText(submission.opponent.handle)}`,
         fields: [
           { name: "Season score", value: String(seasonRow?.points ?? 0), inline: true },
           { name: "Placement", value: seasonRow?.placement ? `#${seasonRow.placement}` : "—", inline: true },
@@ -37,17 +34,31 @@ export async function notifyVerifiedCard(
       },
     ],
   };
+}
+
+/**
+ * Optional webhook notice. It sends the verified card to a Discord channel.
+ * Commands and the role grant live in discord-bot.ts and need a bot token;
+ * see server/README.md.
+ */
+export async function notifyVerifiedCard(
+  webhookUrl: string | undefined,
+  player: PlayerResponse,
+  submission: SubmissionView,
+  origin: string,
+): Promise<void> {
+  if (!webhookUrl) return;
+
+  const payload = buildVerifiedCardPayload(player, submission, origin);
 
   try {
-    const response = await fetch(webhookUrl, {
+    await fetch(webhookUrl, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(5000),
     });
-    return response.ok;
   } catch {
     // A Discord outage must never roll back a verified result.
-    return false;
   }
 }

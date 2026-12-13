@@ -7,7 +7,8 @@ classes resolve under `/Game`. The level was saved actor by actor.
 
 Courts 02–05 and 06–10 each had a first pass. A second pass added six far-wall
 landmarks per court, plus a court 02 street front and two court 08 pieces. A 10 December window pass adds six façade windows in court 02. A 10 December
-detail layer adds 53 court labels and 10 hub labels. Current theme totals are 106
+detail layer adds 53 court labels and 10 hub labels; a 13 December second pass
+adds 17 court labels and 4 hub labels. Current theme totals are 106
 props in 02–05 and 113 new props in 06–10; with the two existing Pit arches that
 is 221 labels across the nine courts. Every court has a named theme, an entrance
 sign and a passing bounds check. Spawn-A and spawn-B editor renders
@@ -51,7 +52,12 @@ viewed in editor renders. See [`live-lighting-review.md`](live-lighting-review.m
 
 ## Detail layer — 10 December 2026
 
-63 detail actors remain after the render review and the polish pass. It removed
+Live update, 13 December 2026: the table below is the live layer after the
+second pass (70 court detail props, 14 hub, 84 total). The prose describes the
+10 December build. See [`detail-pass-2.md`](detail-pass-2.md).
+
+The 10 December layer left 63 detail actors after the render review and the
+polish pass; the 13 December pass adds 21. It removed
 the court 01, 04 and 07 flags and two court 06 pots. The final pass adds one
 court 01 open pot, one court 04 snow mound, one court 02 bench and two hub pots.
 A final polish pass adds one near-spawn accent in courts 02-05 and 07-10. The court 06 trial bed
@@ -64,36 +70,34 @@ the right of each spawn-A view.
 
 A 10 December hub polish adds `RH_Hub_Detail_Bench_W` and
 `RH_Hub_Detail_Pot_S`. The bench is at `(-804, 350, 1000)`, 104 × 300 × 117,
-yaw 90; it reads 18000 draw distance in the 13 December check, not 9000. The
-pot is at `(-300, -1200, 999)`, 116 × 88 × 142. The hub therefore has 10
-detail props and the total is 63; the bench is the one detail prop outside the
-9000 set.
+yaw 90; it reads 9000 draw distance in the 13 December cull check. The
+pot is at `(-300, -1200, 999)`, 116 × 88 × 142. The hub therefore has 14
+detail props and the total is 84 after the second pass.
 
 | Court | Detail props | Detail mix | Final actors |
 |---|---:|---|---:|
-| 01 | 4 | 3 potted flowers, 1 flowerbed | 70 |
-| 02 | 6 | 1 flag, 2 flowerbeds, 1 potted flower, 2 benches | 77 |
-| 03 | 6 | 1 flag, 3 barrels, 2 crates | 44 |
-| 04 | 5 | 2 dishes, 1 campfire, 1 snow mound, 1 snowbank | 42 |
+| 01 | 6 | 3 potted flowers, 1 flowerbed, 2 crates | 72 |
+| 02 | 8 | 1 flag, 2 flowerbeds, 1 potted flower, 2 benches, 2 crates | 79 |
+| 03 | 8 | 1 flag, 5 barrels, 2 crates | 46 |
+| 04 | 7 | 2 dishes, 1 campfire, 1 snow mound, 1 snowbank, 2 snow piles | 44 |
 | 05 | 8 | 4 pottery, 2 sandbags, 1 campfire, 1 flag | 48 |
-| 06 | 1 | 1 flowerbed; trial pots removed | 50 |
-| 07 | 4 | 4 crates; flag removed after overlap | 46 |
-| 08 | 6 | 1 flag, 4 crates, 1 barrel | 51 |
-| 09 | 6 | 2 dishes, 2 potted flowers, 1 flag, 1 AC unit | 51 |
-| 10 | 7 | 1 flag, 4 pottery, 1 crate, 1 campfire | 51 |
-| Hub | 10 | 2 flags, 4 flowerbeds, 3 pots, 1 bench | base unchanged |
-| Total | 63 | | |
+| 06 | 3 | 1 flowerbed, 2 jungle plants | 52 |
+| 07 | 6 | 6 crates; flag removed after overlap | 48 |
+| 08 | 8 | 1 flag, 4 crates, 3 barrels | 53 |
+| 09 | 8 | 2 dishes, 2 potted flowers, 1 flag, 3 AC units | 53 |
+| 10 | 8 | 1 flag, 4 pottery, 2 crates, 1 campfire | 52 |
+| Hub | 14 | 2 flags, 4 flowerbeds, 3 pots, 3 benches, 2 crates | base unchanged |
+| Total | 84 | | |
 
 - Labels are `RH_Court_XX_Detail_*` and `RH_Hub_Detail_*`. They are outside the
   270-prop theme and natural label sets, so `level-cull` and `level-shadows`
   still cover exactly the old 270 props. The detail props keep the performance
   flags set at placement: `lDMaxDrawDistance = 9000`, cast shadow off and
-  dynamic indirect light off. The final detail cull set and read back 62 of 63 at
-  9000 after the render-review removals, the polish pass and the additions; the
-  existing `RH_Hub_Detail_Bench_W` reads 18000.
+  dynamic indirect light off. The detail cull set read back 84 of 84 at 9000, with
+  shadows and dynamic indirect off, on 13 December.
 - `bun run detail-bounds` checks every detail prop in all 10 courts in one
-  read-only pass: **53 of 53 pass** (01 4, 02 6, 03 6, 04 5, 05 8, 06 1, 07 4,
-  08 6, 09 6, 10 7). It also fails if a court no longer has its final count.
+  read-only pass: **70 of 70 pass** (01 6, 02 8, 03 8, 04 7, 05 8, 06 3, 07 6,
+  08 8, 09 8, 10 8). It also fails if a court no longer has its final count.
   Every prop is inside the walls and at least 150 uu from both spawn pads;
   every prop taller than 150 uu is at least 250 uu off the spawn line. It is
   the second stage of `bun run court-check-all`, so the normal live check runs
@@ -127,14 +131,14 @@ and `.review/court-<court>-b.png`; `all` renders all ten. The renders use editor
 daylight, not live game lighting. Both sets were viewed on 9 December 2026; they
 are temporary and are not committed.
 
-## Court 02 — Tilted Block (51 theme props; 77 actors total)
+## Court 02 — Tilted Block (51 theme props; 79 actors total)
 
 The table below is the 33-prop first pass. The second pass adds six far-wall
 pieces and six front panels; a large sign that floated above the wall was
 removed. A third pass adds six Agency façade windows, one on each storey of
-both street façades. Current total: 51 theme props, 77 actors; six of the 77
-are the detail-layer flag, two flowerbeds, potted flower, bench and polish
-bench. See
+both street façades. Current total: 51 theme props, 79 actors; eight of the 79
+are the detail-layer flag, two flowerbeds, potted flower, bench, polish bench
+and two second-pass crates. See
 [`court-art-02-05.md`](court-art-02-05.md).
 
 Two three-storey street façades stand against the long walls. Each façade is
@@ -201,7 +205,7 @@ Each mast is 1424 uu tall from base to middle top (Z 1002 to 2426), with an
 
 The focused check includes the six `Window` labels and the existing cover and
 sign labels: `bun tools/court-check.js 02 'RH_Court_02_(Block|Dumpster|Trash|Bench|AC|Antenna|Sign_|Window)'`.
-It passes 51 of 51 and reports 77 total actors (51 theme, 6 windows, a sign, a light and the 6 detail-layer props).
+It passes 51 of 51 and reports 79 total actors (51 theme, 6 windows, a sign, a light and the 8 detail-layer props).
 
 | Check | Result |
 |---|---|
@@ -214,10 +218,10 @@ It passes 51 of 51 and reports 77 total actors (51 theme, 6 windows, a sign, a l
 | Leftover staging actors (`RH_T_`, `RH_TEST_`) | 0 |
 | `SaveActor` returned no error | 51 of 51 |
 
-## Court 03 — Container Yard (18 theme props; 44 actors total)
+## Court 03 — Container Yard (18 theme props; 46 actors total)
 
 The second pass adds six far-wall containers; current total: 18 theme props,
-44 actors, including six detail-layer props. See [`court-art-02-05.md`](court-art-02-05.md).
+46 actors, including eight detail-layer props. See [`court-art-02-05.md`](court-art-02-05.md).
 
 | Actor | Asset | Position (X, Y, Z) | Scale |
 |---|---|---|---|
@@ -238,10 +242,11 @@ The second pass adds six far-wall containers; current total: 18 theme props,
 Containers 7 and 8 are a mirrored pair inside the yard, so the court has tight
 lanes around the centre cover, not only wall decoration.
 
-## Court 04 — Frozen Pond (17 theme props; 42 actors total)
+## Court 04 — Frozen Pond (17 theme props; 44 actors total)
 
 The second pass adds six snow and pine pieces; current total: 17 theme props,
-42 actors, including five detail-layer props (two dishes, one campfire, one snow mound and one snowbank). See [`court-art-02-05.md`](court-art-02-05.md).
+44 actors, including seven detail-layer props (two dishes, one campfire, one
+snow mound, one snowbank and two second-pass snow piles). See [`court-art-02-05.md`](court-art-02-05.md).
 
 | Actor | Asset | Position (X, Y, Z) | Scale |
 |---|---|---|---|
@@ -297,16 +302,16 @@ floor with their pivot offset.
 | Prop-to-prop overlap with old cover | 0 cover overlaps; 5 ground-plane overlaps reported (court 04 pond plane) |
 | Test and staging actors left | 0 |
 
-`bun run court-check-all` passes all nine checks for courts 02–10. Court 04
+`bun run court-check-all` passes all ten theme/cover sets for courts 01–10. Court 04
 reports the five pond-plane overlaps as ground-plane overlaps, not cover.
 
-## Court 06 — Jungle Temple (50 actors)
+## Court 06 — Jungle Temple (52 actors)
 
 23 new props (17 first pass + 6 second pass): four columns, two half arches,
 three vine walls, six jungle plants, two ivy pieces and six far-wall temple
 pieces. The base trees, grass and rocks stay. The new stone and plants sit in
-the clear north-east and east lanes. The detail layer adds one flowerbed in the near
-field east of spawn A, at -14950,-1250, for 50 actors. It reads in open grass in
+the clear north-east and east lanes. The detail layer adds one flowerbed and two second-pass plants in the near
+field east of spawn A, at -14950,-1250, for 52 actors. It reads in open grass in
 the spawn-A view.
 
 `bun tools/court-check.js 06 'RH_Court_06_Jungle_'`: **23 of 23 inside, minimum
@@ -315,26 +320,28 @@ Full tables:
 [`court-06-pass.md`](court-06-pass.md) and
 [`court-art-06-10.md`](court-art-06-10.md).
 
-## Court 07 — Bunker (46 actors)
+## Court 07 — Bunker (48 actors)
 
 20 new props (14 first pass + 6 second pass): two cell-wall runs with doorways,
 two open containers, four crates, two pipes and six far-wall bunker pieces. The
 four forest props were removed; the two rocks stay as rubble. The two
 pre-existing `BunkerDoor_A/B` sit about 15 uu into the floor; that is unchanged.
-The detail layer adds three crates and a polish crate, for 46 actors; the flag was removed because every clear position overlapped cover.
+The detail layer adds three crates, a polish crate and two second-pass crates,
+for 48 actors; the flag was removed because every clear position overlapped
+cover.
 
 `bun tools/court-check.js 07 'RH_Court_07_Bunker_'`: **20 of 20 inside, minimum
 pad gap 258, minimum line gap 339, 0 overlaps, 0 strays**. Full tables:
 [`court-07-pass.md`](court-07-pass.md) and
 [`court-art-06-10.md`](court-art-06-10.md).
 
-## Court 08 — Foundry (51 actors)
+## Court 08 — Foundry (53 actors)
 
 25 theme props (16 first pass + 8 second pass + one wall pipe): the two existing
 shelves plus 23 new pieces — two catwalk plates, three dumpsters, seven shelves,
 four barrels, five crates, a central container and an industrial wall pipe. The
 four forest props were removed; rocks stay as debris. The detail layer adds one
-flag, four crates and a polish barrel, for 51 actors.
+flag, four crates, a polish barrel and two second-pass barrels, for 53 actors.
 
 `bun tools/court-check.js 08 'RH_Court_08_Foundry'`: **25 of 25 inside, minimum
 pad gap 252, all-prop minimum line gap 325 (tall 393), 0 overlaps, 0 strays**.
@@ -342,26 +349,26 @@ Full tables:
 [`court-08-pass.md`](court-08-pass.md) and
 [`court-art-06-10.md`](court-art-06-10.md).
 
-## Court 09 — Rooftops (51 actors)
+## Court 09 — Rooftops (53 actors)
 
 23 new props (17 first pass + 6 second pass): two antenna masts (four parts),
 six AC units, three building signs, four crates and six far-wall rooftop pieces.
 The four forest props were removed; the two rocks stay as roof rubble. Each mast
-is 1424 uu tall. The detail layer adds two dishes, two potted flowers, one flag and one polish
-AC unit, for 51 actors.
+is 1424 uu tall. The detail layer adds two dishes, two potted flowers, one flag, one polish AC
+unit and two second-pass AC units, for 53 actors.
 
 `bun tools/court-check.js 09 'RH_Court_09_Roof_'`: **23 of 23 inside, minimum
 pad gap 186, minimum line gap 663, 0 overlaps, 0 strays**. Full tables:
 [`court-09-pass.md`](court-09-pass.md) and
 [`court-art-06-10.md`](court-art-06-10.md).
 
-## Court 10 — The Pit (51 actors)
+## Court 10 — The Pit (52 actors)
 
 24 labels (22 new + 2 existing arches): six columns, two half arches, two
 shipping containers, two crates, two barrels, two stone blocks and six far-wall
 pit pieces. The four forest props were removed; rocks stay as pit rubble. The
 two existing `PitArch_A/B` stay in place. The detail layer adds one flag, four
-pottery, one crate and one campfire, for 51 actors.
+pottery, two crates and one campfire, for 52 actors.
 
 `bun tools/court-check.js 10 'RH_Court_10_Pit'`: **24 of 24 labels (22 new plus
 the two existing arches), minimum pad gap 420, minimum line gap 763, 0
@@ -424,7 +431,7 @@ Court 04 uses snow pines instead of the green base pines.
 
 ## Still open
 
-- A second detail pass plan is in [`detail-pass-2.md`](detail-pass-2.md). It is a plan only; no actor is saved.
+- The second detail pass in [`detail-pass-2.md`](detail-pass-2.md) was applied and saved on 13 December 2026: 21 of 21 actors (17 court, 4 hub), live checks pass.
 - All 10 courts have a theme pass and spawn-A and spawn-B editor renders. The renders use
   editor daylight. Live lighting was viewed for all 10 on 10 December at 800×450;
   a live sign view and a human art review are still open. All 10 sign faces were

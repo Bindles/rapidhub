@@ -57,17 +57,17 @@
       <ul>
         <li><strong>20/20 static level cards.</strong> Courts, hub, spawns, bounds, signs, lights, spawn views and enclosure are checked.</li>
         <li><strong>270 base court props.</strong> 223 theme props and 47 base natural props. The six extra hub cover pieces are outside that set.</li>
-        <li><strong>53 court detail props and 530 court actors.</strong> Every detail prop is inside the walls, clear of both pads and clear of the spawn line.</li>
+        <li><strong>70 court detail props and 547 court actors.</strong> Every one of the 70 court detail props is inside the court walls, clear of both pads and clear of the spawn line.</li>
         <li><strong>A 6000 × 6000 uu hub.</strong> One central board, 8 start pads, 24 overflow pads, four training targets, four crates and two benches.</li>
         <li><strong>Ten signs and ten point lights.</strong> The signs match <code>ArenaNames</code>; the lights sit at the court centres at Z 2800 under a fixed 10:00 PM sky.</li>
-        <li><strong>34.3 MiB of 300 MiB.</strong> Result 44, 11.4% of the memory budget. That is static memory, not a full cook.</li>
+        <li><strong>34.3 MiB of 300 MiB.</strong> Result 44, 11.4% of the memory budget. It predates the 6 hub cover, 21 detail and 14 skyline pieces added after 10 December; it is static memory, not a full cook.</li>
       </ul>
 
       <h2 id="decisions">Six decisions that close the design</h2>
       <p>Six design questions were still open after the ten-idea layer. I closed them with decisions, not with new actors.</p>
       <ol>
         <li><strong>Keep the court 01 clutter.</strong> The two tree bounds are canopy, not trunk or collision, and the west tree may frame the court. The two grass tufts are 207 uu decoration, 620 and 640 uu from the spawns. A move without an A/B render would be an unverified change to an approved court.</li>
-        <li><strong>Do not apply the 3 × 2 court cover subset.</strong> The free-cell probe has not run in RapidHub. The base 270 props ship. A future human pass can revisit it.</li>
+        <li><strong>Do not apply the 3 × 2 court cover subset.</strong> The free-cell probe found six free cells in RapidHub on 13 December; 0 subset actors are saved. The base 270 props ship. A future human pass can revisit it.</li>
         <li><strong>Freeze the night palette.</strong> The tint model says 4 pass and 6 review, but there are 0 of 10 live scores. I will not tune a tint before a person scores the court. After a score, one change on a failing court only.</li>
         <li><strong>Keep one high top.</strong> The court 03 two-high container is about 5.9 m with no rail. It is the one deliberate risk/reward top. The 3 m container tops are mantle height. Thin arch, column and facade tops stay out of play.</li>
         <li><strong>Freeze the hub path and the lane table.</strong> The five-beat hub path and the 600 uu/s times are a plan. The lanes are design intent. The live walk and the read-only audit measure them.</li>

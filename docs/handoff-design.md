@@ -115,7 +115,7 @@ The editor can block calls with "running a slow task". Retry the same call every
 
 [`../tools/skyline-plan.json`](../tools/skyline-plan.json) holds 14 large props
 outside the court and hub floors: one per court plus four hub corners. They are
-extra to the 270/53/530 base counts and do not change spawns, pads, lanes or
+extra to the 270/70/547 base counts and do not change spawns, pads, lanes or
 sight lines. The bases sit behind the walls; only the upper silhouettes read.
 
 | Command | Use |

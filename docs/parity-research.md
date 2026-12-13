@@ -351,7 +351,7 @@ tasklist itself.
 | P1 | In-session 8-board view | Not started | Verse |
 | P1 | Item wall + 4 weekly loadout presets | Not started | Map/art + Verse |
 | P1 | Season reset + archive | Partially coded | Verse |
-| P1 | Backend: players, matches, season/lifetime stats, 8 boards, submission API | **Done 13 Dec; 71 tests** | Backend |
+| P1 | Backend: players, matches, season/lifetime stats, 8 boards, submission API | **Done 13 Dec; 78 tests** | Backend |
 | P1 | Discord bot: `/stats`, `/leaderboard`, role grant | **Done; payload tests, no live token** | Backend |
 | P2 | Public site: season/lifetime boards, player pages | **Done in the companion service; temporary HTTPS tunnel** | Backend/frontend |
 | P2 | Seasonal map/biome update and changelog | Not started | Content ops |

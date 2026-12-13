@@ -241,7 +241,7 @@ means a UEFN limit, not missing work.
 | C-02 | "Random course every duel" (if used) | Random free index in code; not observed | CODED | SP-07 | **No** |
 | C-03 | "Season record and live rank" (if used) | Persistable season map and rank code; persistence not observed | CODED | SP-08, SP-09 | **No** |
 | C-04 | "Lifetime record and eight session boards" (if used) | Career and BOARD lines render in the warmup HUD; persistence and rotation not viewed | CODED | SP-13, SP-14 | **No** |
-| C-05 | "Companion leaderboard site" (if used) | Backend test suite passes (71 tests); 8 boards, verified cards, web upload and review; optional bot payload-tested; temporary HTTPS tunnel on the dev PC; no durable host | BUILT | D-08, D-09 | **No** |
+| C-05 | "Companion leaderboard site" (if used) | Backend test suite passes (78 tests); 8 boards, verified cards, web upload and review; optional bot payload-tested; temporary HTTPS tunnel on the dev PC; no durable host | BUILT | D-08, D-09 | **No** |
 | C-06 | "Polish HUD" (never use yet) | In-game HUD is English; the Polish source table exists but is not loaded in UEFN | OPEN | F-12 | **No** |
 | C-07 | "Global named leaderboard" (never use) | UEFN cannot read names or enumerate `weak_map`; no supported HTTP | BLOCKED | — | **No** |
 | C-08 | "Automatic island-to-backend results" (never use) | Verse has no supported public HTTP path | BLOCKED | — | **No** |

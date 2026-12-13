@@ -66,20 +66,22 @@ from growing into a prop dump and leaves room for a future human pass.
 
 | Court | Culled props | Headroom | Detail props | Headroom | Actors | Headroom | Budget |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 01 | 27 | 33 | 4 | 4 | 70 | 10 | **PASS** |
-| 02 | 53 | 7 | 6 | 2 | 77 | 3 | **PASS** |
-| 03 | 20 | 40 | 6 | 2 | 44 | 36 | **PASS** |
-| 04 | 19 | 41 | 5 | 3 | 42 | 38 | **PASS** |
+| 01 | 27 | 33 | 6 | 2 | 72 | 8 | **PASS** |
+| 02 | 53 | 7 | 8 | 0 | 79 | 1 | **PASS** |
+| 03 | 20 | 40 | 8 | 0 | 46 | 34 | **PASS** |
+| 04 | 19 | 41 | 7 | 1 | 44 | 36 | **PASS** |
 | 05 | 22 | 38 | 8 | 0 | 48 | 32 | **PASS** |
-| 06 | 29 | 31 | 1 | 7 | 50 | 30 | **PASS** |
-| 07 | 22 | 38 | 4 | 4 | 46 | 34 | **PASS** |
-| 08 | 27 | 33 | 6 | 2 | 51 | 29 | **PASS** |
-| 09 | 25 | 35 | 6 | 2 | 51 | 29 | **PASS** |
-| 10 | 26 | 34 | 7 | 1 | 51 | 29 | **PASS** |
-| **Total** | **270** | **330** | **53** | **27** | **530** | **270** | **PASS** |
+| 06 | 29 | 31 | 3 | 5 | 52 | 28 | **PASS** |
+| 07 | 22 | 38 | 6 | 2 | 48 | 32 | **PASS** |
+| 08 | 27 | 33 | 8 | 0 | 53 | 27 | **PASS** |
+| 09 | 25 | 35 | 8 | 0 | 53 | 27 | **PASS** |
+| 10 | 26 | 34 | 8 | 0 | 52 | 28 | **PASS** |
+| **Total** | **270** | **330** | **70** | **10** | **547** | **253** | **PASS** |
 
-- **Tightest court:** 02. It has 7 culled props and 3 actors of headroom.
-- **Detail cap:** court 05 is at the cap with 0 headroom.
+- **Tightest court:** 02. It has 7 culled props and 1 actor of headroom; its
+  detail is at the cap.
+- **Detail cap:** courts 02, 03, 05, 08, 09 and 10 are at the cap with 0
+  headroom.
 - **Most prop headroom:** court 04, with 41.
 - The culled prop count is the saved 9000 uu draw set from
   [`level-optimization.md`](level-optimization.md). It is not the same as the
@@ -190,8 +192,9 @@ is not a walkable-surface test.
 
 ## 6. Measurement
 
-These commands are read-only. They are planned and have **not been run**: the
-editor is on the Lowwater project, so the RapidHub level is not loaded.
+These commands are read-only. `court-audit all --budget` ran on 13 December
+against the open RapidHub level: **10/10 courts, 0 drift, caps PASS**. The other
+two are still unrun.
 
 ```bash
 bun tools/court-audit.js 01 --all --svg .review/court-01-lanes.svg

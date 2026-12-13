@@ -1,14 +1,15 @@
 # Level design layer 2 — ten ideas, one record
 
 Status: **DESIGN CLOSED, 13 December 2026.** Ten level-design ideas are
-implemented as design pages, checked maps and read-only tools. **Six are design
-complete** and **four need live data**; the four now sit in the release gate
-track. **0 live gates are claimed.** The design is frozen; the six final
-decisions are in [`level-final.md`](level-final.md).
+implemented as design pages, checked maps and read-only tools. **Seven are
+design complete**, including the 3-court probe that read the live level; **three
+still need live data**. **0 live gates are claimed.** The design is frozen; the
+six final decisions are in [`level-final.md`](level-final.md).
 
-The base level is unchanged: **20/20 static**, nine release gates, one descoped
-court-cover pass. No actor was added, moved or removed for this layer. The six
-hub cover pieces from 11 December are still the only extra actors.
+The base level is **20/20 static**, with nine release gates and one descoped
+court-cover pass. The 13 December second detail pass adds 21 extra actors (17
+court, 4 hub); the six hub cover pieces remain. The design layer itself adds no
+actor.
 
 This page is the index. Each idea has its own page or tool. Read the limits
 before you use a design word as a test result.
@@ -18,9 +19,9 @@ before you use a design word as a test result.
 | # | Idea | What is in the repo | Status | Live evidence |
 |---:|---|---|---|---|
 | 01 | **Two-human duel and route record** | Six-waypoint route sheet, CSV schema and a heatmap writer | **Live blocked** | No two-human duel. No route file. |
-| 02 | **Free-space probe and 3-court subset** | Read-only probe and a plan for courts 03, 08 and 10; no actor saved | **Live blocked** | RapidHub is not the open project. No live cell found. |
+| 02 | **Free-space probe and 3-court subset** | Read-only probe and a plan for courts 03, 08 and 10; no actor saved | **Probe done** | RapidHub was open on 13 December: 6 of 6 planned props have a free cell at offset 0,0. 0 saved. |
 | 03 | **Lane and sightline map** | Court atlas, per-court lane table, read-only audit | **Design done** | No live lane trace for 02–10. |
-| 04 | **Cover budget** | 60 prop / 8 detail / 80 actor caps; all 10 courts pass the static record | **Design done** | No live count. The 270-prop set is a saved record. |
+| 04 | **Cover budget** | 60 prop / 8 detail / 80 actor caps; all 10 courts pass | **Design done** | `court-audit all --budget`: 10/10, 0 drift, caps PASS. The 270-prop draw set is a saved record. |
 | 05 | **One fight feature per court** | Ten features mapped to props that are already in the level | **Design done** | No human art review. |
 | 06 | **Hub first minute** | Five-beat flow, distance model and a hub map | **Design done** | No live board use, range practice or walk-through. |
 | 07 | **Night cover readability** | Tint model and a 10-court live scorecard | **Live blocked** | No live score. The tint model is 4 pass / 6 review. |
@@ -56,8 +57,10 @@ The plan is [`../tools/cover-subset-plan.json`](../tools/cover-subset-plan.json)
 two low props in each of courts 03, 08 and 10. The anchors are starting points,
 not placements. The live probe is the authority.
 
-The editor is on **Lowwater**, so the probe has not read RapidHub. **0 of 6
-subset props are saved.** The 50-piece court cover pass stays descoped.
+On 13 December the probe read the open RapidHub level: **6 of 6 planned props
+have a free cell at offset 0,0**. **0 of 6 subset props are saved**; the subset
+is optional and outside the 20/20 build. The 50-piece court cover pass stays
+descoped.
 
 Run it only when RapidHub is open:
 
@@ -102,9 +105,9 @@ The budget is a design cap, not a release threshold:
 | Detail props | 8 |
 | All actors | 80 |
 
-All ten courts pass the saved record. The tightest is **court 02**: 53 culled
-props and 77 actors, with 7 props and 3 actors of headroom. **Court 05** is at
-the detail cap (8) with 0 headroom. **Court 04** has the most prop headroom
+All ten courts pass the live record. The tightest is **court 02**: 53 culled
+props and 79 actors, with 7 props and 1 actor of headroom. **Courts 02, 03, 05,
+08, 09 and 10** are at the detail cap (8) with 0 headroom. **Court 04** has the most prop headroom
 (41). The full table is in [`court-lanes.md`](court-lanes.md#3-cover-budget).
 
 The live audit prints actor and detail drift, cover footprint area and the saved
@@ -292,18 +295,19 @@ writes to the level.
   court atlas is a coordinate map.
 - **No live night score.** The tint model is not a screenshot.
 - **No playtest samples.** The heatmap has no real data.
-- **No actor changed.** Court 01 cleanup is a plan; the 3 × 2 subset is a plan;
-  the 50 court cover pieces stay descoped.
+- **No subset actor changed.** Court 01 cleanup is closed; the 3 × 2 subset has
+  six free cells but 0 saved; the 50 court cover pieces stay descoped.
 - **No release gate passed.** The nine gates are still 0/9.
-- **The six hub pieces are extra.** They are outside the 20/20 build and the
-  34.3 MiB publish result.
+- **The 84 detail props and six hub pieces are extra.** They are outside the
+  20/20 base. The 34.3 MiB publish result predates the 6 hub cover, 21 detail
+  and 14 skyline actors added after 10 December.
 
 ## Next live order
 
 1. Open **RapidHub** with no play-in session connected.
 2. Run `bun tools/court-audit.js all --all`. Keep the output.
-3. Run `bun tools/free-space-probe.js --json`. Apply nothing unless every cell
-   is free.
+3. Read the 3-court probe result: **6 of 6 cells are free; 0 saved**. No subset
+   apply is planned.
 4. Run the two-human duel from [`two-human-test.md`](two-human-test.md) and
    record the six waypoints per player.
 5. Take the 10 night screenshots at 1080p and fill the scorecard.

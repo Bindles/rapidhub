@@ -74,14 +74,15 @@ private network.
 bun test server
 ```
 
-The 71 tests use an in-memory database and a random local port. They cover
+The 78 tests use an in-memory database and a random local port. They cover
 health, auth, score validation, season and career updates, duplicate match IDs,
 leaderboard ordering, season rollover, player lookup, the public pages, the
 per-IP write limit, lifetime boards, the new card stats, SVG cards, public
 submissions, screenshot validation, staff verification/rejection, the review
 queue, the separate upload limit, the daily backup (verified copy, retention and
 failure reporting), and the Discord bot (configuration, command limits, REST
-headers and paths, `/stats`, `/leaderboard`, `/claim`, and the role grant with a
+headers and paths, `/stats`, `/leaderboard`, `/claim`, the verified-card webhook
+payload, the gateway identify/READY/interaction loop, and the role grant with a
 fake client).
 
 ## Boards

@@ -48,16 +48,16 @@ at Z 2800. `Sign` means the entrance text matches `ArenaNames`.
 
 | Court | Theme and layout | Landmark | Sign / light | Actors | Static status |
 |---:|---|---|---|---:|---|
-| 01 | **Rapid Classic**: flat, 6 cover boxes, 2 pre-built ramps, rocks and pines | Two matching diagonal arches, added 9 Dec; one in each spawn view | `RAPID CLASSIC` / yes | 70 | **DONE static**; editor cover review done |
-| 02 | **Tilted Block**: two 3-storey street façades, wall panels, six façade windows and building signs; no enterable floors | Far-wall street front and gold building signs | `TILTED BLOCK` / yes | 77 | **DONE static** |
-| 03 | **Container Yard**: stacked containers, tight lanes | Far-wall container stack | `CONTAINER YARD` / yes | 44 | **DONE static** |
-| 04 | **Frozen Pond**: flat snow-covered pond, snow ridges, pines; no ice mesh in the project | Far snow ridge and pines | `FROZEN POND` / yes | 42 | **DONE static**; 5 ground-plane overlaps are the pond plane |
+| 01 | **Rapid Classic**: flat, 6 cover boxes, 2 pre-built ramps, rocks and pines | Two matching diagonal arches, added 9 Dec; one in each spawn view | `RAPID CLASSIC` / yes | 72 | **DONE static**; editor cover review done |
+| 02 | **Tilted Block**: two 3-storey street façades, wall panels, six façade windows and building signs; no enterable floors | Far-wall street front and gold building signs | `TILTED BLOCK` / yes | 79 | **DONE static** |
+| 03 | **Container Yard**: stacked containers, tight lanes | Far-wall container stack | `CONTAINER YARD` / yes | 46 | **DONE static** |
+| 04 | **Frozen Pond**: flat snow-covered pond, snow ridges, pines; no ice mesh in the project | Far snow ridge and pines | `FROZEN POND` / yes | 44 | **DONE static**; 5 ground-plane overlaps are the pond plane |
 | 05 | **Desert Ruins**: sandstone walls, broken columns | Far colonnade of arches and columns | `DESERT RUINS` / yes | 48 | **DONE static** |
-| 06 | **Jungle Temple**: stone, vines, plants; no water plane | Far temple arch and columns | `JUNGLE TEMPLE` / yes | 50 | **DONE static** |
-| 07 | **Bunker**: cell-wall corridors and containers; single level | Far bunker wall, doorway and container | `BUNKER` / yes | 46 | **DONE static** |
-| 08 | **Foundry**: shelves, floor-level catwalk plates, containers; no hazard strips | Central shelf, container and crates; wall pipe above spawn-B cover | `FOUNDRY` / yes | 51 | **DONE static**; spawn-B wall pipe added |
-| 09 | **Rooftops**: roof deck and roof edge; antenna, AC units and signs; no second building | Antenna masts, AC units and roof signs | `ROOFTOPS` / yes | 51 | **DONE static** |
-| 10 | **The Pit**: Pit-themed standard shell with arches, columns and containers | Pit arches and columns | `THE PIT` / yes | 51 | **DONE static** |
+| 06 | **Jungle Temple**: stone, vines, plants; no water plane | Far temple arch and columns | `JUNGLE TEMPLE` / yes | 52 | **DONE static** |
+| 07 | **Bunker**: cell-wall corridors and containers; single level | Far bunker wall, doorway and container | `BUNKER` / yes | 48 | **DONE static** |
+| 08 | **Foundry**: shelves, floor-level catwalk plates, containers; no hazard strips | Central shelf, container and crates; wall pipe above spawn-B cover | `FOUNDRY` / yes | 53 | **DONE static**; spawn-B wall pipe added |
+| 09 | **Rooftops**: roof deck and roof edge; antenna, AC units and signs; no second building | Antenna masts, AC units and roof signs | `ROOFTOPS` / yes | 53 | **DONE static** |
+| 10 | **The Pit**: Pit-themed standard shell with arches, columns and containers | Pit arches and columns | `THE PIT` / yes | 52 | **DONE static** |
 
 The live build uses the standard 10-court shell. The older 12-arena brief's
 enterable 3-storey shells, a 30 m Pit box, a second rooftop building, hazard
@@ -78,7 +78,7 @@ or reduced pass.
 
 | Area | Acceptance |
 |---|---|
-| Bounds | Every theme prop is inside the court walls. Courts 02–10 pass `bun run court-check-all` 9/9. Court 04 reports 5 ground-plane overlaps, not cover. Court 01's cover review is DONE from A/B editor renders; its live release check is L-14. |
+| Bounds | Every theme prop is inside the court walls. Courts 01–10 pass `bun run court-check-all` 10/10. Court 04 reports 5 ground-plane overlaps, not cover. Court 01's cover review is DONE from A/B editor renders; its live release check is L-14. |
 | Spawn clearance | Every prop is at least 150 uu from both spawn pads. Smallest reported gap is 186 uu; court 02 minimum is 1023 uu. |
 | Spawn line | Every prop taller than 150 uu is at least 250 uu from the spawn-to-spawn line. Court 04's 5 uu pond plane is the only ground-plane exception. |
 | Cover | No prop sits on the base centre box. Courts 02–10 report 0 cover overlaps and 0 strays. Court 01 has a rendered review only. |
@@ -87,7 +87,7 @@ or reduced pass.
 | Spawn views | Spawn-A and spawn-B editor renders were viewed for all 10. No live countdown-release check exists. |
 | Enclosure | Walls are 900 uu (9 m) tall, from Z 1000 to Z 1900. A collision trace on 10 Dec hit a wall from every court to every other court and to the hub at Z 1300 and Z 1600. Every spawn line is blocked at eye height by the base centre cover. No live bullet-path test exists. |
 | Hub | 32 lobby pads, 1 board and 4 targets are present. The hub HUD was viewed; editor renders show the Duel Board and one target; live board use and range practice are open. |
-| Performance | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the current level includes the detail and polish layers and the 10:00 PM time setting. 270 court props (223 theme, 47 base natural) cull at 9000 uu. 87 small props (<= 200 uu) drop dynamic indirect light; 86 of them drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 63 detail-layer props (53 court, 10 hub) have 9000 uu draw distance, no shadows and no dynamic indirect light. A separate 14-actor exterior skyline layer (10 court, 4 hub) is saved outside the floors at 9000 uu; its cook and memory are not measured. 32-player frame time is not measured. Five stored 100 uu probes: the four island spots have at most 18 of 30,074 frames over 16.67 ms; the 26.4% sample is a lobby probe at Z 50-150, not island play. See [`level-optimization.md`](level-optimization.md). |
+| Performance | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the result predates the 6 hub cover, 21 detail and 14 skyline actors, and the 10:00 PM time setting is included. 270 court props (223 theme, 47 base natural) cull at 9000 uu. 87 small props (<= 200 uu) drop dynamic indirect light; 86 of them drop shadows (one Blueprint resets its flag). Tall cover keeps both. The 84 detail-layer props (70 court, 14 hub) have 9000 uu draw distance, no shadows and no dynamic indirect light; a 13 December read-back confirms 84 of 84. A separate 14-actor exterior skyline layer (10 court, 4 hub) is saved outside the floors at 9000 uu; its cook and memory are not measured. 32-player frame time is not measured. Five stored 100 uu probes: the four island spots have at most 18 of 30,074 frames over 16.67 ms; the 26.4% sample is a lobby probe at Z 50-150, not island play. See [`level-optimization.md`](level-optimization.md). |
 
 ## 5. Task list
 
@@ -103,12 +103,12 @@ not build tasks, and are not counted in the 20/20 build.
 |---|---|---|---|
 | L-01 | 10 court shells, 10 A/B spawner pairs and 32 lobby spawns | **DONE** | Live map wiring; 8 start + 24 overflow pads |
 | L-02 | Hub static layout: central board, 4 targets, warmup pads | **DONE** | Board, 4 target actors, 32 pads |
-| L-03 | Court 01 classic layout: 6 cover boxes, 2 ramps, rocks and pines | **DONE** | 70 actors; spawn-A/B renders viewed; 4 detail props pass |
+| L-03 | Court 01 classic layout: 6 cover boxes, 2 ramps, rocks and pines | **DONE** | 72 actors; spawn-A/B renders viewed; 6 detail props pass |
 | L-04 | Court 01 diagonal landmark arches | **DONE** | Two arches, each 835 uu from one spawn; 2/2 focused check passes; one in each A/B view. See [`court-01-pass.md`](court-01-pass.md) |
 | L-04a | Court 01 cover review | **DONE** | A/B editor renders reviewed; live release remains L-14 |
-| L-05 | Courts 02–05 theme passes | **DONE** | 77 / 44 / 42 / 48 actors; bounds pass; detail layers pass |
-| L-06 | Courts 06–10 theme passes | **DONE** | 50 / 46 / 51 / 51 / 51 actors; bounds pass; court 06 gets one low flowerbed |
-| L-07 | Bounds, spawn clearance and spawn-line audit for 02–10 | **DONE** | 9/9 courts pass; court 04 pond-plane exception is reported |
+| L-05 | Courts 02–05 theme passes | **DONE** | 79 / 46 / 44 / 48 actors; bounds pass; detail layers pass |
+| L-06 | Courts 06–10 theme passes | **DONE** | 52 / 48 / 53 / 53 / 52 actors; bounds pass; court 06 gets one low flowerbed |
+| L-07 | Bounds, spawn clearance and spawn-line audit for 01–10 | **DONE** | 10/10 courts pass; court 04 pond-plane exception is reported |
 | L-08 | Entrance sign text and device values | **DONE** | 10 of 10 texts and settings match |
 | L-09 | Sign faces and both gold shades | **DONE** | All 10 faces render the court name in 1920x1080 editor renders; both gold shades read. The 01, 03, 04 and 05 signs were raised to Z 1291 to match the rest. See [`captures/level-review-2026-12-10/`](../captures/level-review-2026-12-10/README.md). A live view remains L-16 |
 | L-10 | One point light per court | **DONE** | 10 lights placed and saved; distinct tints |
@@ -118,9 +118,9 @@ not build tasks, and are not counted in the 20/20 build.
 | L-14 | Spawn safety at countdown release | **RELEASE GATE** | A/B renders show centre cover; no live release check |
 | L-15 | Hub live visual, board use and training range | **RELEASE GATE** | Hub HUD view captured at 1920x1080. Editor renders show the Duel Board and one target dummy; board use and range practice not tried |
 | L-16 | 1080p level captures for portal and trailer | **RELEASE GATE** | Three 1920x1080 captures: court 01, court 02 and hub warmup HUD. No other court, portal or trailer set. See [`captures/live-2026-12-10/`](../captures/live-2026-12-10/README.md). |
-| L-17a | Court cover pass (50 pieces, descoped) | **DESCOPED** | Six hub pieces applied and checked separately. 56 pieces planned with a 56-path manifest; 14 court applies rolled back. New court props overlap the base tree/rock bounds or hit unloadable asset paths; 0 of 50 court pieces saved; base 270 court props unchanged. The base level is final; the court plan is kept for a future human pass or reduced pass. See [`cover-variety-pass.md`](cover-variety-pass.md) |
+| L-17a | Court cover pass (50 pieces, descoped) | **DESCOPED** | Six hub pieces applied and checked separately. 56 pieces planned with a 56-path manifest; 14 court applies rolled back. New court props overlap the base tree/rock bounds or hit unloadable asset paths; 0 of 50 court pieces saved; base 270 court props unchanged. Court 02 would reach 84 actors, over the 80 cap. The base level is final; the court plan is kept for a future human pass or reduced pass. See [`cover-variety-pass.md`](cover-variety-pass.md) |
 | L-17b | Hub cover mini-pass | **DONE** | Four crates and two benches saved 11 December 2026; hub check 6/6, 0 overlaps; all 12 mesh components at 9000; south-facing and top-down renders viewed. Extra; not counted in the 20/20 required build. |
-| L-17 | Cooked size and 32-player level performance | **RELEASE GATE** | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the current level includes the detail and polish layers and the 10:00 PM time setting. 270 court props cull at 9000 uu; 87 small props drop dynamic indirect light and 86 of them drop shadows, read back after a reload. The 63 detail props (53 court, 10 hub) cull at 9000 with shadows and dynamic indirect off; the old 270-prop counts are unchanged. Five stored 100 uu probes; the four island spots have at most 18 of 30,074 frames over 16.67 ms, and the 26.4% sample is a lobby probe at Z 50-150. No post-cut, fight or 32-player frame run; no full cook. See [`level-optimization.md`](level-optimization.md). |
+| L-17 | Cooked size and 32-player level performance | **RELEASE GATE** | The latest publish memory is **34.3 MiB of 300 MiB (11.4%)**, result 44, within budget; the result predates the 6 hub cover, 21 detail and 14 skyline actors, and the 10:00 PM time setting is included. 270 court props cull at 9000 uu; 87 small props drop dynamic indirect light and 86 of them drop shadows, read back after a reload. The 84 detail props (70 court, 14 hub) cull at 9000 with shadows and dynamic indirect off; the old 270-prop counts are unchanged. Five stored 100 uu probes; the four island spots have at most 18 of 30,074 frames over 16.67 ms, and the 26.4% sample is a lobby probe at Z 50-150. No post-cut, fight or 32-player frame run; no full cook. See [`level-optimization.md`](level-optimization.md). |
 | L-18 | Final level sign-off and evidence freeze | **RELEASE GATE** | Needs L-11, L-14–L-17; L-17a court part is descoped and L-17b is done. This is a release gate, not build work |
 
 ## 6. Parallel delivery lanes
@@ -139,15 +139,15 @@ lane so two lanes cannot add or move props at the same time.
 
 ## 7. Evidence
 
-- `bun run check`: **71 tests pass, 451 expectations**. This covers static docs
+- `bun run check`: **78 tests pass, 480 expectations**. This covers static docs
   and the companion server, not the live level.
-- `bun run court-check-all`: **9/9 courts 02–10 pass** the live bounds check.
+- `bun run court-check-all`: **10/10 courts 01–10 pass** the live bounds check.
   Court 04 reports five 5 uu ground-plane overlaps from the pond plane. Its
-  second stage, `bun run detail-bounds`, checks **53 of 53 detail props in all
-  10 courts**, including court 06's single flowerbed, and fails on a count
+  second stage, `bun run detail-bounds`, checks **70 of 70 detail props in all
+  10 courts**, including court 06's three detail props, and fails on a count
   change. All are inside, clear of both pads and the spawn line. The per-court
   detail check also reports 0 cover overlaps. The detail
-cull read back 63 of 63 at 9000. A hub view shows the two flags; a closer south
+cull read back 84 of 84 at 9000. A hub view shows the two flags; a closer south
 view shows the new pot and an east view shows the new bench. The other pots and
 four flowerbeds are small or low. Hub detail sits 238–1119 uu from the nearest
 pad.
@@ -192,14 +192,15 @@ high ground, the hub path and lanes, and the cover caps. See
 | High ground and fall risk | Static table; live top check open | Design done |
 
 The measured tools are read-only and need RapidHub. The six hub pieces are
-still the only extra actors. The 50 court cover pieces stay descoped. Full
+The 21 detail props are the newest extra actors; the six hub pieces remain.
+The 50 court cover pieces stay descoped. Full
 record: [`level-next-layer.md`](level-next-layer.md).
 
 ## 9. Do not claim
 
 - No live sign view and no spawn-release view. Court 01 and court 02 1080p lighting, courts 03–10 800x450 lighting and the hub HUD were viewed. The per-court point tint is not isolated in live views. See [`live-lighting-review.md`](live-lighting-review.md).
 - No two-human duel, season or career persistence, or 32-player performance.
-- No measured full cook, post-cut frame time or uptime. The latest publish memory is 34.3 MiB of 300 MiB; the current level includes the detail and polish layers. The stored frame samples are not a post-cut result.
+- No measured full cook, post-cut frame time or uptime. The latest publish memory is 34.3 MiB of 300 MiB; it predates the 6 hub cover, 21 detail and 14 skyline actors. The stored frame samples are not a post-cut result.
 - No six-shot screenshot set, trailer or Creator Portal submission; three live captures exist.
 - No human art review, and no cross-court bullet-path test.
 - Court 01 and court 02 static designs and editor cover reviews are complete; their live release checks are not.

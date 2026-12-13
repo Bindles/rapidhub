@@ -1,5 +1,5 @@
 {
-  "status": "Design map. Coordinates are saved level positions from the court, sign and screenshot records. Lane words are design intent, not a measured trace. Run tools/court-audit.js in RapidHub for measured lanes.",
+  "status": "Design map. Coordinates are saved level positions from the court, sign and screenshot records. Counts are live after the 13 December second detail pass: 70 detail props and 547 actors. Lane words are design intent, not a measured trace. Run tools/court-audit.js in RapidHub for measured lanes.",
   "floor": { "width": 6700, "depth": 5500, "topZ": 1000 },
   "courts": [
     {
@@ -9,8 +9,8 @@
       "spawnA": [-15312, 11591],
       "spawnB": [-10188, 15409],
       "props": 27,
-      "detail": 4,
-      "actors": 70,
+      "detail": 6,
+      "actors": 72,
       "feature": "Ramp Pinch",
       "featureNote": "Two low ramps flank the centre box and the two arches close the far lane.",
       "lanes": {
@@ -29,8 +29,8 @@
       "spawnA": [-6812, 11591],
       "spawnB": [-1688, 15409],
       "props": 53,
-      "detail": 6,
-      "actors": 77,
+      "detail": 8,
+      "actors": 79,
       "feature": "Street Crossfire",
       "featureNote": "Two three-storey street fronts and six windows frame a canyon around the centre box.",
       "lanes": {
@@ -49,8 +49,8 @@
       "spawnA": [1688, 11591],
       "spawnB": [6812, 15409],
       "props": 20,
-      "detail": 6,
-      "actors": 44,
+      "detail": 8,
+      "actors": 46,
       "feature": "Container S-Lane",
       "featureNote": "Stacked far containers and two inner open containers make an S around the centre.",
       "lanes": {
@@ -69,8 +69,8 @@
       "spawnA": [10188, 11591],
       "spawnB": [15312, 15409],
       "props": 19,
-      "detail": 5,
-      "actors": 42,
+      "detail": 7,
+      "actors": 44,
       "feature": "Pond Ridge",
       "featureNote": "A flat snow pond, four low snow ridges and two pines make a wide slide with hard far edges.",
       "lanes": {
@@ -109,8 +109,8 @@
       "spawnA": [-15312, -1909],
       "spawnB": [-10188, 1909],
       "props": 29,
-      "detail": 1,
-      "actors": 50,
+      "detail": 3,
+      "actors": 52,
       "feature": "Temple Post",
       "featureNote": "A temple arch and two columns on the east make a hard post inside the green.",
       "lanes": {
@@ -129,8 +129,8 @@
       "spawnA": [-15312, 4591],
       "spawnB": [-10188, 8409],
       "props": 22,
-      "detail": 4,
-      "actors": 46,
+      "detail": 6,
+      "actors": 48,
       "feature": "Bunker Door Chain",
       "featureNote": "Two cell-wall runs with doorways and two open containers make a chain of short rooms.",
       "lanes": {
@@ -149,8 +149,8 @@
       "spawnA": [10188, -8409],
       "spawnB": [15312, -4591],
       "props": 27,
-      "detail": 6,
-      "actors": 51,
+      "detail": 8,
+      "actors": 53,
       "feature": "Shelf Line",
       "featureNote": "Warehouse shelves and a central container make a production line with hard stops.",
       "lanes": {
@@ -169,8 +169,8 @@
       "spawnA": [10188, -1909],
       "spawnB": [15312, 1909],
       "props": 25,
-      "detail": 6,
-      "actors": 51,
+      "detail": 8,
+      "actors": 53,
       "feature": "Roof Shuffle",
       "featureNote": "AC units, two masts and roof signs break the deck into short shuffles around the centre.",
       "lanes": {
@@ -189,8 +189,8 @@
       "spawnA": [10188, 4591],
       "spawnB": [15312, 8409],
       "props": 26,
-      "detail": 7,
-      "actors": 51,
+      "detail": 8,
+      "actors": 52,
       "feature": "Pit Ring",
       "featureNote": "Arches, columns and containers ring the centre; two stone blocks tighten the inner ring.",
       "lanes": {

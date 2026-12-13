@@ -26,7 +26,7 @@ is marked `tall`.
 
 Check: **PASS 23 of 23**, minimum pad gap **157**, tall minimum line gap **264**
 (all-prop 62), 0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total:
-**50** (one detail flowerbed). Render: `bun tools/court-shots.js 06` (720×405; viewed, not committed).
+**52** (one detail flowerbed and two second-pass plants). Render: `bun tools/court-shots.js 06` (720×405; viewed, not committed).
 
 ## Court 07 — Bunker
 
@@ -40,10 +40,10 @@ Check: **PASS 23 of 23**, minimum pad gap **157**, tall minimum line gap **264**
 | `RH_Court_07_Bunker_Landmark_Pipe_E` | `Apollo_Fac_Pipe_90_01` | -9700, 8300, 1000 | 0 | 1 |
 
 Check: **PASS 20 of 20**, minimum pad gap **258**, minimum line gap **339**,
-0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total: **46** (four detail crates; the flag was removed after overlap).
+0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total: **48** (four detail crates plus two second-pass crates; the flag was removed after overlap).
 Render: `bun tools/court-shots.js 07` (720×405; viewed, not committed).
 
-## Court 08 — Foundry (8 new; 51 actors)
+## Court 08 — Foundry (8 new; 53 actors)
 
 | Actor | Asset | Position (X, Y, Z) | Yaw | Scale |
 |---|---|---|---:|---:|
@@ -58,14 +58,15 @@ Render: `bun tools/court-shots.js 07` (720×405; viewed, not committed).
 
 Check: **PASS 25 of 25**, minimum pad gap **252**, all-prop minimum line gap
 **325** (tall 393), 0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court
-total: **51** (one detail flag, four crates and one polish barrel). Render: `bun tools/court-shots.js 08` (720×405; viewed, not
+total: **53** (one detail flag, four crates, one polish barrel and two second-pass
+barrels). Render: `bun tools/court-shots.js 08` (720×405; viewed, not
 committed).
 
 Third pass, 10 December: `RH_Court_08_Foundry_WallPipe` uses
 `BP_Oak_Prop_Industrial_Pipe_Assembly_01` at 12500, -9080, 1340, yaw 0, scale
 1.3. Its bounds are 11827..13173 × -9085..-8974 × 1013..1667. It is visible
 above the central cover from spawn B. The focused check passes **25 of 25**;
-the court total is **51** after the detail layer and polish pass.
+the court total is **53** after the detail layer and polish pass.
 
 ## Court 09 — Rooftops
 
@@ -79,7 +80,7 @@ the court total is **51** after the detail layer and polish pass.
 | `RH_Court_09_Roof_Landmark_Antenna_Middle` | `NeoTilted_Antenna_01_Middle` | 13250, 1200, 1914 | 0 | 1 |
 
 Check: **PASS 23 of 23**, minimum pad gap **186**, minimum line gap **663**,
-0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total: **51** (two dishes, two potted flowers, one flag and one polish AC unit).
+0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total: **53** (two dishes, two potted flowers, one flag, one polish AC unit and two second-pass AC units).
 Render: `bun tools/court-shots.js 09` (720×405; viewed, not committed).
 
 ## Court 10 — The Pit
@@ -94,7 +95,7 @@ Render: `bun tools/court-shots.js 09` (720×405; viewed, not committed).
 | `RH_Court_10_Pit_Landmark_Crate_E` | `Athena_Prop_Storage_Crate02` | 14300, 6500, 1000 | 0 | 1 |
 
 Check: **PASS 24 of 24**, minimum pad gap **420**, minimum line gap **763**,
-0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total: **51** (one detail flag, four pottery, one crate and one campfire).
+0 cover overlaps, 0 ground-plane overlaps, 0 strays. Court total: **52** (one detail flag, four pottery, two crates and one campfire).
 Render: `bun tools/court-shots.js 10` (720×405; viewed, not committed).
 
 ## Asset notes
