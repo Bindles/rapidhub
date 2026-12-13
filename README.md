@@ -21,7 +21,7 @@ The UEFN project source is in [`map/`](map/README.md). The static site is in
 - [`site/blog/index.html`](site/blog/index.html) — four devlog posts: the design freeze, the warmup queue, the ten-court pass and the two-human gate.
 - [`docs/level-final.md`](docs/level-final.md) — the final static level record: six decisions, the final counts and the change freeze. The site copy is [`site/level-final.html`](site/level-final.html).
 - [`map/README.md`](map/README.md) — the UEFN project source and how to open it.
-- [`site/README.md`](site/README.md) — local preview, the live site and the deploy notes.
+- [`docs/site-deploy.md`](docs/site-deploy.md) — local preview, the live site and the deploy notes.
 - [`docs/cover-variety-pass.md`](docs/cover-variety-pass.md) — the split cover pass: six hub pieces applied and checked; 50 court pieces descoped.
 
 The ten-idea design layer is closed in

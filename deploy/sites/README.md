@@ -11,9 +11,11 @@ repository"). The static site in `site/` is published on Freebuff Sites instead.
 | Production | https://endless-1v1-zb-py4qoc.freebuff.site |
 
 The deploy uses `sites.manifest.json` at the repository root and the asset
-Worker in this folder. The Worker calls `env.ASSETS.fetch(request)`, then
-rewrites the relative `og:image` path to the request origin, because social
-cards need an absolute URL and the HTML keeps a relative path for local use.
+Worker in this folder. The Worker only calls `env.ASSETS.fetch(request)`; the
+pages carry the absolute social card URL, so no request-time rewrite is needed.
+The deploy notes that used to sit in `site/README.md` are now in
+[`../../docs/site-deploy.md`](../../docs/site-deploy.md), outside the published
+folder.
 
 To publish a new copy after a site change, deploy the same manifest again and
 check the pages on the preview URL before publishing production.

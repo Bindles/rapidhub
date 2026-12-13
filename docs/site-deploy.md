@@ -1,20 +1,21 @@
 # Website
 
 The static site for **Endless 1v1 ZB**. It is hand-written HTML and CSS with no build step,
-framework, external fonts or client-side JavaScript.
+framework, external fonts or client-side JavaScript. This note sits in `docs/` so the
+published site does not serve it.
 
 ## Pages
 
-- [`index.html`](index.html) — landing page: the loop, live solo captures and current status.
-- [`how-it-was-made.html`](how-it-was-made.html) — long build write-up: design, map, Verse and open tests.
-- [`blog/index.html`](blog/index.html) — devlog index.
-- [`blog/level-design-final.html`](blog/level-design-final.html) — the design freeze: what is final and what still needs a live test.
-- [`blog/warmup-is-the-queue.html`](blog/warmup-is-the-queue.html) — the queue model and the reserve.
-- [`blog/ten-courts.html`](blog/ten-courts.html) — the hub, the ten courts and the memory budget.
-- [`blog/two-human-gate.html`](blog/two-human-gate.html) — the PC2 limitation and the next test.
-- [`level-final.html`](level-final.html) — final static level record: counts, six decisions, change freeze and the open gates.
-- [`level-board.html`](level-board.html) — level-design kanban: 20/20 required build done and frozen, 9 open release gates and 1 descoped pass, plus a filterable ten-court atlas with design notes.
-- [`logic-board.html`](logic-board.html) — logic and features kanban: gameplay loop, records, HUD, backend and the live gates.
+- [`index.html`](../site/index.html) — landing page: the loop, live solo captures and current status.
+- [`how-it-was-made.html`](../site/how-it-was-made.html) — long build write-up: design, map, Verse and open tests.
+- [`blog/index.html`](../site/blog/index.html) — devlog index.
+- [`blog/level-design-final.html`](../site/blog/level-design-final.html) — the design freeze: what is final and what still needs a live test.
+- [`blog/warmup-is-the-queue.html`](../site/blog/warmup-is-the-queue.html) — the queue model and the reserve.
+- [`blog/ten-courts.html`](../site/blog/ten-courts.html) — the hub, the ten courts and the memory budget.
+- [`blog/two-human-gate.html`](../site/blog/two-human-gate.html) — the PC2 limitation and the next test.
+- [`level-final.html`](../site/level-final.html) — final static level record: counts, six decisions, change freeze and the open gates.
+- [`level-board.html`](../site/level-board.html) — level-design kanban: 20/20 required build done and frozen, 9 open release gates and 1 descoped pass, plus a filterable ten-court atlas with design notes.
+- [`logic-board.html`](../site/logic-board.html) — logic and features kanban: gameplay loop, records, HUD, backend and the live gates.
 
 ## Preview
 
@@ -44,9 +45,9 @@ In the GitHub repository, open **Settings → Pages**, then set **Build and depl
 A private repository needs a plan that includes Pages. Do not re-add the push trigger until the
 Pages source is set; otherwise every push records a failed deployment.
 
-The workflow rewrites the generic `https://github.com/` links in the HTML to the repository URL and
-the relative `og:image` paths to the Pages base URL before upload, so the deployed nav, footer and
-social cards point at this repository. The local preview keeps the generic link.
+The workflow rewrites generic `https://github.com/` links in the HTML to the repository URL before
+upload. Social cards use the absolute production URL in the HTML, so the local preview, Freebuff
+Sites and a future Pages host show the same card.
 
 ## Content rules
 
