@@ -144,8 +144,8 @@ The companion service in [`../server/`](../server/README.md) stores submitted re
 serves eight boards with a Season / Lifetime switch, verified player cards, a web screenshot upload
 at `/submit` and a staff review queue at `/admin`. A player can upload a result; staff approve it;
 the card and boards update. A moderator or bot can still post a match directly. The island cannot
-push automatically. The exact Bullseye board names and score formula remain unconfirmed; see
-[`ranking.md`](ranking.md).
+push automatically. Only Season Score is confirmed on the current 1v1 board; the other names and the
+score formula remain unconfirmed. See [`ranking.md`](ranking.md).
 
 ### 6.2 Why a global named board is not in this build
 
@@ -205,7 +205,7 @@ not enter the Verse player list. Do not design a test plan around them.
 | Court signs | 10 of 10 texts match the names; all 10 faces and both gold shades viewed in 1920x1080 editor renders; live view open |
 | Publish memory | **34.3 MiB of 300 MiB (11.4%)**, result 44, 2026-12-10T20:39:52Z; within budget. The current level has the 63 detail props, the hub polish and the 10:00 PM time setting |
 | Training targets | **4** actors: East, West, North and South |
-| Companion backend | **43 tests pass** (incl. per-IP `429` burst, upload limit, player removal, season/lifetime boards, SVG cards, verified web submissions and review queue); smoke API, page and `/admin` 200; not hosted |
+| Companion backend | **71 tests pass** (incl. per-IP `429` burst, upload limit, player removal, season/lifetime boards, SVG cards, verified web submissions, review queue, backups and the optional Discord bot payloads); smoke API, `/submit` and a verified card 200 on the public URL; temporary HTTPS tunnel from the dev PC |
 | Language | Site and store copy: English + Polish. In-game HUD: English until the localization table is loaded |
 | Test Players in Verse | **No** (participants 4, players 1) |
 | Two-human duel | **Not run** |
@@ -249,7 +249,7 @@ SP-01, SP-02, the runtime rules, the participant limit, the four targets, the co
    sign faces were viewed in editor renders.
 3. **Season and career persistence test.** Join, win, leave, rejoin, confirm both records.
 4. **32-player performance.** Frame time and memory on the lowest supported platform.
-5. **Backend host, Discord bot and public URL.** The service is tested and has a modern `/submit` upload, staff review at `/admin` and verified cards; it is not hosted. Discord roles and `/stats` still need a bot.
+5. **Backend host and public URL.** The service is tested and has a modern `/submit` upload, staff review at `/admin`, verified cards and an optional Discord bot (`/stats`, `/leaderboard`, `/claim`, role grant; payload tests only); it runs on a temporary HTTPS tunnel from the dev PC. A durable host and a live bot token are still open.
 6. **Creator Portal media.** Screenshots, trailer, title, description, tags.
 7. **Global leaderboard decision.** Ship the personal record, live rank and submitted backend; do not
    claim a live global feed. Do not ship a fake global board.
@@ -264,7 +264,7 @@ SP-01, SP-02, the runtime rules, the participant limit, the four targets, the co
 | Instant re-pair | **Coded**, not observed with two humans |
 | Personal season record | **Coded**, persistence not observed |
 | Lifetime record and 8 session boards | **Coded**; career and BOARD lines render in the warmup HUD; persistence and rotation not viewed |
-| Companion season/lifetime site | **Built and tested**, with verified web cards; not hosted |
+| Companion season/lifetime site | **Built and tested**, with verified web cards; live on a temporary HTTPS tunnel |
 | 100 courses | **No**, 10 at launch |
 | Global named leaderboard | **No**, UEFN limits; personal record + live rank instead |
 | 32-player scale | **Designed**, not profiled |

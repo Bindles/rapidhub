@@ -1,9 +1,9 @@
 import type { PlayerResponse, SubmissionView } from "./types";
 
 /**
- * Optional webhook notice. It sends the verified card to a Discord channel,
- * but it cannot grant roles or answer slash commands. Those need a bot token
- * and a guild; see docs/ranking.md.
+ * Optional webhook notice. It sends the verified card to a Discord channel.
+ * Commands and the role grant live in discord-bot.ts and need a bot token;
+ * see server/README.md.
  */
 export async function notifyVerifiedCard(
   webhookUrl: string | undefined,

@@ -211,7 +211,7 @@ Do not put a fake island code in the trailer. Add the real code only after publi
 
 **Ships:** 32-player island, 10 courses, 4-target training range, warmup FFA, auto-pairing, random course, instant re-pair, warmup reserve, party-aware/open challenges, board accept, season record, lifetime record, 8 rotating session boards, live rank, win HUD, uptime logs, and a tested Bun + SQLite companion leaderboard service with an 8-board site, a staff match-entry page and a result-submission API.
 
-**Does not ship:** a global named board inside Verse, automatic island-to-backend push, ranked MMR, teams, siphon, spectator mode, custom UMG, seasonal arena variants, the item wall or weekly LTMs, a hosted backend URL, or a Discord bot.
+**Does not ship:** a global named board inside Verse, automatic island-to-backend push, ranked MMR, teams, siphon, spectator mode, custom UMG, seasonal arena variants, the item wall or weekly LTMs, a hosted backend URL, or a hosted Discord bot.
 
 `verse/RapidRank.verse` is an optional post-launch layer, not part of V1 and not wired into the engine. `verse/PartyProbe.verse` is a diagnostic, not a shipping device.
 

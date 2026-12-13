@@ -1,0 +1,61 @@
+# Fly.io config for the ranked companion service.
+#
+# Deploy from this folder:  cd server && fly deploy
+# One machine only: SQLite allows one writer, so never scale past 1.
+#
+# Before the first deploy:
+#   fly apps create <your-app-name>
+#   fly volumes create zb_data --region fra --size 1 --app <your-app-name>
+#   fly secrets set API_KEY="$(openssl rand -hex 32)" --app <your-app-name>
+#
+# Change `app` and `primary_region` to your own. The public URL is
+# https://<app>.fly.dev and Fly terminates HTTPS for it.
+
+app = "endless-zb"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8787"
+  DATABASE_PATH = "/data/leaderboard.sqlite"
+  # Backups live on the same volume: one file per day, newest 14 kept.
+  BACKUP_DIR = "/data/backups"
+  BACKUP_KEEP = "14"
+  BACKUP_INTERVAL_HOURS = "24"
+  # Fly's proxy appends x-forwarded-for, so the per-IP limits see real clients.
+  TRUST_PROXY = "1"
+  RATE_LIMIT_POST_PER_MINUTE = "60"
+  SUBMISSION_LIMIT_PER_MINUTE = "5"
+
+[mounts]
+  source = "zb_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 40
+    hard_limit = 60
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[deploy]
+  strategy = "immediate"

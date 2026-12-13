@@ -10,7 +10,7 @@
     />
     <title>Endless 1v1 ZB — Ranked leaderboard</title>
     <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
     <div class="shell">
@@ -19,8 +19,9 @@
           <p class="eyebrow">Endless 1v1 ZB · Ranked</p>
           <h1 data-i18n="title">Ranked leaderboard</h1>
           <p class="subtitle" data-i18n="subtitle">
-            Eight boards, season and lifetime cards. Upload a result with a
-            screenshot; staff verify it before the card updates.
+            Eight boards: four stats, each with a season and a lifetime board.
+            Upload a result with a screenshot; staff verify it before the card
+            updates.
           </p>
         </div>
         <div class="controls controls-stack">
@@ -76,8 +77,9 @@
       <section class="panel" aria-labelledby="board-title">
         <div class="panel-head">
           <div>
-            <h2 id="board-title" data-i18n="standings">Standings</h2>
-            <p id="board-note" class="board-note" data-i18n="notePoints">3 points per win, 1 per draw.</p>
+            <p class="eyebrow" data-i18n="standings">Standings</p>
+            <h2 id="board-title">Season Score</h2>
+            <p id="board-note" class="board-note" data-i18n="noteScore">Our rule: 3 points a win, 1 a draw. Bullseye's score formula is not published.</p>
           </div>
           <p id="status" class="status" role="status" aria-live="polite" data-i18n="loading">Loading…</p>
         </div>
@@ -85,12 +87,8 @@
         <nav class="tabs" id="boards" aria-label="Leaderboard boards" data-i18n-aria="boardAria" role="tablist">
           <button type="button" class="tab is-active" data-board="points" role="tab" aria-selected="true" data-i18n="tabScore">Score</button>
           <button type="button" class="tab" data-board="wins" role="tab" aria-selected="false" data-i18n="tabWins">Wins</button>
-          <button type="button" class="tab" data-board="eliminations" role="tab" aria-selected="false" data-i18n="tabElims">Elims</button>
-          <button type="button" class="tab" data-board="kd" role="tab" aria-selected="false" data-i18n="tabKd">K/D</button>
-          <button type="button" class="tab" data-board="best_streak" role="tab" aria-selected="false" data-i18n="tabStreak">Best streak</button>
-          <button type="button" class="tab" data-board="mvp" role="tab" aria-selected="false" data-i18n="tabMvp">MVP</button>
-          <button type="button" class="tab" data-board="time_played" role="tab" aria-selected="false" data-i18n="tabTime">Time played</button>
-          <button type="button" class="tab" data-board="fastest_win" role="tab" aria-selected="false" data-i18n="tabFastest">Fastest win</button>
+          <button type="button" class="tab" data-board="eliminations" role="tab" aria-selected="false" data-i18n="tabElims">Eliminations</button>
+          <button type="button" class="tab" data-board="best_streak" role="tab" aria-selected="false" data-i18n="tabStreak">Win streak</button>
         </nav>
 
         <div class="table-wrap">
@@ -103,10 +101,8 @@
                 <th scope="col" class="num" data-i18n="colScore">Score</th>
                 <th scope="col" class="num" data-i18n="colWins">W</th>
                 <th scope="col" class="num" data-i18n="colLosses">L</th>
-                <th scope="col" class="num col-wide" data-i18n="colKd">K/D</th>
+                <th scope="col" class="num col-wide" data-i18n="colElims">Elims</th>
                 <th scope="col" class="num col-wide" data-i18n="colStreak">Streak</th>
-                <th scope="col" class="num col-wide" data-i18n="colMvp">MVP</th>
-                <th scope="col" class="num col-wide" data-i18n="colTime">Time</th>
               </tr>
             </thead>
             <tbody id="rows"></tbody>
@@ -121,8 +117,8 @@
           This is not a live island feed.
         </p>
         <p class="muted" data-i18n="footSort">
-          Fastest win is ascending; all other boards are descending. MVP is a win
-          with 0 or 1 points allowed.
+          Every board ranks highest first. Four stats times season and lifetime
+          make the eight boards.
         </p>
       </footer>
     </div>

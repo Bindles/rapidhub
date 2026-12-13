@@ -1,8 +1,8 @@
 # Endless 1v1 ZB — companion ranked service
 
 A standalone Bun + SQLite service for **season and lifetime ranked cards**. It
-has 8 boards, verified web result uploads, player cards and a staff review
-queue. It is not a live feed from the UEFN island: Verse has no public HTTP path
+has 8 boards, verified web result uploads, player cards, a staff review queue
+and an optional Discord bot. It is not a live feed from the UEFN island: Verse has no public HTTP path
 for independent creators, so the island cannot push a result automatically.
 
 The island stays authoritative for gameplay. A player uploads a screenshot at
@@ -10,9 +10,10 @@ The island stays authoritative for gameplay. A player uploads a screenshot at
 boards. A moderator or an approved future integration can still post a match
 directly with `POST /api/matches`.
 
-The exact Bullseye eight-board names and score formula are unpublished. This
-service uses the best-fit 8 in [../docs/ranking.md](../docs/ranking.md), and
-labels them as a design choice, not verified parity.
+Only **Season Score** is printed on the current in-game 1v1 board. The other
+seven names follow the same season/lifetime pattern or come from a sister map's
+clip; see [../docs/ranking.md](../docs/ranking.md). The score formula is
+unpublished, so 3/1/0 is our rule.
 
 ## Stack
 
@@ -53,7 +54,14 @@ not a public URL.
 | `DATABASE_PATH` | No | `server/data/leaderboard.sqlite` | The directory is created automatically. |
 | `RATE_LIMIT_POST_PER_MINUTE` | No | `60` | All write requests per IP per minute; 1 or more. |
 | `SUBMISSION_LIMIT_PER_MINUTE` | No | `5` | Public screenshot uploads per IP per minute; 1 or more. |
+| `BACKUP_DIR` | No | `<database folder>/backups` | Folder for the daily copy. `off` disables the loop. |
+| `BACKUP_KEEP` | No | `14` | Copies to keep, newest first. 1 or more. |
+| `BACKUP_INTERVAL_HOURS` | No | `24` | Hours between copies. |
 | `DISCORD_WEBHOOK_URL` | No | off | Discord webhook URL for a verified-card post. Must be `https://discord.com/api/webhooks/...` or `discordapp.com`. This does not grant roles. |
+| `DISCORD_BOT_TOKEN` | No | off | Bot token. The bot runs only when this and the application id are set. |
+| `DISCORD_APPLICATION_ID` | No | off | Application id for slash-command registration. |
+| `DISCORD_GUILD_ID` | No | off | Guild for instant commands and the role grant. |
+| `DISCORD_ROLE_ID` | No | off | Role granted when a linked user's card is verified. Needs `DISCORD_GUILD_ID`. |
 | `TRUST_PROXY` | No | off | Set to `1` only behind one trusted proxy that appends `x-forwarded-for`. |
 
 The default bind is local-only. For a public deployment, put the service behind
@@ -66,12 +74,15 @@ private network.
 bun test server
 ```
 
-The 43 tests use an in-memory database and a random local port. They cover
+The 71 tests use an in-memory database and a random local port. They cover
 health, auth, score validation, season and career updates, duplicate match IDs,
 leaderboard ordering, season rollover, player lookup, the public pages, the
 per-IP write limit, lifetime boards, the new card stats, SVG cards, public
 submissions, screenshot validation, staff verification/rejection, the review
-queue and the separate upload limit.
+queue, the separate upload limit, the daily backup (verified copy, retention and
+failure reporting), and the Discord bot (configuration, command limits, REST
+headers and paths, `/stats`, `/leaderboard`, `/claim`, and the role grant with a
+fake client).
 
 ## Boards
 
@@ -80,13 +91,19 @@ queue and the separate upload limit.
 - `scope`: `season` (default) or `career`.
 - `season`: default active season; ignored for `career`.
 - `limit`: 1-100, default 50.
-- The 8 site boards: `points`, `wins`, `eliminations`, `kd`, `best_streak`,
-  `mvp`, `time_played`, `fastest_win`.
-- Legacy boards remain accepted: `losses`, `draws`, `matches`.
+- The eight boards are four stat families in two scopes: `points`, `wins`,
+  `eliminations` and `best_streak`, each with `scope=season` and `scope=career`.
+  The site shows Season Score, Season Wins, Season Eliminations, Season Win
+  Streak, Lifetime Score, Lifetime Wins, Lifetime Eliminations and Lifetime Win
+  Streak.
+- Extra ids for the card and older clients: `kd`, `mvp`, `time_played`,
+  `fastest_win`, `losses`, `draws`, `matches`.
 
 Rules:
 
-- Win 3 points, draw 1, loss 0.
+- Win 3 points, draw 1, loss 0. This is our rule; Bullseye's formula is not
+  published.
+- `best_streak` is the longest run of wins. The board name is "Win Streak".
 - `kd` is eliminations / deaths. Zero deaths keeps the raw elimination count.
 - `mvp` is a win with the opponent on 0 or 1 points.
 - `time_played` sums match durations.
@@ -305,6 +322,49 @@ uses one slot too. By default the server uses the socket address. Set
 `::ffff:` IPv4 addresses use the IPv4 key. Buckets live in memory; a restart
 clears them.
 
+## Backups
+
+The process copies the database once a day with `VACUUM INTO`, reads the copy
+back with `PRAGMA integrity_check`, and keeps the newest `BACKUP_KEEP` files.
+The folder defaults to `backups` next to the database; in the image that is
+`/data/backups`.
+
+- `GET /api/health` shows `backup.ok`, `backup.lastBackupAt` and a short error
+  code, but not the host path. A stale copy answers `503`.
+- `DATABASE_PATH=... bun src/backup.ts` writes one copy on demand.
+- A failed copy is deleted and logged; earlier copies stay.
+- Keep a copy outside the host: `.github/workflows/backup-offsite.yml` pulls the
+  newest file into an artifact once a day.
+
+## Discord bot (optional)
+
+The bot is off unless `DISCORD_BOT_TOKEN` and `DISCORD_APPLICATION_ID` are set.
+It opens one outbound gateway connection and needs no inbound port. The web
+upload stays the main path.
+
+| Command | What it does |
+|---|---|
+| `/stats player:<handle or key>` | Card embed: season placement, season and lifetime score, wins, losses, win rate, K/D, eliminations, best streak, MVP and time played. |
+| `/leaderboard [board] [scope]` | Top 10 for Score, Wins, Eliminations or Win Streak, in season or lifetime. Default is Season Score. |
+| `/claim submission:<id>` | Links the Discord user to the card behind that submission. The id is on `/result?id=...`. |
+
+Role grant:
+
+1. A player uploads at `/submit` and keeps the result id.
+2. The player runs `/claim` with that id. One card, one Discord user.
+3. Staff verify the card. The bot grants `DISCORD_ROLE_ID` to the linked user.
+4. A claim on a card that is already verified grants the role at once.
+
+The grant needs `DISCORD_GUILD_ID` and `DISCORD_ROLE_ID`. The bot needs the
+**Manage Roles** permission, and its own role must sit above the granted role.
+
+Limits: the payloads are tested with a fake REST client; no live token ran here.
+The bot reads the same SQLite file as the site, and a failed grant is logged
+without rolling back the verified result. `/claim` uses the submission id as its
+token, not a login. That id is also in the public `/result` link, so keep the
+link private until the card is claimed; there is no unlink command. Without the
+bot variables, the site and the webhook still work.
+
 ## Docker
 
 Build from the `server/` folder and keep the database on a volume:
@@ -327,8 +387,12 @@ TLS.
 - Set a long random `API_KEY`; rotate it if it leaks.
 - Terminate TLS at the proxy. Do not expose the API key in client-side code.
 - Keep a proxy rate limit as a second layer.
-- The service is tested locally, not hosted. A public URL, a domain and a
-  backup plan are still deployment tasks.
+- It runs on the development PC behind a Cloudflare quick tunnel: HTTPS, a
+  local SQLite file and the daily backup. That tunnel has no uptime promise and
+  the URL changes when it restarts.
+- `server/fly.toml` is ready for a durable host: one machine, a 1 GB volume at
+  `/data`, HTTPS and a health check. See [../docs/hosting.md](../docs/hosting.md).
+  Fly needs an account and `FLY_API_TOKEN`; that deploy has not run.
 
 ## Security and honesty
 
@@ -339,8 +403,9 @@ TLS.
 - There is no player login and no proof-of-play.
 - The island cannot call this service automatically. Do not describe the site
   as live island data.
-- Discord roles and slash commands are **not built**. They need a bot token,
-  guild, role IDs and a command registration; the optional webhook only posts a
-  verified card.
-- The exact Bullseye board names and score formula are unconfirmed. See
+- The Discord bot is optional and off by default. It needs a bot token, an
+  application id, a guild and a role; without them the web upload and the
+  webhook still work. `/claim` links a card to a Discord user by submission id.
+- Only Season Score is printed on the current 1v1 board; the other seven names
+  and the score formula are not confirmed. See
   [../docs/ranking.md](../docs/ranking.md).

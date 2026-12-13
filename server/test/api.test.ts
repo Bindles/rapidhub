@@ -4,6 +4,7 @@ import { createApp } from "../src/app";
 import { createDb } from "../src/db";
 import { normalizeIp, resolveClientIp } from "../src/client-ip";
 import { createRateLimiter } from "../src/rate-limit";
+import { BOARD_TITLES, boardTitle } from "../public/board-names.js";
 import { resultLabel } from "../public/result-label.js";
 
 const API_KEY = "test-api-key-1234";
@@ -89,6 +90,44 @@ describe("health and auth", () => {
     const body = await bodyOf(response);
     expect(body.ok).toBe(true);
     expect(body.service).toBe("endless-1v1-zb-backend");
+  });
+
+  test("health carries the backup state and fails when it is stale", async () => {
+    const state = {
+      ok: true,
+      lastBackupAt: "2026-12-13T12:00:00.000Z" as string | null,
+      lastBackupBytes: 147456 as number | null,
+      lastError: null as string | null,
+      keep: 14,
+      intervalHours: 24,
+    };
+    const withBackup = createApp({
+      db,
+      apiKey: API_KEY,
+      backupStatus: () => ({ ...state }),
+    });
+    const response = await withBackup(
+      new Request("http://local/api/health"),
+      "127.0.0.1",
+    );
+    expect(response.status).toBe(200);
+    const body = await bodyOf(response);
+    expect(body.ok).toBe(true);
+    expect(body.backup.ok).toBe(true);
+    expect(body.backup.lastBackupAt).toBeString();
+
+    state.ok = false;
+    state.lastBackupAt = null;
+    state.lastError = "backup_failed";
+    const failing = await withBackup(
+      new Request("http://local/api/health"),
+      "127.0.0.1",
+    );
+    expect(failing.status).toBe(503);
+    const failedBody = await bodyOf(failing);
+    expect(failedBody.ok).toBe(false);
+    expect(failedBody.backup.lastError).toBe("backup_failed");
+    expect(JSON.stringify(failedBody)).not.toContain("\\\\");
   });
 
   test("match submission requires the API key", async () => {
@@ -735,6 +774,42 @@ describe("seasons and players", () => {
     }
   });
 
+  test("shows the four confirmed stat families in two scopes", async () => {
+    const page = await (await get("/")).text();
+    const tabs = [...page.matchAll(/data-board="([^"]+)"/g)].map((m) => m[1]);
+    expect(tabs).toEqual(["points", "wins", "eliminations", "best_streak"]);
+    expect(page).toContain("Season Score");
+    expect(page).not.toContain('data-board="kd"');
+    expect(page).not.toContain('data-board="mvp"');
+
+    const names = await (await get("/board-names.js")).text();
+    for (const name of [
+      "Lifetime Win Streak",
+      "Lifetime Eliminations",
+      "Punkty kariery",
+    ]) {
+      expect(names).toContain(name);
+    }
+
+    const script = await (await get("/app.js")).text();
+    expect(script).toContain("board-names.js");
+    expect(script).toContain("Bullseye's score formula is not published");
+  });
+
+  test("names all eight boards in English and Polish", () => {
+    expect(Object.keys(BOARD_TITLES)).toHaveLength(8);
+    expect(boardTitle("season", "points", "en")).toBe("Season Score");
+    expect(boardTitle("career", "points", "en")).toBe("Lifetime Score");
+    expect(boardTitle("season", "wins", "en")).toBe("Season Wins");
+    expect(boardTitle("career", "best_streak", "en")).toBe("Lifetime Win Streak");
+    expect(boardTitle("season", "wins", "pl")).toBe("Wygrane sezonu");
+    expect(boardTitle("career", "eliminations", "pl")).toBe("Eliminacje kariery");
+    expect(boardTitle("season", "best_streak", "pl")).toBe(
+      "Seria wygranych w sezonie",
+    );
+    expect(boardTitle("season", "nope", "en")).toBe("");
+  });
+
   test("labels a cap win by the server result, not score 5", () => {
     expect(resultLabel({ result: "a", scoreA: 4, scoreB: 3 })).toBe(
       "Winner: player A · 4–3",
@@ -921,6 +996,47 @@ describe("web result submissions", () => {
     );
     expect(badScore.status).toBe(400);
     expect((await bodyOf(badScore)).error.code).toBe("invalid_score");
+  });
+
+  test("a verified card calls the Discord hook, and a hook error is contained", async () => {
+    const created = await post("/api/submissions", submission(), null);
+    const pending = (await bodyOf(created)).submission;
+    const keys: string[] = [];
+
+    const withHook = createApp({
+      db,
+      apiKey: API_KEY,
+      onVerifiedPlayer: (key) => keys.push(key),
+    });
+    const body = JSON.stringify({});
+    const request = () =>
+      new Request(`http://local/api/submissions/${pending.id}/verify`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": API_KEY },
+        body,
+      });
+    const response = await withHook(request(), "127.0.0.1");
+    expect(response.status).toBe(200);
+    expect(keys).toEqual([pending.player.key]);
+
+    const second = await post("/api/submissions", submission(), null);
+    const secondId = (await bodyOf(second)).submission.id;
+    const throwing = createApp({
+      db,
+      apiKey: API_KEY,
+      onVerifiedPlayer: () => {
+        throw new Error("discord down");
+      },
+    });
+    const stillVerified = await throwing(
+      new Request(`http://local/api/submissions/${secondId}/verify`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": API_KEY },
+        body,
+      }),
+      "127.0.0.1",
+    );
+    expect(stillVerified.status).toBe(200);
   });
 
   test("rejects a card without recording any stats", async () => {

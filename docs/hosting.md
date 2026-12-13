@@ -1,11 +1,17 @@
 # Hosting runbook — companion leaderboard
 
-This is a provider-agnostic runbook for one small host. It stops before the
-deploy. It does not name a host, a registry or a domain, and it makes no claim
-that a deployment exists.
-
 The service is a single Bun process with one SQLite file. It is a submission
 service, not a live island feed. Keep that wording on the site.
+
+Two ways to run it:
+
+| Way | State | What it gives you |
+|---|---|---|
+| This PC plus a Cloudflare quick tunnel | **running** | A public HTTPS URL and no account. No uptime promise; the URL changes when the tunnel restarts. |
+| Fly.io with `server/fly.toml` | **configured, not deployed** | A durable URL, a persistent volume and the same daily backup. Needs a Fly account. |
+
+The rest of this page is the generic runbook, the Fly steps and the backup
+rules.
 
 ## 1. Host shape
 
@@ -64,8 +70,16 @@ to that private address instead of `0.0.0.0`, or put a firewall in front.
 | `DATABASE_PATH` | `/data/leaderboard.sqlite` |
 | `RATE_LIMIT_POST_PER_MINUTE` | `60` unless you have a reason to change it |
 | `SUBMISSION_LIMIT_PER_MINUTE` | `5` unless the community needs more; public uploads are expensive |
-| `DISCORD_WEBHOOK_URL` | Optional; only a verified-card post, not roles or commands |
+| `DISCORD_WEBHOOK_URL` | Optional; only a verified-card post, not commands |
+| `DISCORD_BOT_TOKEN`, `DISCORD_APPLICATION_ID` | Optional; set both to turn the bot on |
+| `DISCORD_GUILD_ID` | Optional; guild commands and the role grant |
+| `DISCORD_ROLE_ID` | Optional; needs the guild id |
 | `TRUST_PROXY` | `1` only when exactly one trusted proxy appends `x-forwarded-for` |
+
+The bot opens an outbound gateway connection, so it needs no inbound port and no
+proxy change. Without the bot variables it stays off and the site still works.
+For the role grant, give the bot **Manage Roles** and keep its own role above
+`DISCORD_ROLE_ID`.
 
 With Docker, set `HOST=0.0.0.0` inside the container and publish only to
 `127.0.0.1` on the host, as above. That keeps the app off the public interface
@@ -107,12 +121,17 @@ curl -fsS https://leaderboard.example.com/api/health
 Expected:
 
 ```json
-{"ok":true,"service":"endless-1v1-zb-backend","version":"1.1.0","time":"..."}
+{"ok":true,"service":"endless-1v1-zb-backend","version":"1.2.0","time":"...","backup":{"ok":true,"lastBackupAt":"...","lastBackupBytes":147456,"lastError":null,"keep":14,"intervalHours":24}}
 ```
 
 Point the host's health check at this path. A `500`, a timeout or a missing
-`"ok": true` is a failed check. The route reads the database, so it catches a
-missing or locked volume.
+`"ok": true` is a failed check. The route reads a table, so a closed or missing
+database fails it.
+
+The response also carries `backup`. When the newest copy is older than two
+intervals, `ok` is `false`, `backup.ok` is `false` and the route answers `503`.
+A broken backup shows up as an unhealthy host. `lastError` is a short code such
+as `backup_failed`, never a path.
 
 ## 6. API key
 
@@ -139,7 +158,55 @@ The old key stops working at restart. There is one key, not a key list.
 The database is one SQLite file plus `-wal` and `-shm` files. Back up all three
 together, or use SQLite's online backup.
 
-### Option A — online backup with `sqlite3`
+### Built in — the service copies itself once a day
+
+With `BACKUP_DIR` set (the default is a `backups` folder next to the database),
+the service writes one copy at startup when the newest copy is older than
+`BACKUP_INTERVAL_HOURS` (default 24), reads the copy back with
+`PRAGMA integrity_check`, then deletes all but the newest `BACKUP_KEEP` copies
+(default 14). `VACUUM INTO` takes the snapshot inside SQLite, so a write in the
+WAL cannot be split across files, and the server keeps serving.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `BACKUP_DIR` | `<database folder>/backups` | Where the copies go. `off` disables the loop. |
+| `BACKUP_KEEP` | `14` | Files to keep, newest first. Minimum 1. |
+| `BACKUP_INTERVAL_HOURS` | `24` | Hours between copies. |
+
+`GET /api/health` answers with `"backup":{"ok":true,"lastBackupAt":"..."}` and
+never the host path. A copy that fails the check is deleted and the error is
+logged; the older copies stay. `lastError` is the code `backup_failed`.
+
+Two intervals without a copy makes the health route answer `503`, so a full
+disk or a bad folder cannot pass unnoticed.
+
+The file name is `leaderboard-<ISO time>.sqlite`. In the image that folder is
+`/data/backups`.
+
+Make one on demand:
+
+```bash
+cd server
+DATABASE_PATH=/data/leaderboard.sqlite BACKUP_DIR=/data/backups bun src/backup.ts
+```
+
+It prints the path, the size and the row counts it read back.
+
+A copy on the same volume dies with the volume. Take the newest file off the
+host by hand:
+
+```bash
+fly ssh sftp get /data/backups/leaderboard-2026-12-13T06-28-44-787Z.sqlite ./copy.sqlite
+```
+
+The scheduled workflow `.github/workflows/backup-offsite.yml` does the same and
+keeps the file as a build artifact for 90 days. It needs `FLY_API_TOKEN` and one
+manual run to confirm the file name.
+
+Keep at least 7 daily, 4 weekly and 12 monthly copies outside the host, or a
+policy your group can defend. An unread backup is not a backup.
+
+### Fallback A — online backup with `sqlite3`
 
 Run this only where the `sqlite3` CLI is available. The Bun slim image may not
 include it, so use a separate tools image or the host. Mount the database volume
@@ -159,10 +226,10 @@ sqlite3 /backups/leaderboard-20261209T120000Z.sqlite "PRAGMA integrity_check;"
 
 It must print `ok`.
 
-### Option B — stop, copy the three files, start
+### Fallback B — stop, copy the three files, start
 
-This is the safe fallback when `sqlite3` is not available. It causes a short
-write outage.
+Use this only when the built-in loop and `sqlite3` are both unavailable. It
+causes a short write outage.
 
 ```bash
 docker stop zb-backend
@@ -247,7 +314,47 @@ curl -fsS -X POST "$BASE/api/matches" \
 If the write smoke is run on production, it creates a real match and two real
 player rows. Do not use a real person's key for it.
 
-## 10. Go-live checklist
+## 10. Deploy on Fly.io
+
+`server/fly.toml` is ready: one machine, a 10 GB volume at `/data`, HTTPS,
+`TRUST_PROXY=1`, a 30 s health check on `/api/health` and backups in
+`/data/backups`. Change `app` and `primary_region` first.
+
+```bash
+cd server
+fly auth login
+fly apps create endless-zb
+fly volumes create zb_data --region fra --size 10 --app endless-zb
+fly secrets set API_KEY="$(openssl rand -hex 32)" --app endless-zb
+fly deploy
+```
+
+`fly deploy` builds `server/Dockerfile`, mounts `zb_data` at `/data` and serves
+`https://<app>.fly.dev` with a managed certificate.
+
+Size the volume for screenshots: the database holds up to 2 MB per kept result
+image, and 14 copies multiply the live size. 10 GB covers roughly 1,000 kept
+screenshots. Raise it with `fly volumes extend zb_data --size 20`.
+
+Check it from outside:
+
+```bash
+curl -fsS https://endless-zb.fly.dev/api/health
+```
+
+Rules:
+
+- Keep one machine. No `fly scale count 2`: two writers on one SQLite file
+  corrupt the board.
+- Never delete the volume to fix a deploy. It holds the only live copy.
+- Set secrets with `fly secrets set`, never in `fly.toml`.
+- To rotate the key, set it again: `fly secrets set API_KEY="$(openssl rand -hex 32)"`.
+
+`.github/workflows/deploy-companion.yml` runs the same deploy from a button. Add
+`FLY_API_TOKEN` as a repository secret first (`fly tokens create org`). It
+refuses to run without the secret and checks `/api/health` after the release.
+
+## 11. Go-live checklist
 
 - [ ] One writer process, one persistent volume.
 - [ ] `API_KEY` is long, random and stored outside the repo.
@@ -255,7 +362,8 @@ player rows. Do not use a real person's key for it.
 - [ ] `/api/health` passes from outside.
 - [ ] `HOST` binds only where the proxy can reach it.
 - [ ] `TRUST_PROXY` is correct for the proxy in use.
-- [ ] Daily backup runs and an integrity check passes.
+- [ ] `/api/health` shows `"backup":{"ok":true,...}`.
+- [ ] A copy sits outside the host, not only in `/data/backups`.
 - [ ] A restore was tested on a staging copy.
 - [ ] The privacy note says deletion is permanent live but backups may retain
       the old data until they expire.

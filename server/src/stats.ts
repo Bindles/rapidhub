@@ -598,6 +598,9 @@ export function removePlayer(db: Database, key: string): PlayerRemoval {
       );
     }
 
+    // The Discord link is personal data too, and it must not outlive the card.
+    db.query("DELETE FROM discord_links WHERE player_key = ?").run(key);
+
     // The submitted screenshot is evidence, but the handle is personal data.
     db.query("UPDATE submissions SET player_handle = 'Removed player' WHERE player_key = ?").run(
       key,
@@ -648,6 +651,30 @@ function seasonPlacement(db: Database, seasonId: number, row: StatsRow): number 
       row.player_key,
     ) as { placement: number };
   return result.placement;
+}
+
+/**
+ * Look a player up by key or by handle. Handles are not unique in old data, so
+ * the newest profile wins. Returns null when nothing matches; the HTTP routes
+ * keep using getPlayer and its 404.
+ */
+export function findPlayer(db: Database, query: string): PlayerResponse | null {
+  const value = query.trim();
+  if (value.length === 0) return null;
+
+  const byKey = db
+    .query("SELECT player_key FROM players WHERE player_key = ?")
+    .get(value) as { player_key: string } | undefined;
+  if (byKey) return getPlayer(db, byKey.player_key);
+
+  const byHandle = db
+    .query(
+      `SELECT player_key FROM players
+       WHERE handle IS NOT NULL AND lower(handle) = lower(?)
+       ORDER BY updated_at DESC LIMIT 1`,
+    )
+    .get(value) as { player_key: string } | undefined;
+  return byHandle ? getPlayer(db, byHandle.player_key) : null;
 }
 
 export function getPlayer(db: Database, key: string): PlayerResponse {

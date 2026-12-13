@@ -107,6 +107,14 @@ CREATE TABLE IF NOT EXISTS submission_images (
   bytes BLOB NOT NULL
 );
 
+-- Optional Discord link. One card per Discord user and one user per card.
+-- A verified card grants the configured role to this user.
+CREATE TABLE IF NOT EXISTS discord_links (
+  discord_user_id TEXT PRIMARY KEY,
+  player_key TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_season_stats_board
   ON season_stats (season_id, points DESC, wins DESC);
 

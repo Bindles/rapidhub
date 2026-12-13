@@ -1,22 +1,15 @@
-"use strict";
+import { boardTitle as boardTitleFor } from "./board-names.js";
 
-const BOARDS = [
-  "points",
-  "wins",
-  "eliminations",
-  "kd",
-  "best_streak",
-  "mvp",
-  "time_played",
-  "fastest_win",
-];
+// Four stat families. With the Season / Lifetime switch they make the eight
+// boards, whose names live in ./board-names.js.
+const BOARDS = ["points", "wins", "eliminations", "best_streak"];
 
 const STRINGS = {
   en: {
     docTitle: "Endless 1v1 ZB — Ranked leaderboard",
     title: "Ranked leaderboard",
     subtitle:
-      "Eight boards, season and lifetime cards. Upload a result with a screenshot; staff verify it before the card updates.",
+      "Eight boards: four stats, each with a season and a lifetime board. Upload a result with a screenshot; staff verify it before the card updates.",
     scopeAria: "Season or lifetime",
     scopeSeason: "Season",
     scopeCareer: "Lifetime",
@@ -37,21 +30,15 @@ const STRINGS = {
     boardAria: "Leaderboard boards",
     tabScore: "Score",
     tabWins: "Wins",
-    tabElims: "Elims",
-    tabKd: "K/D",
-    tabStreak: "Best streak",
-    tabMvp: "MVP",
-    tabTime: "Time played",
-    tabFastest: "Fastest win",
+    tabElims: "Eliminations",
+    tabStreak: "Win streak",
     colPlayer: "Player",
     colValue: "Value",
     colScore: "Score",
     colWins: "W",
     colLosses: "L",
-    colKd: "K/D",
+    colElims: "Elims",
     colStreak: "Streak",
-    colMvp: "MVP",
-    colTime: "Time",
     empty: "No verified matches yet.",
     emptySeason: "No verified matches in this season yet.",
     emptyLifetime: "No verified matches yet. Upload the first result.",
@@ -62,7 +49,7 @@ const STRINGS = {
     footNote:
       "Uploaded screenshots are private evidence. Only verified results count. This is not a live island feed.",
     footSort:
-      "Fastest win is ascending; all other boards are descending. MVP is a win with 0 or 1 points allowed.",
+      "Every board ranks highest first. Four stats times season and lifetime make the eight boards.",
     activeMarker: "active",
     unknown: "unknown",
     requestFailed: "Request failed.",
@@ -71,23 +58,21 @@ const STRINGS = {
     serviceDown: "The leaderboard service is not available.",
     noSeasons: "No seasons configured.",
     createSeason: "Create a season before submitting matches.",
-    notePoints: "3 points per win, 1 per draw.",
+    noteScore:
+      "Our rule: 3 points a win, 1 a draw. Bullseye's score formula is not published.",
     notes: {
-      points: "Season or lifetime score: 3 points per win, 1 per draw.",
+      points:
+        "Our rule: 3 points a win, 1 a draw. Bullseye's score formula is not published.",
       wins: "Most first-to-5 wins.",
-      eliminations: "Most eliminations across every submitted duel.",
-      kd: "Eliminations divided by deaths. Zero deaths keeps the raw elimination count.",
-      best_streak: "Longest consecutive win streak.",
-      mvp: "Wins with 0 or 1 points allowed. A dominant result.",
-      time_played: "Total match time across every submitted duel.",
-      fastest_win: "Fastest first-to-5 win. Only wins with a time count.",
+      eliminations: "Most eliminations across every verified duel.",
+      best_streak: "Longest run of wins.",
     },
   },
   pl: {
     docTitle: "Endless 1v1 ZB — Ranking sezonu",
     title: "Ranking sezonu",
     subtitle:
-      "Osiem tabel, karty sezonu i całej kariery. Wyślij wynik ze zrzutem ekranu; personel sprawdza go przed aktualizacją karty.",
+      "Osiem tabel: cztery statystyki, każda z tabelą sezonu i kariery. Wyślij wynik ze zrzutem ekranu; personel sprawdza go przed aktualizacją karty.",
     scopeAria: "Sezon lub cała kariera",
     scopeSeason: "Sezon",
     scopeCareer: "Kariera",
@@ -109,20 +94,14 @@ const STRINGS = {
     tabScore: "Punkty",
     tabWins: "Wygrane",
     tabElims: "Eliminacje",
-    tabKd: "K/D",
-    tabStreak: "Najlepsza seria",
-    tabMvp: "MVP",
-    tabTime: "Czas gry",
-    tabFastest: "Najszybsza wygrana",
+    tabStreak: "Seria wygranych",
     colPlayer: "Gracz",
     colValue: "Wartość",
     colScore: "Pkt",
     colWins: "W",
     colLosses: "Por.",
-    colKd: "K/D",
+    colElims: "Elim.",
     colStreak: "Seria",
-    colMvp: "MVP",
-    colTime: "Czas",
     empty: "Brak sprawdzonych meczów.",
     emptySeason: "Brak sprawdzonych meczów w tym sezonie.",
     emptyLifetime: "Brak sprawdzonych meczów. Wyślij pierwszy wynik.",
@@ -133,7 +112,7 @@ const STRINGS = {
     footNote:
       "Zrzuty ekranu są prywatnym dowodem. Liczą się tylko sprawdzone wyniki. To nie jest transmisja na żywo z wyspy.",
     footSort:
-      "Najszybsza wygrana rosnąco; pozostałe tabele malejąco. MVP to wygrana z 0 lub 1 punktem przeciwnika.",
+      "Każda tabela malejąco. Cztery statystyki razy sezon i kariera dają osiem tabel.",
     activeMarker: "aktywny",
     unknown: "nieznana",
     requestFailed: "Żądanie nie powiodło się.",
@@ -142,16 +121,14 @@ const STRINGS = {
     serviceDown: "Usługa rankingu jest niedostępna.",
     noSeasons: "Brak skonfigurowanych sezonów.",
     createSeason: "Utwórz sezon przed zgłoszeniem meczów.",
-    notePoints: "3 punkty za wygraną, 1 za remis.",
+    noteScore:
+      "Nasza zasada: 3 punkty za wygraną, 1 za remis. Wzór Bullseye nie jest opublikowany.",
     notes: {
-      points: "Punkty sezonu lub kariery: 3 za wygraną, 1 za remis.",
+      points:
+        "Nasza zasada: 3 punkty za wygraną, 1 za remis. Wzór Bullseye nie jest opublikowany.",
       wins: "Najwięcej wygranych do 5.",
-      eliminations: "Najwięcej eliminacji we wszystkich zgłoszonych pojedynkach.",
-      kd: "Eliminacje podzielone przez śmierci. Przy zerze śmierci liczba eliminacji zostaje bez zmian.",
+      eliminations: "Najwięcej eliminacji we wszystkich sprawdzonych pojedynkach.",
       best_streak: "Najdłuższa seria wygranych.",
-      mvp: "Wygrane z 0 lub 1 punktem przeciwnika. Mocny wynik.",
-      time_played: "Łączny czas meczów we wszystkich zgłoszonych pojedynkach.",
-      fastest_win: "Najszybsza wygrana do 5. Liczą się tylko wygrane z czasem.",
     },
   },
 };
@@ -171,6 +148,7 @@ const rowsBody = document.getElementById("rows");
 const empty = document.getElementById("empty");
 const status = document.getElementById("status");
 const boardNote = document.getElementById("board-note");
+const boardTitle = document.getElementById("board-title");
 const valueHead = document.getElementById("value-head");
 
 let requestId = 0;
@@ -185,17 +163,6 @@ function t(key) {
 function noteFor(board) {
   const notes = (STRINGS[lang] || STRINGS.en).notes;
   return notes[board] || "";
-}
-
-function formatTime(seconds) {
-  const value = Number(seconds) || 0;
-  if (value <= 0) return "0m";
-  const hours = Math.floor(value / 3600);
-  const minutes = Math.floor((value % 3600) / 60);
-  const rest = Math.floor(value % 60);
-  if (hours > 0) return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
-  if (minutes > 0) return rest > 0 ? `${minutes}m ${rest}s` : `${minutes}m`;
-  return `${rest}s`;
 }
 
 function applyLanguage() {
@@ -215,8 +182,13 @@ function applyLanguage() {
   renderNote();
 }
 
+function boardName() {
+  return boardTitleFor(state.scope, state.board, lang);
+}
+
 function renderNote() {
   boardNote.textContent = noteFor(state.board);
+  if (boardTitle) boardTitle.textContent = boardName();
 }
 
 function countLabel(count) {
@@ -338,24 +310,15 @@ function playerCell(row) {
 
 function boardValue(row) {
   switch (state.board) {
-    case "points":
-      return String(row.points);
     case "wins":
       return String(row.wins);
     case "eliminations":
       return String(row.eliminations);
-    case "kd":
-      return Number(row.kd).toFixed(2);
     case "best_streak":
       return String(row.bestStreak);
-    case "mvp":
-      return String(row.mvp);
-    case "time_played":
-      return formatTime(row.timePlayedSeconds);
-    case "fastest_win":
-      return row.fastestWinSeconds === null ? "—" : formatTime(row.fastestWinSeconds);
+    case "points":
     default:
-      return "—";
+      return String(row.points);
   }
 }
 
@@ -382,10 +345,8 @@ function render(data) {
     tr.append(makeCell(String(row.points), "num"));
     tr.append(makeCell(String(row.wins), "num"));
     tr.append(makeCell(String(row.losses), "num"));
-    tr.append(makeCell(Number(row.kd).toFixed(2), "num col-wide"));
+    tr.append(makeCell(String(row.eliminations), "num col-wide"));
     tr.append(makeCell(String(row.bestStreak), "num col-wide"));
-    tr.append(makeCell(String(row.mvp), "num col-wide"));
-    tr.append(makeCell(formatTime(row.timePlayedSeconds), "num col-wide"));
 
     fragment.append(tr);
   }

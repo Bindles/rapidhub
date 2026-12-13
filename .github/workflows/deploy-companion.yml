@@ -1,0 +1,65 @@
+name: Deploy companion service
+
+# Manual only, like the Pages job: a deploy needs the FLY_API_TOKEN secret and a
+# volume that already exists. Without the secret the job stops at the first step.
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Fly app name (must match server/fly.toml and the volume owner)
+        required: true
+        default: endless-zb
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-companion
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Fly.io
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy one machine
+        working-directory: server
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          FLY_APP: ${{ inputs.app }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FLY_API_TOKEN}" ]; then
+            echo "FLY_API_TOKEN is not set. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          flyctl deploy --remote-only --app "$FLY_APP" --ha=false
+
+      - name: Check the public health route
+        env:
+          FLY_APP: ${{ inputs.app }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsS "https://${FLY_APP}.fly.dev/api/health" | grep -q '"ok":true'; then
+              echo "health OK"
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "health check did not pass"
+          exit 1
+
+      - name: Prove a fresh database copy exists
+        env:
+          FLY_APP: ${{ inputs.app }}
+        run: |
+          set -euo pipefail
+          body="$(curl -fsS "https://${FLY_APP}.fly.dev/api/health")"
+          echo "${body}"
+          echo "${body}" | grep -q '"backup":{"ok":true'
+          echo "${body}" | grep -q '"lastBackupAt":"20'

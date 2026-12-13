@@ -1,6 +1,8 @@
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 import type { Database } from "bun:sqlite";
+import { startBackupSchedule, type BackupRunner } from "./backup";
 import { createDb } from "./db";
+import { botConfigFromEnv, createDiscordBot } from "./discord-bot";
 import {
   createApp,
   DEFAULT_POST_LIMIT_PER_MINUTE,
@@ -53,6 +55,25 @@ const databasePath =
   process.env.DATABASE_PATH ??
   resolve(import.meta.dir, "..", "data", "leaderboard.sqlite");
 
+const backupKeep = Number(process.env.BACKUP_KEEP ?? "14");
+if (!Number.isInteger(backupKeep) || backupKeep < 1) {
+  console.error("BACKUP_KEEP must be a positive integer.");
+  process.exit(1);
+}
+
+const backupIntervalHours = Number(process.env.BACKUP_INTERVAL_HOURS ?? "24");
+if (!Number.isFinite(backupIntervalHours) || backupIntervalHours <= 0) {
+  console.error("BACKUP_INTERVAL_HOURS must be a positive number.");
+  process.exit(1);
+}
+
+// Backups sit next to the database by default. `BACKUP_DIR=off` turns them off.
+const backupSetting = process.env.BACKUP_DIR?.trim();
+const backupDir =
+  backupSetting === "off" || databasePath === ":memory:"
+    ? null
+    : backupSetting || resolve(dirname(databasePath), "backups");
+
 let db: Database;
 try {
   db = createDb(databasePath);
@@ -60,6 +81,24 @@ try {
   console.error("Could not open the database.", error);
   process.exit(1);
 }
+
+const backups: BackupRunner | null = backupDir
+  ? startBackupSchedule({
+      db,
+      dir: backupDir,
+      keep: backupKeep,
+      intervalMs: backupIntervalHours * 3_600_000,
+    })
+  : null;
+
+const botEnv = botConfigFromEnv(process.env);
+if (botEnv && "error" in botEnv) {
+  console.error(botEnv.error);
+  process.exit(1);
+}
+const discordBot =
+  botEnv && "config" in botEnv ? createDiscordBot({ db, config: botEnv.config }) : null;
+discordBot?.start();
 
 const app = createApp({
   db,
@@ -70,6 +109,8 @@ const app = createApp({
     windowMs: 60_000,
   },
   discordWebhookUrl,
+  backupStatus: backups ? () => backups.status() : undefined,
+  onVerifiedPlayer: discordBot ? (key) => void discordBot.onVerified(key) : undefined,
 });
 
 const server = Bun.serve({
@@ -92,9 +133,21 @@ console.log(
 );
 console.log(`Result upload limit: ${submissionLimitPerMinute} per IP per minute`);
 console.log(
+  backups
+    ? `Backups: every ${backupIntervalHours} h, keep ${backupKeep}, folder ${backupDir}`
+    : "Backups: off",
+);
+console.log(
   discordWebhookUrl
-    ? "Discord card webhook: on (roles and slash commands still need a bot)"
+    ? "Discord card webhook: on (one verified-card post)"
     : "Discord card webhook: off",
+);
+console.log(
+  discordBot
+    ? `Discord bot: on (${discordBot.status().commands} commands, role grant ${
+        discordBot.status().roleGrant ? "on" : "off"
+      })`
+    : "Discord bot: off",
 );
 
 let shuttingDown = false;
@@ -102,6 +155,8 @@ function shutdown(signal: string): void {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`Received ${signal}; stopping.`);
+  backups?.stop();
+  discordBot?.stop();
   server.stop(true);
   db.close();
   process.exit(0);

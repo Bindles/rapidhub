@@ -104,7 +104,8 @@ record and eight boards (C-04), warmup reserve (C-10). Do not use a bullet until
 its row is **Yes**.
 
 Do not add a hosted URL, island code, Discord link, or leaderboard URL. The
-companion backend is tested but not hosted. The island cannot push to it.
+companion backend runs on a temporary tunnel for staff only. The island cannot
+push to it.
 
 ## 5. Tags and metadata
 
@@ -115,7 +116,7 @@ companion backend is tested but not hosted. The island cannot push to it.
 | Input | Controller, keyboard/mouse, touch | Configured; each input path is not tested. |
 | Players | 1–32 | 32-player run is not measured. |
 | Language | **English** | Polish in-game text waits for the HUD localization check. |
-| External links | **None** | Do not add the backend URL. It is not hosted. |
+| External links | **None** | Do not add the backend URL. It is a temporary tunnel, not a public service. |
 | Monetization | **None** | No V-Bucks, passes, items or paid access. |
 | Age rating | Portal/IARC rating assigned to cartoon PvP | Verify the live portal label. Do not self-assign a higher or lower label. |
 
@@ -240,7 +241,7 @@ means a UEFN limit, not missing work.
 | C-02 | "Random course every duel" (if used) | Random free index in code; not observed | CODED | SP-07 | **No** |
 | C-03 | "Season record and live rank" (if used) | Persistable season map and rank code; persistence not observed | CODED | SP-08, SP-09 | **No** |
 | C-04 | "Lifetime record and eight session boards" (if used) | Career and BOARD lines render in the warmup HUD; persistence and rotation not viewed | CODED | SP-13, SP-14 | **No** |
-| C-05 | "Companion leaderboard site" (if used) | Backend test suite passes (43 tests; the count may rise); 8 boards, verified cards, web upload and review; not hosted; no public URL | BUILT | D-08, D-09 | **No** |
+| C-05 | "Companion leaderboard site" (if used) | Backend test suite passes (71 tests); 8 boards, verified cards, web upload and review; optional bot payload-tested; temporary HTTPS tunnel on the dev PC; no durable host | BUILT | D-08, D-09 | **No** |
 | C-06 | "Polish HUD" (never use yet) | In-game HUD is English; the Polish source table exists but is not loaded in UEFN | OPEN | F-12 | **No** |
 | C-07 | "Global named leaderboard" (never use) | UEFN cannot read names or enumerate `weak_map`; no supported HTTP | BLOCKED | — | **No** |
 | C-08 | "Automatic island-to-backend results" (never use) | Verse has no supported public HTTP path | BLOCKED | — | **No** |
@@ -336,6 +337,6 @@ entered in the live portal.
 | Softened | "10 enclosed courses" → "10 private courses"; the enclosure traces pass, but no live shot test. |
 | Softened | "No menus" → "No queue menu" to avoid a false absolute. |
 | Gated | "zero-build", "live warmup", "instant re-pair", "3-minute cap", "warmup reserve", "32 players", season/lifetime/boards. |
-| Not claimed | Hosted backend, Discord bot, global named board, automatic result push, Polish HUD, 100 courses. |
+| Not claimed | Hosted backend, live Discord bot, global named board, automatic result push, Polish HUD, 100 courses. |
 | External | Title availability and the live age-rating label are not checked here. A public web check on 11 December 2026 found no other use of the exact title; the Creator Portal check is still required. |
 | Not produced | Six screenshots and the trailer. No file exists. |

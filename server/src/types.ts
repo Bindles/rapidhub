@@ -14,16 +14,17 @@ export const BOARDS = [
 
 export type Board = (typeof BOARDS)[number];
 
-/** The eight boards shown on the public site. */
+/**
+ * The four Bullseye stat families. Each one runs as a season board and a
+ * lifetime board, which makes the eight in-game boards. The extra ids in
+ * BOARDS (kd, mvp, time_played, fastest_win) stay in the API for the card and
+ * for older clients, but they are not one of the eight.
+ */
 export const MAIN_BOARDS = [
   "points",
   "wins",
   "eliminations",
-  "kd",
   "best_streak",
-  "mvp",
-  "time_played",
-  "fastest_win",
 ] as const satisfies readonly Board[];
 
 export const SCOPES = ["season", "career"] as const;

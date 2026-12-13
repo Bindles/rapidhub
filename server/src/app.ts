@@ -1,5 +1,6 @@
 import type { Database } from "bun:sqlite";
 import { join, resolve } from "node:path";
+import type { BackupStatus } from "./backup";
 import { renderPlayerCard } from "./card";
 import { nowIso } from "./db";
 import { notifyVerifiedCard } from "./discord";
@@ -48,6 +49,7 @@ const STATIC_FILES = new Map([
   ["/admin", "admin.html"],
   ["/admin/", "admin.html"],
   ["/admin.js", "admin.js"],
+  ["/board-names.js", "board-names.js"],
   ["/result-label.js", "result-label.js"],
   ["/submit", "submit.html"],
   ["/submit.html", "submit.html"],
@@ -152,6 +154,10 @@ export interface AppOptions {
   submissionRateLimit?: RateLimitConfig;
   /** Optional Discord webhook for a verified card. Roles still need a bot. */
   discordWebhookUrl?: string;
+  /** Backup state for GET /api/health. A stale copy makes the check fail. */
+  backupStatus?: () => BackupStatus;
+  /** Optional Discord bot hook: a verified card may grant a role. */
+  onVerifiedPlayer?: (playerKey: string) => void;
 }
 
 /**
@@ -276,6 +282,12 @@ export function createApp(options: AppOptions): AppHandler {
           requireAuth(req, apiKey);
           const body = await readJson(req);
           const result = verifySubmission(db, submission.id, reviewerNote(body));
+          try {
+            options.onVerifiedPlayer?.(result.submission.player.key);
+          } catch (error) {
+            // A Discord problem must never roll back a verified result.
+            console.error("Verified-player hook failed", error);
+          }
           const player = getPlayer(db, result.submission.player.key);
           const opponent = getPlayer(db, result.submission.opponent.key);
           void notifyVerifiedCard(
@@ -324,13 +336,20 @@ export function createApp(options: AppOptions): AppHandler {
       }
 
       if (req.method === "GET" && path === "/api/health") {
-        db.query("SELECT 1").get();
-        return json({
-          ok: true,
-          service: "endless-1v1-zb-backend",
-          version: "1.1.0",
-          time: nowIso(),
-        });
+        // Read a real table, not `SELECT 1`, so a closed handle fails the check.
+        db.query("SELECT COUNT(*) AS count FROM seasons").get();
+        const backup = options.backupStatus?.();
+        const healthy = backup ? backup.ok : true;
+        return json(
+          {
+            ok: healthy,
+            service: "endless-1v1-zb-backend",
+            version: "1.2.0",
+            time: nowIso(),
+            ...(backup ? { backup } : {}),
+          },
+          healthy ? 200 : 503,
+        );
       }
 
       if (req.method === "GET" && path === "/api/seasons") {
