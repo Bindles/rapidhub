@@ -30,8 +30,13 @@ social card are PNGs. The original PNGs are in `../assets/` and `../captures/`.
 
 ## Deploy
 
-The workflow is [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It is **manual**
-until GitHub Pages is enabled for this private repository. Run it from **Actions → Deploy site →
+The site is published on Freebuff Sites at <https://endless-1v1-zb-py4qoc.freebuff.site>.
+GitHub Pages is not available for this private repository on the current plan: the Pages API
+answers 422, "Your current plan does not support GitHub Pages for this repository." The site id,
+preview URL, manifest and Worker are in [`../deploy/sites/README.md`](../deploy/sites/README.md).
+
+The Pages workflow is [`.github/workflows/pages.yml`](../.github/workflows/pages.yml). It is
+**manual** and stays ready for a plan that includes Pages. Run it from **Actions → Deploy site →
 Run workflow**.
 
 In the GitHub repository, open **Settings → Pages**, then set **Build and deployment → Source** to

@@ -21,7 +21,7 @@ The UEFN project source is in [`map/`](map/README.md). The static site is in
 - [`site/blog/index.html`](site/blog/index.html) — four devlog posts: the design freeze, the warmup queue, the ten-court pass and the two-human gate.
 - [`docs/level-final.md`](docs/level-final.md) — the final static level record: six decisions, the final counts and the change freeze. The site copy is [`site/level-final.html`](site/level-final.html).
 - [`map/README.md`](map/README.md) — the UEFN project source and how to open it.
-- [`site/README.md`](site/README.md) — local preview and GitHub Pages deployment.
+- [`site/README.md`](site/README.md) — local preview, the live site and the deploy notes.
 - [`docs/cover-variety-pass.md`](docs/cover-variety-pass.md) — the split cover pass: six hub pieces applied and checked; 50 court pieces descoped.
 
 The ten-idea design layer is closed in
@@ -29,7 +29,11 @@ The ten-idea design layer is closed in
 and change freeze are in [`docs/level-final.md`](docs/level-final.md). The layer
 adds no actor and passes no gate; the live tests are still open.
 
-The GitHub Pages workflow is [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+GitHub Pages is not available for this private repository on the current plan,
+so the site is published on Freebuff Sites at
+<https://endless-1v1-zb-py4qoc.freebuff.site> ([deploy notes](deploy/sites/README.md)).
+The Pages workflow is [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
+and stays ready for a plan that includes Pages.
 
 ## The problem
 

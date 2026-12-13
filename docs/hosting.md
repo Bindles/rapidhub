@@ -10,6 +10,11 @@ Two ways to run it:
 | This PC plus a Cloudflare quick tunnel | **running** | A public HTTPS URL and no account. No uptime promise; the URL changes when the tunnel restarts. |
 | Fly.io with `server/fly.toml` | **configured, not deployed** | A durable URL, a persistent volume and the same daily backup. Needs a Fly account. |
 
+The static site in `site/` is a separate deploy. GitHub Pages is not available
+for this private repository on the current plan, so the site is published on
+Freebuff Sites: <https://endless-1v1-zb-py4qoc.freebuff.site>. See
+[`deploy/sites/README.md`](../deploy/sites/README.md).
+
 The rest of this page is the generic runbook, the Fly steps and the backup
 rules.
 
