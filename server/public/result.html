@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex" />
+    <title>Result status — Endless 1v1 ZB</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/result.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Endless 1v1 ZB · Ranked</p>
+          <h1>Result status</h1>
+          <p class="subtitle">
+            A result counts only after staff verify the screenshot. This page
+            shows the public state of one upload.
+          </p>
+        </div>
+        <div class="controls">
+          <a class="back" href="/">Leaderboard</a>
+          <a class="back" href="/submit">Submit a result</a>
+        </div>
+      </header>
+
+      <section id="loading" class="panel result-panel">
+        <p id="loading-line" class="status" role="status" aria-live="polite">Loading…</p>
+      </section>
+
+      <section id="result-panel" class="panel result-panel" hidden aria-labelledby="result-title">
+        <div class="result-head">
+          <div>
+            <p class="eyebrow" id="result-id">Result</p>
+            <h2 id="result-title">Result status</h2>
+            <p id="result-line" class="subtitle"></p>
+          </div>
+          <span id="result-badge" class="badge">Pending</span>
+        </div>
+
+        <div id="meta" class="meta-grid"></div>
+        <p id="review-note" class="review-note" hidden></p>
+
+        <div id="card-preview" class="result-card" hidden>
+          <img id="card-image" alt="Verified player card" />
+          <div class="result-card-actions">
+            <a id="player-link" class="btn" href="/">Open player card</a>
+            <a id="download-card" class="btn ghost" download="endless-card.svg">Download card</a>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a class="btn ghost" href="/submit">Submit another result</a>
+          <a class="back" href="/">Back to the leaderboard</a>
+        </div>
+      </section>
+
+      <section id="error" class="panel result-panel" hidden>
+        <h2>Result not found</h2>
+        <p id="error-line" class="subtitle"></p>
+        <a class="btn" href="/submit">Upload a result</a>
+      </section>
+    </div>
+  </body>
+</html>

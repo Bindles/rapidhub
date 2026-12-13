@@ -165,7 +165,7 @@ The selection also matched three tall pines outside the court prop set:
 | Read-back after a level reload, shadow/indirect | 273 selected, 87 short, **1 short prop still casts** (`RH_Court_02_Trash_Pile`), **186 tall props have indirect on**, **87 short props have indirect off**; no other mismatch |
 | Review renders | Court 01 spawn A and the hub north pad at 960x540 after the cut: spawn line, cover and materials render; the tall cover faces are sun-dark with or without the indirect cut |
 | `bun run court-check-all` | **9 of 9** theme courts 02-10 pass, then **53 of 53** detail props in courts 01-10 |
-| `bun run check` | **35 tests**, 219 expectations pass |
+| `bun run check` | **43 tests**, 308 expectations pass |
 | `bun tools/court-check.js 08 'RH_Court_08_Foundry'` | **25 of 25** pass, 0 overlaps |
 | `bun tools/court-check.js 01 'RH_Court_01_Landmark'` | **2 of 2** pass |
 | Actor counts after the detail layer | 70 / 77 / 44 / 42 / 48 / 50 / 46 / 51 / 51 / 51 |

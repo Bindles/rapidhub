@@ -152,7 +152,7 @@ bun run check
 ```
 
 `bun run check` runs the Verse static checks, the Polish HUD check, the uptime
-model, the level-design checks and the 35 companion server tests (219
+model, the level-design checks and the 43 companion server tests (308
 expectations). The local Markdown link check covers the `.md` links in this
 record; the site page is served and checked separately.
 

@@ -4,9 +4,11 @@ import {
   type Board,
   type CareerRow,
   type Leaderboard,
+  type LeaderboardQuery,
   type LeaderboardRow,
   type MatchResponse,
   type PlayerResponse,
+  type RecentMatch,
   type SeasonInput,
   type SeasonRow,
   type SeasonView,
@@ -16,6 +18,23 @@ import {
 } from "./types";
 import { ApiError } from "./validation";
 import { nowIso } from "./db";
+
+interface RecentMatchRow {
+  match_id: string;
+  season_id: number;
+  season_name: string;
+  player_a_key: string;
+  player_b_key: string;
+  player_a_score: number;
+  player_b_score: number;
+  winner_key: string | null;
+  result: "a" | "b" | "draw";
+  course: string;
+  duration_seconds: number;
+  ended_at: string;
+  a_handle: string | null;
+  b_handle: string | null;
+}
 
 interface LeaderboardDbRow {
   player_key: string;
@@ -27,6 +46,10 @@ interface LeaderboardDbRow {
   matches: number;
   eliminations: number;
   deaths: number;
+  mvp: number;
+  time_played_seconds: number;
+  play_streak: number;
+  current_streak: number;
   best_streak: number;
   fastest_win_seconds: number | null;
   updated_at: string;
@@ -38,7 +61,12 @@ const BOARD_ORDER: Record<Board, string> = {
   losses: "s.losses DESC, s.matches DESC, s.player_key ASC",
   draws: "s.draws DESC, s.matches DESC, s.player_key ASC",
   eliminations: "s.eliminations DESC, s.points DESC, s.player_key ASC",
+  kd: `CASE WHEN s.deaths = 0 THEN s.eliminations
+         ELSE CAST(s.eliminations AS REAL) / s.deaths END DESC,
+       s.points DESC, s.player_key ASC`,
   best_streak: "s.best_streak DESC, s.wins DESC, s.player_key ASC",
+  mvp: "s.mvp DESC, s.wins DESC, s.player_key ASC",
+  time_played: "s.time_played_seconds DESC, s.matches DESC, s.player_key ASC",
   fastest_win: "s.fastest_win_seconds ASC, s.points DESC, s.player_key ASC",
   matches: "s.matches DESC, s.points DESC, s.player_key ASC",
 };
@@ -51,6 +79,10 @@ function kd(eliminations: number, deaths: number): number {
   return deaths === 0 ? eliminations : round2(eliminations / deaths);
 }
 
+function winRate(wins: number, matches: number): number {
+  return matches === 0 ? 0 : round2((wins / matches) * 100);
+}
+
 function statsView(row: StatsRow | CareerRow): StatsView {
   return {
     points: row.points,
@@ -61,8 +93,37 @@ function statsView(row: StatsRow | CareerRow): StatsView {
     eliminations: row.eliminations,
     deaths: row.deaths,
     kd: kd(row.eliminations, row.deaths),
+    winRate: winRate(row.wins, row.matches),
     bestStreak: row.best_streak,
+    currentStreak: row.current_streak,
+    mvp: row.mvp,
+    // A 1v1 match has no team, so there is no assist to credit. The field is
+    // kept on the card because Bullseye's shared card shows it.
+    winAssists: 0,
+    playStreak: row.play_streak,
+    timePlayedSeconds: row.time_played_seconds,
     fastestWinSeconds: row.fastest_win_seconds,
+  };
+}
+
+function emptyStats(): StatsView {
+  return {
+    points: 0,
+    wins: 0,
+    losses: 0,
+    draws: 0,
+    matches: 0,
+    eliminations: 0,
+    deaths: 0,
+    kd: 0,
+    winRate: 0,
+    bestStreak: 0,
+    currentStreak: 0,
+    mvp: 0,
+    winAssists: 0,
+    playStreak: 0,
+    timePlayedSeconds: 0,
+    fastestWinSeconds: null,
   };
 }
 
@@ -187,6 +248,47 @@ function ensureCareerStats(db: Database, key: string, now: string): void {
   ).run(key, now);
 }
 
+function dayOf(iso: string): string {
+  return iso.slice(0, 10);
+}
+
+function previousDay(day: string): string {
+  const date = new Date(`${day}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * A playstreak counts consecutive UTC days with at least one match. Several
+ * matches on one day keep the same streak.
+ */
+function nextPlayStreak(
+  row: { play_streak: number; last_played_date: string | null },
+  endedAt: string,
+): { playStreak: number; lastPlayedDate: string } {
+  const day = dayOf(endedAt);
+  // A backfilled match must not move the last-played date backwards and cut a
+  // live playstreak. ISO date strings compare safely.
+  if (row.last_played_date && day < row.last_played_date) {
+    return { playStreak: row.play_streak, lastPlayedDate: row.last_played_date };
+  }
+  if (row.last_played_date === day) {
+    return { playStreak: row.play_streak, lastPlayedDate: day };
+  }
+  if (row.last_played_date === previousDay(day)) {
+    return { playStreak: row.play_streak + 1, lastPlayedDate: day };
+  }
+  return { playStreak: 1, lastPlayedDate: day };
+}
+
+/**
+ * MVP is a dominant win: the winner allowed 0 or 1 points. In 1v1 there is no
+ * separate vote, so this is the only repeatable definition.
+ */
+function isMvp(isWin: boolean, opponentScore: number): boolean {
+  return isWin && opponentScore <= 1;
+}
+
 function addResultToSeason(
   db: Database,
   seasonId: number,
@@ -213,11 +315,13 @@ function addResultToSeason(
       ? input.durationSeconds
       : Math.min(row.fastest_win_seconds, input.durationSeconds)
     : row.fastest_win_seconds;
+  const streak = nextPlayStreak(row, input.endedAt);
 
   db.query(
     `UPDATE season_stats SET
        points = ?, wins = ?, losses = ?, draws = ?, matches = ?,
        eliminations = ?, deaths = ?, current_streak = ?, best_streak = ?,
+       mvp = ?, time_played_seconds = ?, play_streak = ?, last_played_date = ?,
        fastest_win_seconds = ?, updated_at = ?
      WHERE season_id = ? AND player_key = ?`,
   ).run(
@@ -230,6 +334,10 @@ function addResultToSeason(
     row.deaths + opponentScore,
     nextStreak,
     nextBest,
+    row.mvp + (isMvp(isWin, opponentScore) ? 1 : 0),
+    row.time_played_seconds + input.durationSeconds,
+    streak.playStreak,
+    streak.lastPlayedDate,
     nextFastest,
     now,
     seasonId,
@@ -262,11 +370,13 @@ function addResultToCareer(
       ? input.durationSeconds
       : Math.min(row.fastest_win_seconds, input.durationSeconds)
     : row.fastest_win_seconds;
+  const streak = nextPlayStreak(row, input.endedAt);
 
   db.query(
     `UPDATE career_stats SET
        points = ?, wins = ?, losses = ?, draws = ?, matches = ?,
        eliminations = ?, deaths = ?, current_streak = ?, best_streak = ?,
+       mvp = ?, time_played_seconds = ?, play_streak = ?, last_played_date = ?,
        fastest_win_seconds = ?, updated_at = ?
      WHERE player_key = ?`,
   ).run(
@@ -279,6 +389,10 @@ function addResultToCareer(
     row.deaths + opponentScore,
     nextStreak,
     nextBest,
+    row.mvp + (isMvp(isWin, opponentScore) ? 1 : 0),
+    row.time_played_seconds + input.durationSeconds,
+    streak.playStreak,
+    streak.lastPlayedDate,
     nextFastest,
     now,
     key,
@@ -358,30 +472,37 @@ export function recordMatch(db: Database, input: ValidatedMatch): MatchResponse 
       durationSeconds: input.durationSeconds,
       endedAt: input.endedAt,
     },
-    leaderboard: getLeaderboard(db, input.season, "points", 100),
+    leaderboard: getLeaderboard(db, {
+      season: input.season,
+      board: "points",
+      scope: "season",
+      limit: 100,
+    }),
   };
 }
 
-export function getLeaderboard(
-  db: Database,
-  seasonId: number,
-  board: Board,
-  limit: number,
-): Leaderboard {
-  const season = getSeason(db, seasonId);
-  const where = board === "fastest_win" ? "AND s.fastest_win_seconds IS NOT NULL" : "";
+export function getLeaderboard(db: Database, query: LeaderboardQuery): Leaderboard {
+  const isCareer = query.scope === "career";
+  const seasonId = isCareer ? null : (query.season ?? activeSeasonId(db));
+  const season = seasonId === null ? null : getSeason(db, seasonId);
+  const conditions: string[] = [];
+  if (!isCareer) conditions.push("s.season_id = ?");
+  if (query.board === "fastest_win") conditions.push("s.fastest_win_seconds IS NOT NULL");
+  const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+  const table = isCareer ? "career_stats" : "season_stats";
   const rows = db
     .query(
       `SELECT s.player_key, p.handle, s.points, s.wins, s.losses, s.draws,
-              s.matches, s.eliminations, s.deaths, s.best_streak,
+              s.matches, s.eliminations, s.deaths, s.mvp, s.time_played_seconds,
+              s.play_streak, s.current_streak, s.best_streak,
               s.fastest_win_seconds, s.updated_at
-       FROM season_stats s
+       FROM ${table} s
        JOIN players p ON p.player_key = s.player_key
-       WHERE s.season_id = ? ${where}
-       ORDER BY ${BOARD_ORDER[board]}
+       ${where}
+       ORDER BY ${BOARD_ORDER[query.board]}
        LIMIT ?`,
     )
-    .all(seasonId, limit) as LeaderboardDbRow[];
+    .all(...(isCareer ? [query.limit] : [seasonId, query.limit])) as LeaderboardDbRow[];
 
   const mapped: LeaderboardRow[] = rows.map((row, index) => ({
     rank: index + 1,
@@ -395,7 +516,13 @@ export function getLeaderboard(
     eliminations: row.eliminations,
     deaths: row.deaths,
     kd: kd(row.eliminations, row.deaths),
+    winRate: winRate(row.wins, row.matches),
     bestStreak: row.best_streak,
+    currentStreak: row.current_streak,
+    mvp: row.mvp,
+    winAssists: 0,
+    playStreak: row.play_streak,
+    timePlayedSeconds: row.time_played_seconds,
     fastestWinSeconds: row.fastest_win_seconds,
   }));
 
@@ -405,9 +532,10 @@ export function getLeaderboard(
   );
 
   return {
-    season: { id: season.id, name: season.name },
-    board,
-    limit,
+    scope: query.scope,
+    season: season ? { id: season.id, name: season.name } : null,
+    board: query.board,
+    limit: query.limit,
     updatedAt: updatedAt || nowIso(),
     rows: mapped,
   };
@@ -470,6 +598,14 @@ export function removePlayer(db: Database, key: string): PlayerRemoval {
       );
     }
 
+    // The submitted screenshot is evidence, but the handle is personal data.
+    db.query("UPDATE submissions SET player_handle = 'Removed player' WHERE player_key = ?").run(
+      key,
+    );
+    db.query("UPDATE submissions SET opponent_handle = 'Removed player' WHERE opponent_key = ?").run(
+      key,
+    );
+
     const seasonStats = db
       .query("DELETE FROM season_stats WHERE player_key = ?")
       .run(key);
@@ -487,6 +623,31 @@ export function removePlayer(db: Database, key: string): PlayerRemoval {
   });
 
   return remove();
+}
+
+function seasonPlacement(db: Database, seasonId: number, row: StatsRow): number {
+  const result = db
+    .query(
+      `SELECT COUNT(*) + 1 AS placement
+       FROM season_stats
+       WHERE season_id = ?
+         AND (
+           points > ?
+           OR (points = ? AND (
+             wins > ?
+             OR (wins = ? AND player_key < ?)
+           ))
+         )`,
+    )
+    .get(
+      seasonId,
+      row.points,
+      row.points,
+      row.wins,
+      row.wins,
+      row.player_key,
+    ) as { placement: number };
+  return result.placement;
 }
 
 export function getPlayer(db: Database, key: string): PlayerResponse {
@@ -514,6 +675,56 @@ export function getPlayer(db: Database, key: string): PlayerResponse {
     )
     .all(key) as Array<StatsRow & { season_name: string }>;
 
+  const activeId = activeSeasonId(db);
+  const active = getSeason(db, activeId);
+  const activeRow = seasons.find((row) => row.season_id === activeId);
+  const seasonsWithPlacement = seasons.map((row) => ({
+    ...statsView(row),
+    season: row.season_id,
+    seasonName: row.season_name,
+    placement: seasonPlacement(db, row.season_id, row),
+  }));
+
+  const recentRow = db
+    .query(
+      `SELECT m.match_id, m.season_id, s.name AS season_name,
+              m.player_a_key, m.player_b_key, m.player_a_score, m.player_b_score,
+              m.winner_key, m.result, m.course, m.duration_seconds, m.ended_at,
+              pa.handle AS a_handle, pb.handle AS b_handle
+       FROM matches m
+       JOIN seasons s ON s.id = m.season_id
+       LEFT JOIN players pa ON pa.player_key = m.player_a_key
+       LEFT JOIN players pb ON pb.player_key = m.player_b_key
+       WHERE m.player_a_key = ? OR m.player_b_key = ?
+       ORDER BY m.ended_at DESC, m.created_at DESC
+       LIMIT 1`,
+    )
+    .get(key, key) as RecentMatchRow | undefined;
+
+  let recentMatch: RecentMatch | null = null;
+  if (recentRow) {
+    const isA = recentRow.player_a_key === key;
+    recentMatch = {
+      matchId: recentRow.match_id,
+      season: { id: recentRow.season_id, name: recentRow.season_name },
+      course: recentRow.course,
+      durationSeconds: recentRow.duration_seconds,
+      endedAt: recentRow.ended_at,
+      scoreFor: isA ? recentRow.player_a_score : recentRow.player_b_score,
+      scoreAgainst: isA ? recentRow.player_b_score : recentRow.player_a_score,
+      result:
+        recentRow.winner_key === key
+          ? "win"
+          : recentRow.result === "draw"
+            ? "draw"
+            : "loss",
+      opponent: {
+        key: isA ? recentRow.player_b_key : recentRow.player_a_key,
+        handle: isA ? recentRow.b_handle : recentRow.a_handle,
+      },
+    };
+  }
+
   return {
     player: {
       playerKey: player.player_key,
@@ -521,24 +732,12 @@ export function getPlayer(db: Database, key: string): PlayerResponse {
       createdAt: player.created_at,
       updatedAt: player.updated_at,
     },
-    career: career
-      ? statsView(career)
-      : {
-          points: 0,
-          wins: 0,
-          losses: 0,
-          draws: 0,
-          matches: 0,
-          eliminations: 0,
-          deaths: 0,
-          kd: 0,
-          bestStreak: 0,
-          fastestWinSeconds: null,
-        },
-    seasons: seasons.map((row) => ({
-      ...statsView(row),
-      season: row.season_id,
-      seasonName: row.season_name,
-    })),
+    season: { id: active.id, name: active.name },
+    placement: activeRow
+      ? (seasonsWithPlacement.find((row) => row.season === activeId)?.placement ?? null)
+      : null,
+    career: career ? statsView(career) : emptyStats(),
+    seasons: seasonsWithPlacement,
+    recentMatch,
   };
 }

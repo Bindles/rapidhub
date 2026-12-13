@@ -125,7 +125,7 @@ gate, not a build card.
 
 ## 7. Evidence and limits
 
-- `bun run check`: **35 tests pass, 219 expectations**; every local Markdown
+- `bun run check`: **43 tests pass, 308 expectations**; every local Markdown
   link resolves.
 - `court-check-all`: **9/9 courts 02–10 pass**; court 04 reports five 5 uu
   ground-plane overlaps from the pond plane.

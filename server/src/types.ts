@@ -1,15 +1,33 @@
 export const BOARDS = [
   "points",
   "wins",
+  "eliminations",
+  "kd",
+  "best_streak",
+  "mvp",
+  "time_played",
+  "fastest_win",
   "losses",
   "draws",
-  "eliminations",
-  "best_streak",
-  "fastest_win",
   "matches",
 ] as const;
 
 export type Board = (typeof BOARDS)[number];
+
+/** The eight boards shown on the public site. */
+export const MAIN_BOARDS = [
+  "points",
+  "wins",
+  "eliminations",
+  "kd",
+  "best_streak",
+  "mvp",
+  "time_played",
+  "fastest_win",
+] as const satisfies readonly Board[];
+
+export const SCOPES = ["season", "career"] as const;
+export type Scope = (typeof SCOPES)[number];
 
 export type MatchResult = "a" | "b" | "draw";
 
@@ -69,6 +87,10 @@ export interface StatsRow {
   matches: number;
   eliminations: number;
   deaths: number;
+  mvp: number;
+  time_played_seconds: number;
+  play_streak: number;
+  last_played_date: string | null;
   best_streak: number;
   current_streak: number;
   fastest_win_seconds: number | null;
@@ -84,6 +106,10 @@ export interface CareerRow {
   matches: number;
   eliminations: number;
   deaths: number;
+  mvp: number;
+  time_played_seconds: number;
+  play_streak: number;
+  last_played_date: string | null;
   best_streak: number;
   current_streak: number;
   fastest_win_seconds: number | null;
@@ -102,12 +128,19 @@ export interface LeaderboardRow {
   eliminations: number;
   deaths: number;
   kd: number;
+  winRate: number;
   bestStreak: number;
+  currentStreak: number;
+  mvp: number;
+  winAssists: number;
+  playStreak: number;
+  timePlayedSeconds: number;
   fastestWinSeconds: number | null;
 }
 
 export interface Leaderboard {
-  season: { id: number; name: string };
+  scope: Scope;
+  season: { id: number; name: string } | null;
   board: Board;
   limit: number;
   updatedAt: string;
@@ -129,6 +162,18 @@ export interface MatchResponse {
   leaderboard: Leaderboard;
 }
 
+export interface RecentMatch {
+  matchId: string;
+  season: { id: number; name: string };
+  course: string;
+  durationSeconds: number;
+  endedAt: string;
+  scoreFor: number;
+  scoreAgainst: number;
+  result: "win" | "loss" | "draw";
+  opponent: { key: string; handle: string | null };
+}
+
 export interface PlayerResponse {
   player: {
     playerKey: string;
@@ -136,8 +181,11 @@ export interface PlayerResponse {
     createdAt: string;
     updatedAt: string;
   };
+  season: { id: number; name: string } | null;
+  placement: number | null;
   career: StatsView;
-  seasons: Array<StatsView & { season: number; seasonName: string }>;
+  seasons: Array<StatsView & { season: number; seasonName: string; placement: number }>;
+  recentMatch: RecentMatch | null;
 }
 
 export interface StatsView {
@@ -149,7 +197,13 @@ export interface StatsView {
   eliminations: number;
   deaths: number;
   kd: number;
+  winRate: number;
   bestStreak: number;
+  currentStreak: number;
+  mvp: number;
+  winAssists: number;
+  playStreak: number;
+  timePlayedSeconds: number;
   fastestWinSeconds: number | null;
 }
 
@@ -161,4 +215,71 @@ export interface SeasonView {
   endsAt: string | null;
   createdAt: string;
   matchCount: number;
+}
+
+export type SubmissionStatus = "pending" | "verified" | "rejected";
+
+export interface SubmissionInput {
+  season: number;
+  playerHandle: string;
+  opponentHandle: string;
+  playerScore: number;
+  opponentScore: number;
+  durationSeconds: number;
+  course: string;
+  note?: string;
+  screenshot: {
+    mime: "image/png" | "image/jpeg" | "image/webp";
+    data: Uint8Array;
+  };
+}
+
+export interface SubmissionRow {
+  id: string;
+  season_id: number;
+  season_name: string;
+  player_key: string;
+  player_handle: string;
+  opponent_key: string;
+  opponent_handle: string;
+  player_score: number;
+  opponent_score: number;
+  duration_seconds: number;
+  course: string;
+  note: string | null;
+  status: SubmissionStatus;
+  match_id: string | null;
+  submitted_at: string;
+  reviewed_at: string | null;
+  reviewer_note: string | null;
+}
+
+export interface SubmissionView {
+  id: string;
+  status: SubmissionStatus;
+  season: { id: number; name: string };
+  player: { key: string; handle: string };
+  opponent: { key: string; handle: string };
+  playerScore: number;
+  opponentScore: number;
+  durationSeconds: number;
+  course: string;
+  note: string | null;
+  submittedAt: string;
+  reviewedAt: string | null;
+  reviewerNote: string | null;
+  matchId: string | null;
+  hasScreenshot: boolean;
+}
+
+export interface SubmissionList {
+  submissions: SubmissionView[];
+  counts: Record<SubmissionStatus, number>;
+}
+
+export interface LeaderboardQuery {
+  board: Board;
+  scope: Scope;
+  season?: number;
+  limit: number;
 }

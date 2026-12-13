@@ -1,8 +1,9 @@
 # Feature parity with Rapid Zero Build 1v1
 
 Live build snapshot: **9 December 2026**. This page now describes the compiled build, not the old V1 plan.
-Research sources and unconfirmed facts: [`parity-research.md`](parity-research.md). Shipping contract:
-[`shipping-spec.md`](shipping-spec.md). Work remaining: [`tasklist.md`](tasklist.md).
+Research sources and unconfirmed facts: [`parity-research.md`](parity-research.md). Ranked-system record:
+[`ranking.md`](ranking.md). Shipping contract: [`shipping-spec.md`](shipping-spec.md). Work
+remaining: [`tasklist.md`](tasklist.md).
 
 ## The original, confirmed
 
@@ -40,9 +41,10 @@ The original's exact win condition, time limit, course selection, respawn delay 
 | Course count | **100** | **10** | 10 courses; all 10 have a theme pass and a sign |
 | Distinct course art | 100 themed courses | 10 named layouts | **Partial**; 10 theme passes placed and bounds-checked (court 04's pond plane is a ground exception), not viewed |
 | Weekly LTMs and item wall | Yes | Fixed loadout | **Not built**; later content layer |
-| Global named top 10 | Yes, submitted | Personal record + live lobby rank | **Blocked in Verse**; backend can rank submitted results |
-| Season/lifetime site | Discord bot and cards | Bun + SQLite service with 8 boards and an API | **Built and tested; not hosted** |
-| Discord `/stats`, `/leaderboard`, role grant | Yes | Not yet | **External**; needs a bot against the backend |
+| Global named top 10 | Yes, submitted | Personal record + live lobby rank; backend top 50 | **Blocked in Verse**; the companion site is the global board |
+| Season/lifetime site | Discord bot and cards | Bun + SQLite service with 8 boards, verified cards and a web upload | **Built and tested; not hosted** |
+| Card upload | Submitted card, verified | Web screenshot at `/submit`, pending, staff review, verified SVG card | **Built**; no Discord screenshot needed |
+| Discord `/stats`, `/leaderboard`, role grant | Yes | Optional webhook post only | **External**; needs a bot for commands and roles |
 | Skill matching / MMR | None | None | Parity; no queue inflation |
 | Teams, spectator, cosmetics | Separate 2v2; no public spectator | Not built | Out of scope for this 1v1 product |
 
@@ -54,15 +56,17 @@ The original's exact win condition, time limit, course selection, respawn delay 
 - **Challenge Board.** A directed fight without a modal that captures input.
 - **Personal season and lifetime records** that survive sessions.
 - **Eight rotating session boards.** No display names; labels are `P1`, `P2` and so on.
-- **Companion backend** with season and career stats, eight boards, match history and an API. The
-  island cannot push to it automatically; a moderator or bot submits results.
+- **Companion backend** with season and career stats, eight boards, verified web cards and a
+  modern screenshot upload with staff review. The island cannot push to it automatically; a player
+  or moderator submits a result.
 
 ## What is still missing for a full 1:1 clone
 
 1. **Course volume and quality.** 100 courses is the original's moat. Ten courses is a launch floor; all 10 have theme passes, but the art is not visually reviewed.
 2. **Weekly LTMs, item wall and seasonal loot.** The live loadout is fixed.
-3. **Global named boards, card submission, Discord roles and `/stats`.** The backend has the data
-   model; the public site is built but not hosted, and the Discord bot is not built.
+3. **Global named boards, Discord roles and `/stats`.** The backend has the data model, the web
+   upload and the player cards; the public site is built but not hosted, and the Discord bot is not
+   built. The exact Bullseye board names and score formula remain unconfirmed.
 4. **Match-rule check against the original.** The win condition, time limit, course flow, respawn and
    rematch are unconfirmed.
 5. **Two-human, 32-player and season-persistence tests.** These are release blockers, not code gaps.

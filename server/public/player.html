@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="A verified Endless 1v1 ZB ranked player card with season and lifetime stats."
+    />
+    <title>Player card — Endless 1v1 ZB</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/player.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Endless 1v1 ZB · Ranked</p>
+          <h1>Player card</h1>
+          <p class="subtitle">
+            One card for the season and the lifetime record. Only verified
+            results count.
+          </p>
+        </div>
+        <div class="controls">
+          <a class="back" href="/">Leaderboard</a>
+          <a class="back" href="/submit">Submit a result</a>
+        </div>
+      </header>
+
+      <section class="panel lookup-panel">
+        <form id="lookup" class="lookup-form">
+          <label class="field">
+            <span>Card key or card link</span>
+            <input
+              id="lookup-key"
+              maxlength="256"
+              spellcheck="false"
+              placeholder="web:… or a /player?key=… link"
+              required
+            />
+          </label>
+          <button type="submit" class="btn">Open card</button>
+        </form>
+        <p class="hint">
+          A card key comes from a verified result. The leaderboard player names
+          open the same card.
+        </p>
+      </section>
+
+      <section id="loading" class="panel result-panel">
+        <p class="status" role="status" aria-live="polite">Loading…</p>
+      </section>
+
+      <section id="start" class="panel result-panel" hidden>
+        <p class="eyebrow">No card selected</p>
+        <h2>Open a verified card</h2>
+        <p class="subtitle">
+          Paste a card key or a shared card link above. If you have no card yet,
+          upload a result with a screenshot and wait for staff approval.
+        </p>
+        <div class="form-actions">
+          <a class="btn" href="/submit">Submit your first result</a>
+          <a class="btn ghost" href="/">Browse the boards</a>
+        </div>
+      </section>
+
+      <section id="card-view" class="panel card-page" hidden aria-labelledby="handle">
+        <div class="card-hero">
+          <div>
+            <p class="eyebrow" id="card-season">Season card</p>
+            <h2 id="handle">Player</h2>
+            <p id="card-meta" class="subtitle"></p>
+            <p id="recent" class="hint"></p>
+          </div>
+          <span id="verified-badge" class="badge">Verified card</span>
+        </div>
+
+        <img id="card-image" class="card-image" alt="Ranked player card" />
+
+        <div class="result-card-actions">
+          <a id="download-card" class="btn" download="endless-card.svg">Download card</a>
+          <button id="copy-link" class="btn ghost" type="button">Copy card link</button>
+          <a class="btn ghost" href="/submit">Submit a result</a>
+        </div>
+
+        <h3 class="section-title">Card stats</h3>
+        <div id="stats" class="stat-grid"></div>
+
+        <h3 class="section-title">Season history</h3>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th scope="col">Season</th>
+                <th scope="col" class="num">Score</th>
+                <th scope="col" class="num">W</th>
+                <th scope="col" class="num">L</th>
+                <th scope="col" class="num">K/D</th>
+                <th scope="col" class="num">Best</th>
+                <th scope="col" class="num">Rank</th>
+              </tr>
+            </thead>
+            <tbody id="seasons"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="error" class="panel result-panel" hidden>
+        <h2>Card not found</h2>
+        <p id="error-line" class="subtitle"></p>
+        <a class="btn" href="/submit">Upload a result</a>
+      </section>
+    </div>
+  </body>
+</html>

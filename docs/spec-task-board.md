@@ -25,7 +25,7 @@ Status words: **DONE**, **PARTIAL**, **BLOCKED**, **OPEN**, **IN PROGRESS**.
 | SP-12 | Uptime | A-15, E-13 | **BLOCKED** | Model predicts 93.5% at 32/10; no measured 5/16/32 samples. | Human sessions at 5, 16 and 32; read `UPTIME` lines. |
 | SP-13 | Career | A-13, E-08 | **BLOCKED** | Career profile coded; no win, elim, fastest-win or rejoin observation. | Second client; win, rejoin, compare career fields. |
 | SP-14 | Boards | A-14, C-04 | **BLOCKED** | BOARD line renders; 8-board rotation and P1/P2 ranking not viewed. | Multi-player session; check all eight boards. |
-| SP-15 | Backend | D-01–D-10, E-15 | **DONE (tests)** | 35 tests pass, 219 expectations; smoke API and page 200. | Not hosted. No public URL or HTTPS; no Discord bot. |
+| SP-15 | Backend | D-01–D-10, E-15 | **DONE (tests)** | 43 tests pass, 308 expectations; 8 season/lifetime boards, verified cards, web upload and review queue; smoke API and page 200. | Not hosted. No public URL or HTTPS; no Discord bot. |
 
 ## 2. Unblocked polish tasks
 

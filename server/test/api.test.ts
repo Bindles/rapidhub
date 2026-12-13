@@ -7,6 +7,8 @@ import { createRateLimiter } from "../src/rate-limit";
 import { resultLabel } from "../public/result-label.js";
 
 const API_KEY = "test-api-key-1234";
+const PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
 
 let db: Database;
 let server: ReturnType<typeof Bun.serve>;
@@ -37,6 +39,21 @@ function match(overrides: Record<string, unknown> = {}) {
     durationSeconds: 120,
     course: "Rapid Classic",
     endedAt: "2026-12-09T12:00:00.000Z",
+    ...overrides,
+  };
+}
+
+function submission(overrides: Record<string, unknown> = {}) {
+  return {
+    season: 1,
+    playerHandle: "Web Alpha",
+    opponentHandle: "Web Beta",
+    playerScore: 5,
+    opponentScore: 2,
+    durationSeconds: 90,
+    course: "Rapid Classic",
+    note: "web result",
+    screenshot: `data:image/png;base64,${PNG}`,
     ...overrides,
   };
 }
@@ -693,7 +710,7 @@ describe("seasons and players", () => {
     const response = await get("/");
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("text/html");
-    expect(await response.text()).toContain("Season leaderboard");
+    expect(await response.text()).toContain("Ranked leaderboard");
   });
 
   test("serves the Polish switch and translations", async () => {
@@ -744,5 +761,224 @@ describe("seasons and players", () => {
 
     const alias = await get("/admin/");
     expect(alias.status).toBe(200);
+  });
+});
+
+describe("ranked cards", () => {
+  test("tracks every card stat and the placement", async () => {
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({ playerB: { key: "b", handle: "Beta", score: 1 } }),
+        )
+      ).status,
+    ).toBe(201);
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({
+            matchId: "m2",
+            playerA: { key: "a", handle: "Alpha", score: 2 },
+            playerB: { key: "b", handle: "Beta", score: 5 },
+            durationSeconds: 180,
+            endedAt: "2026-12-10T12:00:00.000Z",
+          }),
+        )
+      ).status,
+    ).toBe(201);
+
+    const profile = await bodyOf(await get("/api/players/a"));
+    expect(profile.player.handle).toBe("Alpha");
+    expect(profile.season).toEqual({ id: 1, name: "Season 1" });
+    expect(profile.placement).toBe(1);
+    expect(profile.career.matches).toBe(2);
+    expect(profile.career.wins).toBe(1);
+    expect(profile.career.losses).toBe(1);
+    expect(profile.career.winRate).toBe(50);
+    expect(profile.career.mvp).toBe(1);
+    expect(profile.career.winAssists).toBe(0);
+    expect(profile.career.playStreak).toBe(2);
+    expect(profile.career.timePlayedSeconds).toBe(300);
+    expect(profile.seasons[0].placement).toBe(1);
+    expect(profile.recentMatch.result).toBe("loss");
+    expect(profile.recentMatch.scoreFor).toBe(2);
+    expect(profile.recentMatch.scoreAgainst).toBe(5);
+    expect(profile.recentMatch.opponent.handle).toBe("Beta");
+
+    const card = await get("/api/players/a/card.svg");
+    expect(card.status).toBe(200);
+    expect(card.headers.get("content-type")).toContain("image/svg+xml");
+    const svg = await card.text();
+    expect(svg).toContain("Alpha");
+    expect(svg).toContain("#1");
+    expect(svg).toContain("MVP");
+    expect(svg).toContain("Recent:");
+  });
+
+  test("serves the verified web pages", async () => {
+    for (const path of ["/submit", "/result", "/player"]) {
+      const response = await get(path);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toContain("text/html");
+    }
+  });
+
+  test("supports lifetime boards and the new boards", async () => {
+    expect((await post("/api/matches", match())).status).toBe(201);
+    expect(
+      (
+        await post(
+          "/api/matches",
+          match({
+            matchId: "m2",
+            season: 1,
+            playerA: { key: "a", handle: "Alpha", score: 5 },
+            playerB: { key: "b", handle: "Beta", score: 1 },
+            durationSeconds: 60,
+          }),
+        )
+      ).status,
+    ).toBe(201);
+
+    const lifetime = await bodyOf(
+      await get("/api/leaderboard?scope=career&board=points"),
+    );
+    expect(lifetime.scope).toBe("career");
+    expect(lifetime.season).toBeNull();
+    expect(lifetime.rows[0].playerKey).toBe("a");
+    expect(lifetime.rows[0].points).toBe(6);
+
+    const kd = await bodyOf(await get("/api/leaderboard?scope=career&board=kd"));
+    expect(kd.rows[0].playerKey).toBe("a");
+
+    const mvp = await bodyOf(await get("/api/leaderboard?board=mvp"));
+    expect(mvp.rows[0].playerKey).toBe("a");
+    expect(mvp.rows[0].mvp).toBe(1);
+
+    const time = await bodyOf(await get("/api/leaderboard?board=time_played"));
+    expect(time.rows[0].playerKey).toBe("a");
+    expect(time.rows[0].timePlayedSeconds).toBe(180);
+  });
+});
+
+describe("web result submissions", () => {
+  test("creates a pending card, then staff verification records the match", async () => {
+    const created = await post("/api/submissions", submission(), null);
+    expect(created.status).toBe(201);
+    const pending = (await bodyOf(created)).submission;
+    expect(pending.status).toBe("pending");
+    expect(pending.hasScreenshot).toBe(true);
+    expect(pending.player.handle).toBe("Web Alpha");
+    expect(pending.player.key.startsWith("web:")).toBe(true);
+
+    const count = db.query("SELECT COUNT(*) AS count FROM matches").get() as any;
+    expect(count.count).toBe(0);
+
+    const denied = await post(`/api/submissions/${pending.id}/verify`, {}, null);
+    expect(denied.status).toBe(401);
+
+    const verified = await post(`/api/submissions/${pending.id}/verify`, {}, API_KEY);
+    expect(verified.status).toBe(200);
+    const result = await bodyOf(verified);
+    expect(result.submission.status).toBe("verified");
+    expect(result.match.match.matchId).toBe(`web-${pending.id}`);
+    expect(result.player.career.wins).toBe(1);
+    expect(result.opponent.career.losses).toBe(1);
+
+    const again = await post(`/api/submissions/${pending.id}/verify`, {}, API_KEY);
+    expect(again.status).toBe(409);
+    expect((await bodyOf(again)).error.code).toBe("already_reviewed");
+
+    const publicResult = await bodyOf(await get(`/api/submissions/${pending.id}`));
+    expect(publicResult.submission.status).toBe("verified");
+    expect(publicResult.player.player.handle).toBe("Web Alpha");
+
+    const screenshot = await get(`/api/submissions/${pending.id}/screenshot`);
+    expect(screenshot.status).toBe(401);
+    const image = await fetch(`${base}/api/submissions/${pending.id}/screenshot`, {
+      headers: { "x-api-key": API_KEY },
+    });
+    expect(image.status).toBe(200);
+    expect(image.headers.get("content-type")).toBe("image/png");
+    expect(new Uint8Array(await image.arrayBuffer()).byteLength).toBeGreaterThan(50);
+  });
+
+  test("rejects an unreadable screenshot and a bad result", async () => {
+    const badImage = await post(
+      "/api/submissions",
+      submission({ screenshot: "data:image/png;base64,bm90IGEgcG5n" }),
+      null,
+    );
+    expect(badImage.status).toBe(400);
+    expect((await bodyOf(badImage)).error.code).toBe("invalid_screenshot");
+
+    const badScore = await post(
+      "/api/submissions",
+      submission({ playerScore: 3, opponentScore: 2, durationSeconds: 60 }),
+      null,
+    );
+    expect(badScore.status).toBe(400);
+    expect((await bodyOf(badScore)).error.code).toBe("invalid_score");
+  });
+
+  test("rejects a card without recording any stats", async () => {
+    const created = await post("/api/submissions", submission(), null);
+    const pending = (await bodyOf(created)).submission;
+
+    const rejected = await post(
+      `/api/submissions/${pending.id}/reject`,
+      { reviewerNote: "Screenshot does not match the score." },
+      API_KEY,
+    );
+    expect(rejected.status).toBe(200);
+    const view = (await bodyOf(rejected)).submission;
+    expect(view.status).toBe("rejected");
+    expect(view.reviewerNote).toContain("does not match");
+
+    const count = db.query("SELECT COUNT(*) AS count FROM matches").get() as any;
+    expect(count.count).toBe(0);
+
+    const again = await post(`/api/submissions/${pending.id}/reject`, {}, API_KEY);
+    expect(again.status).toBe(409);
+  });
+
+  test("protects the review queue", async () => {
+    const created = await post("/api/submissions", submission(), null);
+    const pending = (await bodyOf(created)).submission;
+
+    expect((await get("/api/submissions")).status).toBe(401);
+    const queue = await fetch(`${base}/api/submissions?status=pending`, {
+      headers: { "x-api-key": API_KEY },
+    });
+    expect(queue.status).toBe(200);
+    const body = await bodyOf(queue);
+    expect(body.submissions).toHaveLength(1);
+    expect(body.counts.pending).toBe(1);
+    expect(body.submissions[0].id).toBe(pending.id);
+  });
+
+  test("limits public uploads separately from staff writes", async () => {
+    const app = createApp({
+      db,
+      apiKey: API_KEY,
+      submissionRateLimit: { limit: 1, windowMs: 60_000 },
+      rateLimit: { limit: 60, windowMs: 60_000 },
+    });
+    const send = () =>
+      app(
+        new Request("http://local/api/submissions", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(submission()),
+        }),
+        "203.0.113.90",
+      );
+
+    expect((await send()).status).toBe(201);
+    const blocked = await send();
+    expect(blocked.status).toBe(429);
+    expect((await bodyOf(blocked)).error.code).toBe("rate_limited");
   });
 });

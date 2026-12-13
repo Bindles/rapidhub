@@ -1,7 +1,7 @@
 # Endless 1v1 ZB - shipping spec
 
 Status: **gameplay build is live in UEFN and compiles on 10 December. A solo session booted the 10 December build on 10 December: Running, P1 queued, 100% UPTIME at 59 s, no Verse errors. Duel play, season/career persistence and 32-player scale are not verified with human clients.**
-Owner: Boundless / RapidHub project. Last updated: 10 December 2026.
+Owner: Boundless / RapidHub project. Last updated: 13 December 2026 (ranked service). Gameplay evidence: 10 December 2026.
 
 This is the authoritative spec for the shipping build. It replaces the V1 queue plan in
 [`product-spec.md`](product-spec.md) where the two disagree. The old document is kept for the
@@ -141,8 +141,11 @@ rank and eight rotating session boards.
 This is a real season and lifetime record. It is not a global named leaderboard.
 
 The companion service in [`../server/`](../server/README.md) stores submitted results in SQLite and
-serves eight season boards, career totals and player pages. A moderator or bot submits a finished
-match. The island cannot push automatically.
+serves eight boards with a Season / Lifetime switch, verified player cards, a web screenshot upload
+at `/submit` and a staff review queue at `/admin`. A player can upload a result; staff approve it;
+the card and boards update. A moderator or bot can still post a match directly. The island cannot
+push automatically. The exact Bullseye board names and score formula remain unconfirmed; see
+[`ranking.md`](ranking.md).
 
 ### 6.2 Why a global named board is not in this build
 
@@ -159,9 +162,9 @@ These are UEFN limits, not missing work:
    account without a trusted submission step.
 
 So the honest product is: **personal season record + live lobby rank in-game**. A global named
-season board needs an external submission, the same model Bullseye uses with Discord. A cheap
-backend (Bun + SQLite, or Postgres) can hold and rank submitted results, but the island cannot push
-to it automatically today.
+season board needs an external submission, the same model Bullseye uses. The companion backend now
+holds and ranks submitted results with verified web cards, but the island cannot push to it
+automatically today.
 
 If Epic grants Web API access, the next step is a signed `POST /v1/duel` from the island with a
 season id, two opaque player ids and the score. Until then, do not promise live global rankings.
@@ -202,7 +205,7 @@ not enter the Verse player list. Do not design a test plan around them.
 | Court signs | 10 of 10 texts match the names; all 10 faces and both gold shades viewed in 1920x1080 editor renders; live view open |
 | Publish memory | **34.3 MiB of 300 MiB (11.4%)**, result 44, 2026-12-10T20:39:52Z; within budget. The current level has the 63 detail props, the hub polish and the 10:00 PM time setting |
 | Training targets | **4** actors: East, West, North and South |
-| Companion backend | **35 tests pass** (incl. per-IP `429` burst, window reset and player removal); smoke API, page and `/admin` match entry 200; not hosted |
+| Companion backend | **43 tests pass** (incl. per-IP `429` burst, upload limit, player removal, season/lifetime boards, SVG cards, verified web submissions and review queue); smoke API, page and `/admin` 200; not hosted |
 | Language | Site and store copy: English + Polish. In-game HUD: English until the localization table is loaded |
 | Test Players in Verse | **No** (participants 4, players 1) |
 | Two-human duel | **Not run** |
@@ -246,7 +249,7 @@ SP-01, SP-02, the runtime rules, the participant limit, the four targets, the co
    sign faces were viewed in editor renders.
 3. **Season and career persistence test.** Join, win, leave, rejoin, confirm both records.
 4. **32-player performance.** Frame time and memory on the lowest supported platform.
-5. **Backend host and submission path.** The service is tested; it is not hosted. The manual `/admin` form exists; there is no bot.
+5. **Backend host, Discord bot and public URL.** The service is tested and has a modern `/submit` upload, staff review at `/admin` and verified cards; it is not hosted. Discord roles and `/stats` still need a bot.
 6. **Creator Portal media.** Screenshots, trailer, title, description, tags.
 7. **Global leaderboard decision.** Ship the personal record, live rank and submitted backend; do not
    claim a live global feed. Do not ship a fake global board.
@@ -261,7 +264,7 @@ SP-01, SP-02, the runtime rules, the participant limit, the four targets, the co
 | Instant re-pair | **Coded**, not observed with two humans |
 | Personal season record | **Coded**, persistence not observed |
 | Lifetime record and 8 session boards | **Coded**; career and BOARD lines render in the warmup HUD; persistence and rotation not viewed |
-| Companion season/lifetime site | **Built and tested**, not hosted |
+| Companion season/lifetime site | **Built and tested**, with verified web cards; not hosted |
 | 100 courses | **No**, 10 at launch |
 | Global named leaderboard | **No**, UEFN limits; personal record + live rank instead |
 | 32-player scale | **Designed**, not profiled |

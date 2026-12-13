@@ -139,7 +139,7 @@ lane so two lanes cannot add or move props at the same time.
 
 ## 7. Evidence
 
-- `bun run check`: **35 tests pass, 219 expectations**. This covers static docs
+- `bun run check`: **43 tests pass, 308 expectations**. This covers static docs
   and the companion server, not the live level.
 - `bun run court-check-all`: **9/9 courts 02–10 pass** the live bounds check.
   Court 04 reports five 5 uu ground-plane overlaps from the pond plane. Its

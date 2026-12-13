@@ -34,7 +34,7 @@ docker build -t endless-zb:1 server
 The image:
 
 - listens on `0.0.0.0:8787`;
-- stores the database at `/data/leaderboard.sqlite`;
+- stores the database at `/data/leaderboard.sqlite`, including 2 MB-max result screenshots;
 - declares `/data` as a volume;
 - expects `API_KEY` at run time.
 
@@ -63,6 +63,8 @@ to that private address instead of `0.0.0.0`, or put a firewall in front.
 | `HOST` | `127.0.0.1` for a same-host proxy; the image default is `0.0.0.0` |
 | `DATABASE_PATH` | `/data/leaderboard.sqlite` |
 | `RATE_LIMIT_POST_PER_MINUTE` | `60` unless you have a reason to change it |
+| `SUBMISSION_LIMIT_PER_MINUTE` | `5` unless the community needs more; public uploads are expensive |
+| `DISCORD_WEBHOOK_URL` | Optional; only a verified-card post, not roles or commands |
 | `TRUST_PROXY` | `1` only when exactly one trusted proxy appends `x-forwarded-for` |
 
 With Docker, set `HOST=0.0.0.0` inside the container and publish only to
@@ -90,7 +92,11 @@ Rules:
   `x-forwarded-for`. The app trusts the last hop only. With it off, every
   client shares the proxy address and one rate-limit bucket.
 - Keep a proxy-level request limit as a second layer. The app already limits
-  writes per IP.
+  writes per IP and public uploads separately.
+- Allow a 4 MB request body for `/api/submissions`; the JSON carries a base64
+  screenshot. Keep a proxy body cap too. The app rejects a screenshot over 2 MB.
+- `/submit` is public. `/admin`, `/api/submissions` and screenshot routes need
+  the API key; do not put the key in a URL or a static build.
 
 ## 5. Health check
 
@@ -101,7 +107,7 @@ curl -fsS https://leaderboard.example.com/api/health
 Expected:
 
 ```json
-{"ok":true,"service":"endless-1v1-zb-backend","version":"1.0.0","time":"..."}
+{"ok":true,"service":"endless-1v1-zb-backend","version":"1.1.0","time":"..."}
 ```
 
 Point the host's health check at this path. A `500`, a timeout or a missing
@@ -178,10 +184,12 @@ live in the WAL.
 
 ### Removal requests and backups
 
-`DELETE /api/players/:key` removes the live profile and stats. It is not a ban:
-a later `POST /api/matches` with the same player key creates a new profile and
-stats. It does not purge backups, logs or the WAL. If a removal request must
-cover backups, add a backup-purge step after the retention window, or restore,
+`DELETE /api/players/:key` removes the live profile and stats, tombstones the
+player's match sides and replaces the handle on submissions. It does not delete
+the submitted screenshot bytes, and it is not a ban: a later `POST /api/matches`
+with the same player key creates a new profile and stats. It does not purge
+backups, logs or the WAL. If a removal request must cover backups or the
+screenshot, add a backup-purge step after the retention window, or restore,
 delete and re-backup. Write that rule in the privacy note before launch.
 
 ## 8. Restore

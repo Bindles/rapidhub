@@ -122,7 +122,7 @@
                     <span class="kstatus kstatus--ready">Ready</span>
                   </div>
                   <h3>Host the tested backend</h3>
-                  <p>The Bun + SQLite service passes <strong>35 tests, 219 expectations</strong>. The Dockerfile and hosting runbook are ready. There is no host, HTTPS URL, persistent volume or production API key.</p>
+                  <p>The Bun + SQLite service passes <strong>43 tests, 308 expectations</strong>. It has 8 season/lifetime boards, verified cards, a public <code>/submit</code> upload and a staff review queue. The Dockerfile and hosting runbook are ready. There is no host, HTTPS URL, persistent volume or production API key.</p>
                   <p class="knext"><strong>Next:</strong> Pick one host, set <code>API_KEY</code>, mount a volume for <code>DATABASE_PATH</code>, and run the health check.</p>
                   <span class="klane">Backend lane</span>
                 </article>
@@ -266,12 +266,12 @@
                 <article class="kcard">
                   <div class="kcard-top"><span class="kid">Backend</span><span class="kstatus">Done</span></div>
                   <h3>Backend tests</h3>
-                  <p><code>bun test server</code>: 35 pass, 219 expectations. Not hosted.</p>
+                  <p><code>bun test server</code>: 43 pass, 308 expectations. 8 season/lifetime boards, verified cards, upload and review. Not hosted.</p>
                 </article>
                 <article class="kcard">
                   <div class="kcard-top"><span class="kid">D-09</span><span class="kstatus">Done</span></div>
-                  <h3>Admin match submission</h3>
-                  <p><code>/admin</code> takes the API key, season, two players, scores, duration and course, then shows the updated points board. Manual only.</p>
+                  <h3>Result submission and review</h3>
+                  <p><code>/submit</code> takes both handles, score, course, duration and a private screenshot. <code>/admin</code> reviews the queue and records or rejects the result. Direct admin match entry remains.</p>
                 </article>
               </div>
             </section>

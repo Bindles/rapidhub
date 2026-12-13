@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Upload an Endless 1v1 ZB result with a screenshot for staff verification."
+    />
+    <title>Submit a result — Endless 1v1 ZB</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/submit.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Endless 1v1 ZB · Ranked</p>
+          <h1>Submit a result</h1>
+          <p class="subtitle">
+            Upload the end screen with the score. Staff compare the screenshot
+            with your entry before the result reaches the boards.
+          </p>
+        </div>
+        <div class="controls">
+          <a class="back" href="/">Leaderboard</a>
+          <a class="back" href="/player">Player card</a>
+        </div>
+      </header>
+
+      <div class="form-shell">
+        <form id="submit-form" class="panel form-panel" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>Your handle</span>
+              <input
+                id="player-handle"
+                maxlength="32"
+                autocomplete="nickname"
+                placeholder="Your in-game name"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Opponent handle</span>
+              <input
+                id="opponent-handle"
+                maxlength="32"
+                autocomplete="off"
+                placeholder="Their in-game name"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>Season</span>
+              <select id="season" required></select>
+            </label>
+            <label class="field">
+              <span>Course</span>
+              <input id="course" maxlength="80" value="Rapid Classic" />
+            </label>
+          </div>
+
+          <fieldset class="result-set">
+            <legend>Result</legend>
+            <div class="score-row">
+              <label class="field">
+                <span>Your score</span>
+                <input id="player-score" type="number" min="0" max="5" value="5" required />
+              </label>
+              <span class="score-dash" aria-hidden="true">–</span>
+              <label class="field">
+                <span>Opponent score</span>
+                <input id="opponent-score" type="number" min="0" max="5" value="3" required />
+              </label>
+              <label class="field">
+                <span>Duration (seconds)</span>
+                <input id="duration" type="number" min="0" max="3600" value="180" required />
+              </label>
+            </div>
+            <p class="hint">
+              A score of 5 wins. A lower score is valid only at the 180-second
+              cap. 5–5 is not a result.
+            </p>
+          </fieldset>
+
+          <fieldset class="result-set">
+            <legend>Evidence</legend>
+            <label class="dropzone" id="dropzone" for="screenshot">
+              <input
+                id="screenshot"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+              />
+              <span class="dropzone-title">Drop the end screen here</span>
+              <span class="dropzone-copy">
+                or click to choose a PNG, JPEG or WebP up to 2 MB.
+              </span>
+            </label>
+            <div id="preview-wrap" class="preview-wrap" hidden>
+              <img id="preview" alt="Selected result screenshot preview" />
+              <div>
+                <p id="preview-name" class="preview-name"></p>
+                <button type="button" id="clear-image" class="btn ghost small">Remove</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span>Note for staff (optional)</span>
+            <textarea
+              id="note"
+              maxlength="200"
+              rows="3"
+              placeholder="Anything the reviewer should know"
+            ></textarea>
+          </label>
+
+          <label class="check">
+            <input id="confirm" type="checkbox" required />
+            <span>
+              I confirm this is my result, the score is correct, and the
+              screenshot is unedited.
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-button" class="btn">Send for review</button>
+            <p id="status" class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <aside class="side-stack">
+          <section class="panel side-panel">
+            <p class="eyebrow">What happens next</p>
+            <ol class="side-list">
+              <li>
+                <strong>Pending review</strong>
+                <p>Your card is saved. It does not change the boards yet.</p>
+              </li>
+              <li>
+                <strong>Staff check</strong>
+                <p>The screenshot is compared with both handles and the score.</p>
+              </li>
+              <li>
+                <strong>Verified</strong>
+                <p>Season and lifetime stats update. Your card gets a verified badge.</p>
+              </li>
+            </ol>
+          </section>
+          <section class="panel side-panel side-note">
+            <h2>One card, many boards</h2>
+            <p>
+              Every verified result feeds the season score, wins, eliminations,
+              K/D, best streak, MVP, time played and fastest win boards. The same
+              card also builds your lifetime record.
+            </p>
+            <p class="muted">
+              No Discord screenshot is needed. The web form is the upload path.
+            </p>
+          </section>
+        </aside>
+      </div>
+
+      <section id="success" class="panel success-panel" hidden aria-labelledby="success-title">
+        <p class="eyebrow">Result received</p>
+        <h2 id="success-title">Pending review</h2>
+        <p id="success-line" class="subtitle"></p>
+        <div class="form-actions">
+          <a id="result-link" class="btn" href="/result">Open the result</a>
+          <button type="button" id="another" class="btn ghost">Submit another</button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

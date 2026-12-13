@@ -3,51 +3,66 @@
 const BOARDS = [
   "points",
   "wins",
-  "losses",
-  "draws",
   "eliminations",
+  "kd",
   "best_streak",
+  "mvp",
+  "time_played",
   "fastest_win",
-  "matches",
 ];
 
 const STRINGS = {
   en: {
-    docTitle: "Endless 1v1 ZB — Season Leaderboard",
-    title: "Season leaderboard",
+    docTitle: "Endless 1v1 ZB — Ranked leaderboard",
+    title: "Ranked leaderboard",
     subtitle:
-      "Submitted match results. The UEFN island is the source of truth; this site is the ranked record.",
+      "Eight boards, season and lifetime cards. Upload a result with a screenshot; staff verify it before the card updates.",
+    scopeAria: "Season or lifetime",
+    scopeSeason: "Season",
+    scopeCareer: "Lifetime",
     season: "Season",
     seasonAria: "Select a season",
+    submitResult: "Submit result",
+    findCard: "Find a card",
+    howEyebrow: "Verified web cards",
+    howTitle: "How a result reaches the board",
+    how1Title: "Upload",
+    how1Body: "Enter both handles, the score and the match screenshot.",
+    how2Title: "Verify",
+    how2Body: "Staff compare the screenshot with the score and approve the card.",
+    how3Title: "Update",
+    how3Body: "The season and lifetime boards update, with a shareable player card.",
     standings: "Standings",
     loading: "Loading…",
     boardAria: "Leaderboard boards",
-    tabPoints: "Points",
+    tabScore: "Score",
     tabWins: "Wins",
-    tabLosses: "Losses",
-    tabDraws: "Draws",
-    tabElims: "Eliminations",
+    tabElims: "Elims",
+    tabKd: "K/D",
     tabStreak: "Best streak",
+    tabMvp: "MVP",
+    tabTime: "Time played",
     tabFastest: "Fastest win",
-    tabMatches: "Matches",
     colPlayer: "Player",
-    colPoints: "Pts",
+    colValue: "Value",
+    colScore: "Score",
     colWins: "W",
     colLosses: "L",
-    colDraws: "D",
-    colElims: "Elims",
-    colDeaths: "Deaths",
     colKd: "K/D",
     colStreak: "Streak",
-    colFastest: "Fastest",
-    colMatches: "Matches",
-    empty: "No submitted matches for this season yet.",
+    colMvp: "MVP",
+    colTime: "Time",
+    empty: "No verified matches yet.",
+    emptySeason: "No verified matches in this season yet.",
+    emptyLifetime: "No verified matches yet. Upload the first result.",
     status: "{season} · {count} · Updated {time}",
+    statusLifetime: "Lifetime · {count} · Updated {time}",
     countOne: "{count} player",
     countMany: "{count} players",
     footNote:
-      "Results are submitted by a moderator, Discord bot, or an approved integration. This is not a live island feed.",
-    footSort: "Fastest win is ascending; all other boards are descending.",
+      "Uploaded screenshots are private evidence. Only verified results count. This is not a live island feed.",
+    footSort:
+      "Fastest win is ascending; all other boards are descending. MVP is a win with 0 or 1 points allowed.",
     activeMarker: "active",
     unknown: "unknown",
     requestFailed: "Request failed.",
@@ -58,52 +73,67 @@ const STRINGS = {
     createSeason: "Create a season before submitting matches.",
     notePoints: "3 points per win, 1 per draw.",
     notes: {
-      points: "3 points per win, 1 per draw. This is the season standings order.",
-      wins: "Most first-to-5 wins this season.",
-      losses: "Most losses. Useful for spotting the toughest lobbies.",
-      draws: "Most 3:00 cap draws.",
+      points: "Season or lifetime score: 3 points per win, 1 per draw.",
+      wins: "Most first-to-5 wins.",
       eliminations: "Most eliminations across every submitted duel.",
-      best_streak: "Longest consecutive win streak this season.",
+      kd: "Eliminations divided by deaths. Zero deaths keeps the raw elimination count.",
+      best_streak: "Longest consecutive win streak.",
+      mvp: "Wins with 0 or 1 points allowed. A dominant result.",
+      time_played: "Total match time across every submitted duel.",
       fastest_win: "Fastest first-to-5 win. Only wins with a time count.",
-      matches: "Most submitted matches this season.",
     },
   },
   pl: {
     docTitle: "Endless 1v1 ZB — Ranking sezonu",
     title: "Ranking sezonu",
     subtitle:
-      "Zgłoszone wyniki meczów. Wyspa UEFN jest źródłem prawdy; ta strona to ranking.",
+      "Osiem tabel, karty sezonu i całej kariery. Wyślij wynik ze zrzutem ekranu; personel sprawdza go przed aktualizacją karty.",
+    scopeAria: "Sezon lub cała kariera",
+    scopeSeason: "Sezon",
+    scopeCareer: "Kariera",
     season: "Sezon",
     seasonAria: "Wybierz sezon",
+    submitResult: "Wyślij wynik",
+    findCard: "Znajdź kartę",
+    howEyebrow: "Sprawdzone karty",
+    howTitle: "Jak wynik trafia do tabeli",
+    how1Title: "Wyślij",
+    how1Body: "Podaj oba nicki, wynik i zrzut ekranu meczu.",
+    how2Title: "Sprawdź",
+    how2Body: "Personel porównuje zrzut z wynikiem i zatwierdza kartę.",
+    how3Title: "Aktualizuj",
+    how3Body: "Tabele sezonu i kariery się zmieniają, a karta jest gotowa do udostępnienia.",
     standings: "Tabela",
     loading: "Ładowanie…",
     boardAria: "Tabele rankingu",
-    tabPoints: "Punkty",
+    tabScore: "Punkty",
     tabWins: "Wygrane",
-    tabLosses: "Porażki",
-    tabDraws: "Remisy",
     tabElims: "Eliminacje",
+    tabKd: "K/D",
     tabStreak: "Najlepsza seria",
+    tabMvp: "MVP",
+    tabTime: "Czas gry",
     tabFastest: "Najszybsza wygrana",
-    tabMatches: "Mecze",
     colPlayer: "Gracz",
-    colPoints: "Pkt",
+    colValue: "Wartość",
+    colScore: "Pkt",
     colWins: "W",
     colLosses: "Por.",
-    colDraws: "R",
-    colElims: "Elim",
-    colDeaths: "Śmierci",
     colKd: "K/D",
     colStreak: "Seria",
-    colFastest: "Najszyb.",
-    colMatches: "Mecze",
-    empty: "Brak zgłoszonych meczów w tym sezonie.",
+    colMvp: "MVP",
+    colTime: "Czas",
+    empty: "Brak sprawdzonych meczów.",
+    emptySeason: "Brak sprawdzonych meczów w tym sezonie.",
+    emptyLifetime: "Brak sprawdzonych meczów. Wyślij pierwszy wynik.",
     status: "{season} · {count} · Aktualizacja {time}",
+    statusLifetime: "Kariera · {count} · Aktualizacja {time}",
     countOne: "{count} gracz",
     countMany: "{count} graczy",
     footNote:
-      "Wyniki zgłasza moderator, bot Discord lub zatwierdzona integracja. To nie jest transmisja na żywo z wyspy.",
-    footSort: "Najszybsza wygrana rosnąco; pozostałe tabele malejąco.",
+      "Zrzuty ekranu są prywatnym dowodem. Liczą się tylko sprawdzone wyniki. To nie jest transmisja na żywo z wyspy.",
+    footSort:
+      "Najszybsza wygrana rosnąco; pozostałe tabele malejąco. MVP to wygrana z 0 lub 1 punktem przeciwnika.",
     activeMarker: "aktywny",
     unknown: "nieznana",
     requestFailed: "Żądanie nie powiodło się.",
@@ -114,20 +144,21 @@ const STRINGS = {
     createSeason: "Utwórz sezon przed zgłoszeniem meczów.",
     notePoints: "3 punkty za wygraną, 1 za remis.",
     notes: {
-      points: "3 punkty za wygraną, 1 za remis. To kolejność tabeli sezonu.",
-      wins: "Najwięcej wygranych do 5 w tym sezonie.",
-      losses: "Najwięcej porażek. Pomaga znaleźć najtrudniejsze lobby.",
-      draws: "Najwięcej remisów przy limicie 3:00.",
+      points: "Punkty sezonu lub kariery: 3 za wygraną, 1 za remis.",
+      wins: "Najwięcej wygranych do 5.",
       eliminations: "Najwięcej eliminacji we wszystkich zgłoszonych pojedynkach.",
-      best_streak: "Najdłuższa seria wygranych w tym sezonie.",
+      kd: "Eliminacje podzielone przez śmierci. Przy zerze śmierci liczba eliminacji zostaje bez zmian.",
+      best_streak: "Najdłuższa seria wygranych.",
+      mvp: "Wygrane z 0 lub 1 punktem przeciwnika. Mocny wynik.",
+      time_played: "Łączny czas meczów we wszystkich zgłoszonych pojedynkach.",
       fastest_win: "Najszybsza wygrana do 5. Liczą się tylko wygrane z czasem.",
-      matches: "Najwięcej zgłoszonych meczów w tym sezonie.",
     },
   },
 };
 
 const state = {
   season: null,
+  scope: "season",
   board: "points",
   seasons: [],
 };
@@ -140,6 +171,7 @@ const rowsBody = document.getElementById("rows");
 const empty = document.getElementById("empty");
 const status = document.getElementById("status");
 const boardNote = document.getElementById("board-note");
+const valueHead = document.getElementById("value-head");
 
 let requestId = 0;
 
@@ -153,6 +185,17 @@ function t(key) {
 function noteFor(board) {
   const notes = (STRINGS[lang] || STRINGS.en).notes;
   return notes[board] || "";
+}
+
+function formatTime(seconds) {
+  const value = Number(seconds) || 0;
+  if (value <= 0) return "0m";
+  const hours = Math.floor(value / 3600);
+  const minutes = Math.floor((value % 3600) / 60);
+  const rest = Math.floor(value % 60);
+  if (hours > 0) return minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+  if (minutes > 0) return rest > 0 ? `${minutes}m ${rest}s` : `${minutes}m`;
+  return `${rest}s`;
 }
 
 function applyLanguage() {
@@ -189,9 +232,11 @@ function errorText(error) {
 function parseQuery() {
   const params = new URLSearchParams(window.location.search);
   const board = params.get("board");
+  const scope = params.get("scope");
   const season = Number(params.get("season"));
   const requested = params.get("lang");
   if (board && BOARDS.includes(board)) state.board = board;
+  if (scope === "season" || scope === "career") state.scope = scope;
   if (Number.isInteger(season) && season > 0) state.season = season;
 
   if (requested === "pl" || requested === "en") {
@@ -210,6 +255,7 @@ function parseQuery() {
 function updateUrl() {
   const params = new URLSearchParams();
   params.set("season", String(state.season));
+  params.set("scope", state.scope);
   params.set("board", state.board);
   params.set("lang", lang);
   window.history.replaceState(null, "", `?${params.toString()}`);
@@ -248,6 +294,15 @@ function populateSeasons() {
   seasonSelect.value = String(state.season);
 }
 
+function setScopeButtons() {
+  for (const button of document.querySelectorAll(".scope")) {
+    const active = button.dataset.scope === state.scope;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+  seasonSelect.disabled = state.scope === "career";
+}
+
 function makeCell(text, className = "") {
   const cell = document.createElement("td");
   cell.textContent = text;
@@ -257,6 +312,10 @@ function makeCell(text, className = "") {
 
 function playerCell(row) {
   const cell = document.createElement("td");
+  const link = document.createElement("a");
+  link.className = "player-link";
+  link.href = `/player?key=${encodeURIComponent(row.playerKey)}`;
+
   const wrap = document.createElement("div");
   wrap.className = "player";
 
@@ -272,13 +331,40 @@ function playerCell(row) {
     wrap.append(key);
   }
 
-  cell.append(wrap);
+  link.append(wrap);
+  cell.append(link);
   return cell;
+}
+
+function boardValue(row) {
+  switch (state.board) {
+    case "points":
+      return String(row.points);
+    case "wins":
+      return String(row.wins);
+    case "eliminations":
+      return String(row.eliminations);
+    case "kd":
+      return Number(row.kd).toFixed(2);
+    case "best_streak":
+      return String(row.bestStreak);
+    case "mvp":
+      return String(row.mvp);
+    case "time_played":
+      return formatTime(row.timePlayedSeconds);
+    case "fastest_win":
+      return row.fastestWinSeconds === null ? "—" : formatTime(row.fastestWinSeconds);
+    default:
+      return "—";
+  }
 }
 
 function render(data) {
   rowsBody.textContent = "";
-  empty.textContent = t("empty");
+  empty.textContent =
+    data.scope === "career"
+      ? t("emptyLifetime")
+      : t("emptySeason");
   const fragment = document.createDocumentFragment();
 
   for (const row of data.rows) {
@@ -292,21 +378,14 @@ function render(data) {
 
     tr.append(rank);
     tr.append(playerCell(row));
+    tr.append(makeCell(boardValue(row), "num col-value"));
     tr.append(makeCell(String(row.points), "num"));
     tr.append(makeCell(String(row.wins), "num"));
     tr.append(makeCell(String(row.losses), "num"));
-    tr.append(makeCell(String(row.draws), "num"));
-    tr.append(makeCell(String(row.eliminations), "num col-wide"));
-    tr.append(makeCell(String(row.deaths), "num col-wide"));
     tr.append(makeCell(Number(row.kd).toFixed(2), "num col-wide"));
-    tr.append(makeCell(String(row.bestStreak), "num"));
-    tr.append(
-      makeCell(
-        row.fastestWinSeconds === null ? "—" : `${row.fastestWinSeconds}s`,
-        "num col-wide",
-      ),
-    );
-    tr.append(makeCell(String(row.matches), "num col-wide"));
+    tr.append(makeCell(String(row.bestStreak), "num col-wide"));
+    tr.append(makeCell(String(row.mvp), "num col-wide"));
+    tr.append(makeCell(formatTime(row.timePlayedSeconds), "num col-wide"));
 
     fragment.append(tr);
   }
@@ -324,8 +403,9 @@ function render(data) {
         })
       : t("unknown");
   const count = data.rows.length;
-  status.textContent = t("status")
-    .replace("{season}", data.season.name)
+  const template = data.scope === "career" ? "statusLifetime" : "status";
+  status.textContent = t(template)
+    .replace("{season}", data.season?.name || t("scopeCareer"))
     .replace("{count}", countLabel(count))
     .replace("{time}", time);
   renderNote();
@@ -335,13 +415,16 @@ async function loadBoard() {
   const id = ++requestId;
   status.textContent = t("loading");
   empty.hidden = true;
-  // Record the choice even when the fetch fails.
   if (Number.isInteger(state.season)) updateUrl();
 
   try {
-    const data = await fetchJson(
-      `/api/leaderboard?season=${state.season}&board=${state.board}&limit=50`,
-    );
+    const query = new URLSearchParams({
+      scope: state.scope,
+      board: state.board,
+      limit: "50",
+    });
+    if (Number.isInteger(state.season)) query.set("season", String(state.season));
+    const data = await fetchJson(`/api/leaderboard?${query.toString()}`);
     if (id !== requestId) return;
     render(data);
   } catch (error) {
@@ -361,19 +444,30 @@ function setBoard(board) {
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
   }
+  valueHead.textContent = t("colValue");
   renderNote();
-  loadBoard();
+  void loadBoard();
+}
+
+function setScope(scope) {
+  if (scope !== "season" && scope !== "career") return;
+  state.scope = scope;
+  setScopeButtons();
+  renderNote();
+  void loadBoard();
 }
 
 async function init() {
   parseQuery();
   applyLanguage();
+  setScopeButtons();
 
   try {
     const data = await fetchJson("/api/seasons");
     state.seasons = data.seasons || [];
   } catch (error) {
-    status.textContent = lang === "pl" ? t("seasonsFailed") : error.message || t("seasonsFailed");
+    status.textContent =
+      lang === "pl" ? t("seasonsFailed") : error.message || t("seasonsFailed");
     empty.hidden = false;
     empty.textContent = t("serviceDown");
     return;
@@ -395,6 +489,7 @@ async function init() {
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
   }
+  valueHead.textContent = t("colValue");
   renderNote();
 
   await loadBoard();
@@ -405,11 +500,17 @@ boards.addEventListener("click", (event) => {
   if (tab && tab.dataset.board) setBoard(tab.dataset.board);
 });
 
+for (const button of document.querySelectorAll(".scope")) {
+  button.addEventListener("click", () => {
+    if (button.dataset.scope) setScope(button.dataset.scope);
+  });
+}
+
 seasonSelect.addEventListener("change", () => {
   const value = Number(seasonSelect.value);
   if (!Number.isInteger(value) || value < 1) return;
   state.season = value;
-  loadBoard();
+  void loadBoard();
 });
 
 for (const button of document.querySelectorAll(".lang")) {
@@ -425,7 +526,8 @@ for (const button of document.querySelectorAll(".lang")) {
     }
     applyLanguage();
     populateSeasons();
-    loadBoard();
+    valueHead.textContent = t("colValue");
+    void loadBoard();
   });
 }
 

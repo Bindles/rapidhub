@@ -1,6 +1,13 @@
 # Bullseye Rapid Zero Build 1v1 - parity research
 
-Snapshot: **9 December 2026**. This file is research only. It does not change the build.
+Snapshot: **9 December 2026**. Research dated 9 December; implementation update added **13 December 2026**.
+
+> **Implementation update, 13 December 2026.** The companion service now has season and lifetime
+> boards, eight boards, verified player cards and a modern web screenshot upload. It does **not**
+> make the original's exact board names or score formula confirmed. See
+> [`ranking.md`](ranking.md) for the implemented rules and the confirmed/unconfirmed split.
+> The island itself still shows a personal record and live lobby rank; a global named board inside
+> Verse remains impossible.
 
 Scope: Bullseye's **Rapid Zero Build 1v1** (island `9672-8216-8367`), not the separate 2v2,
 Realistics, Boxfights or Piece Control islands. Compared with the live Endless 1v1 ZB build in
@@ -83,15 +90,15 @@ Status key:
 | Respawn | "No wait" advertised in 2024; exact behavior unconfirmed | Instant warmup respawn; 0.3 s re-queue; 1 s arena protection | **Live / unconfirmed** | verify; current is at least as fast |
 | Rematch | **Unconfirmed** | Instant re-pair; no rematch hold; board challenge for directed fights | **Live / unconfirmed** | verify; current is a differentiator, not proven parity |
 | Skill matching | No public evidence; likely none | None | **Likely parity** | do not add MMR; it would lengthen waits |
-| Season leaderboard | Yes | Personal season record + live lobby rank | **Partial** | add an in-session top-10 board; global names need a backend |
-| Lifetime leaderboard | Yes | No lifetime record | **Verse-buildable** | second persistable map with career wins/losses/elims/K/D/best streak |
-| 8 in-game boards | Yes | No | **Verse-buildable (session only)** | 8 session boards for present players; global boards need a backend |
-| Leaderboard submission | "Easier submissions", card verification, Discord roles | None | **Backend** | card/result submission API, verification, Discord bot |
-| Named global top 10 | Yes, in Fortnite | No | **Impossible live in Verse** | names/global data need an external board or manual update |
-| Discord `/stats` and `/leaderboard` | Yes | No | **Backend** | Discord bot against the same database |
-| Automatic Discord roles | Yes | No | **Backend** | role grant on verified submission |
-| Seasons | Season boards; seasonal items | `Season = 1`, manual reset | **Partial** | season reset flow, season label, archive |
-| Lifetime stats | Yes | No | **Verse-buildable** | career record |
+| Season leaderboard | Yes | Personal season record + live lobby rank + backend season board | **Partial / backend** | in-session top-10 remains open; global names need the backend |
+| Lifetime leaderboard | Yes | Career record in HUD + backend lifetime board | **Backend done** | keep the two records in sync; host the service |
+| 8 in-game boards | Yes | 8 session boards + 8 backend boards | **Backend done / in-game partial** | global named board inside Verse is still impossible |
+| Leaderboard submission | "Easier submissions", card verification, Discord roles | Web screenshot upload, pending review, verified SVG card | **Backend done** | Discord roles still need a bot; exact original flow unconfirmed |
+| Named global top 10 | Yes, in Fortnite | Backend top 50; no in-game named top 10 | **Impossible live in Verse** | the site is the global board |
+| Discord `/stats` and `/leaderboard` | Yes | Web player page and board; no bot commands | **Backend partial** | Discord bot against the same database |
+| Automatic Discord roles | Yes | Optional webhook post only; no role grant | **Backend partial** | role grant on verified submission needs a bot |
+| Seasons | Season boards; seasonal items | `Season = 1`, manual reset; backend season scope | **Partial** | season reset flow, season label, archive |
+| Lifetime stats | Yes | Career record in HUD + backend lifetime board | **Backend done** | persistence on the island still needs a human run |
 | Weekly LTM loadouts | Yes, many | One fixed loadout | **Verse-buildable + map/art** | item wall, loadout presets, weekly rotation |
 | Choose your items | Yes (Early Game LTM, 5th item) | No | **Verse-buildable + map/art** | pre-duel item wall, no input-capturing HUD |
 | Loot pool updates | Seasonal | Static | **Map/art + content ops** | update item granters each season |
@@ -177,10 +184,15 @@ Bullseye map says "submit your leaderboard card" for its board
 submission flow (Discord command, website, screenshot, or in-game card) is **unconfirmed**, but it
 is external to the island.
 
-The clone has a **persistable personal season record** (`Season`, wins, losses, draws, points,
-matches) and a **live rank among present players**. It does not have lifetime stats, eight boards,
-a global named board, Discord roles, `/stats`, or a submission path. Season persistence across a
-rejoin has not been observed.
+The clone's companion service now has a **verified web card**, **season and lifetime stats**, and
+**eight boards** (score, wins, eliminations, K/D, best streak, MVP, time played, fastest win). A
+submission starts pending, staff review the screenshot at `/admin`, and only a verified result
+updates the boards. The service also returns a shareable SVG card and has an optional Discord
+webhook. It is tested locally, not hosted.
+
+The island still has only a **personal season record and live lobby rank**. A global named board
+inside Verse remains impossible, and the Discord bot (`/stats`, `/leaderboard`, role grants) is not
+built. Season persistence across a rejoin has not been observed.
 
 ### 4.5 Seasons and lifetime
 
@@ -273,9 +285,10 @@ Do not put these in store copy or a parity claim without an in-game check:
 2. **Weekly LTM/loadout rotation and item wall.** Confirmed original content. Build an item wall
    with 4-6 presets, a weekly rotation, and the Early Game "choose your items" flow. Owner:
    map/art + Verse. Do not use a modal that captures combat input.
-3. **Season + lifetime progression and eight boards.** Add a lifetime persistable profile and an
-   in-session eight-board view. The global named top 10, card submission, Discord roles and
-   `/stats` need an external backend; the island cannot fetch them live.
+3. **Season + lifetime progression and eight boards.** The backend now has lifetime stats, eight
+   boards and verified cards. The island still needs an in-session eight-board view. The global
+   named top 10 needs the external site; Discord roles and `/stats` still need a bot. The island
+   cannot fetch them live.
 4. **Match-rule parity check.** Record the original's win condition, course flow, respawn and
    rematch. Adjust the clone if the original is not first-to-5/random/instant. Owner: playtest.
 5. **Piece-control and biome content.** Add piece-control props and a "Reality's Reign"-style
@@ -284,8 +297,8 @@ Do not put these in store copy or a parity claim without an in-game check:
    a public changelog. Owner: content ops.
 7. **In-game leaderboard display.** A session top-10 board is Verse-buildable. A global named board
    needs a backend or a manually updated display. Do not fake a live global feed.
-8. **Leaderboard submission and Discord roles.** Card/result submission, verification, role grant,
-   `/stats` and `/leaderboard`. Owner: backend.
+8. **Leaderboard submission and Discord roles.** The web card upload and staff verification are
+   built. Discord role grants, `/stats` and `/leaderboard` still need a bot. Owner: backend.
 
 ### Strong differentiators (keep, do not trade away)
 
@@ -297,8 +310,9 @@ Do not put these in store copy or a parity claim without an in-game check:
 - **Training range.** Keeps a solo or odd lobby active.
 - **Measured uptime model.** 93.5% at 32/10, 91.1% worst-case stomp; verify with the in-game
   logger before quoting it.
-- **Companion backend.** If built, it can one-up the original with a public site, 8 boards,
-  handles, match history and Discord roles without pretending the island can HTTP.
+- **Companion backend.** Built: public site, 8 season/lifetime boards, verified web cards, handles,
+  match history and an optional Discord webhook, without pretending the island can HTTP. Role grants
+  and slash commands remain external.
 
 ### Skip or defer
 
@@ -331,9 +345,9 @@ tasklist itself.
 | P1 | In-session 8-board view | Not started | Verse |
 | P1 | Item wall + 4 weekly loadout presets | Not started | Map/art + Verse |
 | P1 | Season reset + archive | Partially coded | Verse |
-| P1 | Backend: players, matches, season/lifetime stats, 8 boards, submission API | Not started | Backend |
-| P1 | Discord bot: `/stats`, `/leaderboard`, role grant | Not started | Backend |
-| P2 | Public site: season/lifetime boards, player pages | Not started | Backend/frontend |
+| P1 | Backend: players, matches, season/lifetime stats, 8 boards, submission API | **Done 13 Dec; 43 tests** | Backend |
+| P1 | Discord bot: `/stats`, `/leaderboard`, role grant | Not started; webhook only | Backend |
+| P2 | Public site: season/lifetime boards, player pages | **Done in the companion service; not hosted** | Backend/frontend |
 | P2 | Seasonal map/biome update and changelog | Not started | Content ops |
 | P2 | Course variants toward 100 | Not started | Map/art |
 | P2 | In-game session top-10 board | Not started | Verse |

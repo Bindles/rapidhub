@@ -118,6 +118,19 @@
         <h3>Points board</h3>
         <ol id="receipt-rows" class="receipt-list"></ol>
       </section>
+
+      <section id="review" class="panel review-panel" aria-labelledby="review-title">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Verified web cards</p>
+            <h2 id="review-title">Result review</h2>
+            <p id="review-counts" class="board-note">Enter the API key, then refresh.</p>
+          </div>
+          <button type="button" id="refresh-queue" class="btn ghost">Refresh</button>
+        </div>
+        <p id="review-status" class="status" role="status" aria-live="polite"></p>
+        <div id="review-list" class="review-list"></div>
+      </section>
     </div>
   </body>
 </html>

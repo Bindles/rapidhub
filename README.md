@@ -59,10 +59,10 @@ not observed yet; see [Honest scope](#honest-scope).
 - **Eight session boards.** Points, wins, eliminations, deaths, streak, fastest win, matches and
   draws rotate on the HUD. Labels are P1/P2; no fake names.
 - **Four training targets.** East, West, North and South dummies in the hub.
-- **Companion leaderboard.** A tested Bun + SQLite service with season/career stats, eight boards,
-  player pages, a result-submission API and a staff match-entry page at `/admin`. It is not a live
-  island feed. The companion site has an EN/PL switch and the store copy has a Polish version; the
-  island HUD is still English only.
+- **Companion ranked service.** A tested Bun + SQLite service with season and lifetime stats,
+  eight boards, verified player cards, a web screenshot upload at `/submit`, a review queue at
+  `/admin` and a staff match-entry page. It is not a live island feed. The companion site has an
+  EN/PL switch and the store copy has a Polish version; the island HUD is still English only.
 - **Test Players on Start.** Debug settings on, 3 test players, random movement.
 
 ## Verified on 9–10 December 2026
@@ -77,7 +77,7 @@ not observed yet; see [Honest scope](#honest-scope).
 | Court signs | **10 of 10** texts match the court names; all 10 faces and both gold shades viewed in 1920x1080 editor renders; live view open |
 | Runtime rules | Final-build log confirms first-to-5, 180 s, 0.2 s result, 0.3 s relobby, season 1, 10 courses |
 | Solo session | **10 December build:** Running; P1 spawns and queues; **100% UPTIME at 59 s**; warmup HUD viewed at 1280x720; no Verse errors |
-| Companion backend | `bun test server`: **35 pass**; per-IP write limit; smoke API and page 200; not hosted |
+| Companion backend | `bun test server`: **43 pass**; 8 season/lifetime boards; verified web cards; public upload + staff review; per-IP and upload limits; not hosted |
 | HUD visuals | Warmup view at **1920x1080**: top-left, no crosshair overlap. Duel and result states not viewed |
 | Test Players | Spawn, but **not** in Verse `GetPlayers()` |
 | Two-human duel | **Not run** |
@@ -112,8 +112,10 @@ The island cannot show a global named leaderboard. These are UEFN limits:
 - There is no stable public player id for a companion site.
 
 So the shipping build shows a **personal season record and live lobby rank**. A global named board
-would need an external submission, the same model Bullseye uses with Discord. A cheap backend can
-rank submitted results, but the island cannot push to it automatically today. Details:
+needs an external submission, the same model Bullseye uses. The companion service now ranks
+submitted results with eight season/lifetime boards and verified player cards, but the island cannot
+push to it automatically today. Details:
+[docs/ranking.md](docs/ranking.md) and
 [docs/shipping-spec.md](docs/shipping-spec.md#6-season-record-and-the-backend-limit).
 
 ## Project map
@@ -142,6 +144,7 @@ rank submitted results, but the island cannot push to it automatically today. De
 | `docs/creator-portal.md` | Paste-ready Creator Portal fields and media shot list |
 | `docs/hosting.md` | Provider-agnostic backend deploy runbook |
 | `docs/parity.md` | Current feature parity and the honest gaps |
+| `docs/ranking.md` | **Ranked system record: 8 boards, card fields, modern web upload, confirmed vs unconfirmed Bullseye facts** |
 | `docs/localization.md` | Polish site text and the in-game HUD translation table |
 | `server/` | Bun + SQLite companion leaderboard, API, site and tests |
 | `docs/product-spec.md` | V1 queue analysis and 12-arena plan (historical) |
@@ -177,7 +180,7 @@ Run `bun test server` for the companion backend. It starts on `127.0.0.1:8787` w
   summary after a real reset; the live rank; the eight-board rotation; live board use and
   training-range practice; 32-player frame time; the 1080p duel/result HUD; a live sign view; and a
   human art review. The 10 courts have live lighting views.
-- **Not built:** a global named leaderboard, a hosted backend URL, a Discord bot, 100 courses,
+- **Not built:** an in-island global named leaderboard, a hosted backend URL, a Discord bot, 100 courses,
   weekly LTMs or an item wall. The optional court cover pass (50 pieces) is descoped; six hub cover pieces are in. The court plan is kept for a
   future human pass.
 - **Not published:** the Creator Portal fields, screenshots and trailer remain.
